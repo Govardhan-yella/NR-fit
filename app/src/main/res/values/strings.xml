@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Branding -->
+    <string name="app_name">NRfit</string>
+    <string name="coach_name">NR</string>
+
+    <!-- Navigation -->
+    <string name="home">Home</string>
+    <string name="programs">Programs</string>
+    <string name="progress">Progress</string>
+    <string name="profile">Profile</string>
+    <string name="calories">Calories</string>
+
+    <!-- Home Screen -->
+    <string name="next_workout">Next Workout</string>
+    <string name="total_workouts">Workouts</string>
+    <string name="current_streak">Streak</string>
+    <string name="current_weight">Weight</string>
+    <string name="kg">kg</string>
+    <string name="lbs">lbs</string>
+
+    <!-- Auth -->
+    <string name="get_started">Get Started</string>
+    <string name="login">Login</string>
+    <string name="signup">Sign Up</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="create_account">Create Account</string>
+    <string name="already_have_account">Already have an account? Sign in</string>
+    <string name="need_account">Need an account?</string>
+
+    <!-- Profile -->
+    <string name="profile">Profile</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="goals">Goals</string>
+    <string name="target_weight">Target Weight</string>
+    <string name="height">Height</string>
+    <string name="age">Age</string>
+    <string name="gender">Gender</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="other">Other</string>
+    <string name="kg_height">cm</string>
+    <string name="lbs_height">ft/in</string>
+
+    <!-- Programs -->
+    <string name="browse_programs">Workout Programs</string>
+    <string name="my_programs">My Programs</string>
+    <string name="beginner">Beginner</string>
+    <string name="intermediate">Intermediate</string>
+    <string name="advanced">Advanced</string>
+    <string name="start_program">Start Program</string>
+    <string name="in_progress">In Progress</string>
+    <string name="completed">Completed</string>
+
+    <!-- Workout -->
+    <string name="workout">Workout</string>
+    <string name="exercise">Exercise</string>
+    <string name="sets">Sets</string>
+    <string name="reps">Reps</string>
+    <string name="weight">Weight</string>
+    <string name="done">Done</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="pause">Pause</string>
+
+    <!-- Progress -->
+    <string name="my_progress">My Progress</string>
+    <string name="this_month">This Month</string>
+    <string name="all_time">All Time</string>
+</resources>

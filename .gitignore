@@ -1,0 +1,49 @@
+# Built application
+/app/build/
+/**/*.apk
+/**/*.aab
+/**/*.apks
+
+# ProGuard
+proguard/
+*.retrace
+
+# Local configuration file
+local.properties
+
+# IDE
+.idea/
+*.iml
+*.iwl
+/out/
+
+# Android Studio
+.DS_Store
+*.iml
+.gradle
+/local.properties
+/.codespace
+captures/
+externalNativeBuild/
+*.so
+.cxx/
+build/
+
+# Keystore files
+*.jks
+*.keystore
+
+# External scripts and binaries
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

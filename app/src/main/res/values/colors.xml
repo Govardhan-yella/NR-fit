@@ -1,20 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- NRfit Brand Colors - Fitness Professional Theme -->
+    <!-- NRfit Brand Colors - Premium Fitness Theme -->
     <color name="nr_primary">#FF1B7C6B</color>      <!-- Teal Green - Primary -->
     <color name="nr_primary_variant">#FF004D40</color> <!-- Dark Teal -->
+    <color name="nr_on_primary">#FF000000</color>   <!-- Black text on teal -->
+
     <color name="nr_secondary">#FFFFA726</color>    <!-- Orange Accent -->
     <color name="nr_secondary_variant">#FFEF6C00</color> <!-- Dark Orange -->
+    <color name="nr_on_secondary">#FF000000</color> <!-- Black text on orange -->
+
+    <!-- Surface colors -->
     <color name="nr_background">#FFFAFAFA</color>   <!-- Light Gray Background -->
     <color name="nr_surface">#FFFFFFFF</color>     <!-- White Surface -->
-    <color name="nr_error">#FFD32F2F</color>       <!-- Red for errors -->
-    <color name="nr_on_primary">#FFFFFFFF</color>  <!-- White text on primary -->
-    <color name="nr_on_secondary">#FF000000</color> <!-- Black text on orange -->
-    <color name="nr_on_background">#FF000000</color> <!-- Black text -->
+    <color name="nr_surface_variant">#FFEEEEEE</color> <!-- Light Gray Surface -->
     <color name="nr_on_surface">#FF000000</color>  <!-- Black text on white -->
     <color name="nr_on_surface_variant">#FF757575</color> <!-- Gray for secondary text -->
 
-    <!-- Additional UI Colors -->
+    <!-- Error colors -->
+    <color name="nr_error">#FFD32F2F</color>       <!-- Red for errors -->
+    <color name="nr_on_error">#FFFFFFFF</color>
+
+    <!-- Macro-specific accent colors for progress visualization -->
+    <color name="proteincolor">#FF4CAF50</color>     <!-- Light Green -->
+    <color name="proteincolor_dark">#FF388E3C</color> <!-- Dark Green -->
+    <color name="carbscolor">#FF90CAF9</color>       <!-- Light Blue -->
+    <color name="carbscolor_dark">#FF1976D2</color>  <!-- Dark Blue -->
+    <color name="fatcolor">#FFE0B2</color>          <!-- Light Amber -->
+    <color name="fatcolor_dark">#FFF57C00</color>    <!-- Dark Amber -->
+    <color name="caloriescolor">#FF81C784</color>    <!-- Light Emerald -->
+    <color name="caloriescolor_dark">#FF4CAF50</color> <!-- Dark Emerald -->
+    <color name="watercolor">#FF81D4FA</color>     <!-- Light Cyan -->
+    <color name="watercolor_dark">#FF00BCD4</color>  <!-- Dark Cyan -->
+
+    <!-- Success and warning -->
     <color name="success">#FF4CAF50</color>         <!-- Success green -->
     <color name="warning">#FFFF9800</color>         <!-- Warning orange -->
 

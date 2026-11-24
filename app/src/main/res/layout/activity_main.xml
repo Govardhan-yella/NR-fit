@@ -4,7 +4,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/coordinator"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/nr_surface">
 
     <FrameLayout
         android:id="@+id/frame_container"
@@ -12,13 +13,16 @@
         android:layout_height="match_parent"
         android:layout_above="@id/bottom_nav" />
 
+    <!-- Bottom Navigation Bar with premium styling -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="?android:attr/windowBackground"
+        android:background="@color/nr_surface"
+        android:elevation="16dp"
         app:menu="@menu/bottom_nav_menu"
-        app:labellingUsage="selected" />
+        app:itemIconTint="@color/nr_on_surface_variant"
+        app:itemTextColor="@color/nr_on_surface" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

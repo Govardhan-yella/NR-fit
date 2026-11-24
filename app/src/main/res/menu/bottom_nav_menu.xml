@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/home"
-        android:icon="@android:drawable/sym_def_app_icon"
+        android:icon="@drawable/ic_home_24"
         android:title="@string/home" />
     <item
         android:id="@+id/programs"
-        android:icon="@android:drawable/sym_def_app_icon"
+        android:icon="@drawable/ic_dumbbell_24"
         android:title="@string/programs" />
     <item
         android:id="@+id/calories"
-        android:icon="@android:drawable/sym_def_app_icon"
+        android:icon="@drawable/ic_chart_line_24"
         android:title="@string/calories" />
     <item
         android:id="@+id/progress"
-        android:icon="@android:drawable/sym_def_app_icon"
+        android:icon="@drawable/ic_chart_line_24"
         android:title="@string/progress" />
     <item
         android:id="@+id/profile"
-        android:icon="@android:drawable/sym_def_app_icon"
+        android:icon="@drawable/ic_person_24"
         android:title="@string/profile" />
 </menu>

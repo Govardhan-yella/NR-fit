@@ -25,14 +25,9 @@ data class NutritionItem(
     val saturatedFat: Float = 0f, // grams
     val transFat: Float = 0f, // grams
     val addedSugar: Float = 0f, // grams
-    val createdAt: Long = System.currentTimeMillis()
-) {
+    val createdAt: Long = System.currentTimeMillis(),
     var quantity: Float = 1f // Multiplier for serving size
-        get() = quantity
-        set(value) {
-            quantity = if (value > 0) value else 1f
-        }
-
+) {
     val totalCalories: Float
         get() = calories * quantity
 

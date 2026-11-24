@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ExerciseDao {
 
-    @Query("SELECT * FROM exercises WHERE exercise.muscleGroup = :muscleGroup ORDER BY name ASC")
+    @Query("SELECT * FROM exercises WHERE muscleGroup = :muscleGroup ORDER BY name ASC")
     suspend fun getExercisesByMuscleGroup(muscleGroup: String): List<Exercise>
 
     @Query("SELECT * FROM exercises WHERE id IN (:exerciseIds) ORDER BY id")

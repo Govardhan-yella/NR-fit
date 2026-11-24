@@ -9,14 +9,7 @@ data class Exercise(
     val name: String,
     val muscleGroup: String,
     val equipment: String,
-    val description: String = "",
+    val description: String = "Perform this exercise with proper form",
     val videoUrl: String? = null,
     val imageResId: Int? = null
-) {
-    init {
-        // Default values for flexibility
-        if (description.isEmpty()) {
-            description = "Perform this exercise with proper form"
-        }
-    }
-}
+)

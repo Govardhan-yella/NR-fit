@@ -18,12 +18,12 @@ data class User(
     var heightFt: Int
         get() = (heightCm / 30.48).toInt()
         set(value) {
-            heightCm = value * 30.48f
+            heightCm = (value * 30.48).toFloat()
         }
 
     var heightIn: Int
         get() = ((heightCm % 30.48) / 2.54).toInt()
         set(value) {
-            heightCm = (heightFt * 30.48) + (value * 2.54f)
+            heightCm = (heightFt * 30.48 + value * 2.54).toFloat()
         }
 }

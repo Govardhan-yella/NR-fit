@@ -5,6 +5,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ProgressBar
+import android.widget.TextView
+import com.google.android.material.card.MaterialCardView
 import com.yourbrand.fitness.databinding.FragmentCaloriesBinding
 
 class CaloriesFragment : Fragment() {
@@ -25,48 +28,32 @@ class CaloriesFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupCaloriesUI()
-        setupCameraCapture()
     }
 
     private fun setupCaloriesUI() {
         // Macro tracker cards
-        setupMacroCard(binding.cardCalories, "Calories", 1800f, 2000f, "kcal")
-        setupMacroCard(binding.cardProtein, "Protein", 120f, 150f, "g")
-        setupMacroCard(binding.cardCarbs, "Carbs", 200f, 250f, "g")
-        setupMacroCard(binding.cardFat, "Fat", 60f, 70f, "g")
+        setupMacroCard(binding.cardCalories, binding.progressCalories, "Calories", 1800f, 2000f, "kcal")
+        setupMacroCard(binding.cardProtein, binding.progressProtein, "Protein", 120f, 150f, "g")
+        setupMacroCard(binding.cardCarbs, binding.progressCarbs, "Carbs", 200f, 250f, "g")
+        setupMacroCard(binding.cardFat, binding.progressFat, "Fat", 65f, 80f, "g")
 
         // Water intake
-        binding.tvWaterIntake.text = "2.5 L / ${2.5 + 1.5} L"
-
-        // Quick add buttons
-        binding.btnAddFood.setOnClickListener {
-            // TODO: Open food search/add screen
-        }
-
-        binding.btnCameraScan.setOnClickListener {
-            // TODO: Open camera for image-based food recognition
-        }
+        binding.tvWaterIntake.text = "2.5 L / 4.0 L"
+        setupWaterProgress()
     }
 
-    private fun setupMacroCard(card: com.google.android.material.card.MaterialCardView,
+    private fun setupWaterProgress() {
+        val current = 2.5f
+        val goal = 4.0f
+        val percent = if (goal > 0) (current / goal) * 100 else 0f
+        binding.progressWater.progress = percent.toInt().coerceAtMost(100)
+    }
+
+    private fun setupMacroCard(card: MaterialCardView,
+                               progressBar: ProgressBar,
                                label: String, current: Float, goal: Float, unit: String) {
         val percent = if (goal > 0) (current / goal) * 100 else 0f
-        val progressBar = card.findViewById<com.google.android.material.progressindicator.LinearProgressIndicator>(0)
-        val progressText = card.findViewById<android.widget.TextView>(0)
-
-        if (progressBar != null && progressText != null) {
-            progressBar.progress = percent.toInt().coerceAtMost(100)
-            progressText.text = "${currenttoInt()} / ${goaltoInt()} ${unit}"
-        }
-    }
-
-    private fun Float.toInt() = this.toInt()
-
-    private fun setupCameraCapture() {
-        binding.btnCameraScan.setOnClickListener {
-            // Open camera for food scanning
-            // This would integrate with ML Kit or a food recognition API
-        }
+        progressBar.progress = percent.toInt().coerceAtMost(100)
     }
 
     override fun onDestroyView() {

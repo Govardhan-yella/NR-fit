@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
         // Start with home fragment
         if (savedInstanceState == null) {
             replaceFragment(HomeFragment())
-            binding.bottomNav.setCheckedItemId(R.id.home)
+            binding.bottomNav.selectedItemId = R.id.home
         }
 
         // Bottom navigation setup

@@ -136,7 +136,9 @@
                         android:layout_height="wrap_content"
                         android:text="Protein"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        app:layout_constraintBottom_toTopOf="@id/tvProteinValue"
+                        app:layout_constraintStart_toStartOf="parent" />
 
                     <TextView
                         android:id="@+id/tvProteinValue"
@@ -191,7 +193,9 @@
                         android:layout_height="wrap_content"
                         android:text="Carbs"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        app:layout_constraintBottom_toTopOf="@id/tvCarbsValue"
+                        app:layout_constraintStart_toStartOf="parent" />
 
                     <TextView
                         android:id="@+id/tvCarbsValue"
@@ -245,7 +249,9 @@
                         android:layout_height="wrap_content"
                         android:text="Fat"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        app:layout_constraintBottom_toTopOf="@id/tvFatValue"
+                        app:layout_constraintStart_toStartOf="parent" />
 
                     <TextView
                         android:id="@+id/tvFatValue"
@@ -298,7 +304,9 @@
                         android:layout_height="wrap_content"
                         android:text="Water Intake"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
-                        android:textColor="?attr/colorOnSurfaceVariant" />
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        app:layout_constraintBottom_toTopOf="@id/tvWaterIntake"
+                        app:layout_constraintStart_toStartOf="parent" />
 
                     <TextView
                         android:id="@+id/tvWaterIntake"

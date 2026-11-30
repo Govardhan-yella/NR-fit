@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/nr_surface"
+    android:orientation="vertical"
     android:padding="16dp">
 
     <!-- Welcome Text -->
@@ -19,51 +20,42 @@
         android:textStyle="bold" />
 
     <!-- Next Workout Card -->
-    <com.google.android.material.card.MaterialCardView
+    <LinearLayout
         android:id="@+id/nextWorkoutCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="80dp"
         android:layout_marginBottom="24dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp"
-        app:cardBackgroundColor="@color/nr_surface_variant"
-        app:strokeWidth="1dp"
-        app:strokeColor="@color/nr_on_surface_variant">
+        android:background="@drawable/card_background_simple"
+        android:padding="16dp"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvWorkoutTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:text="Next Workout"
+            android:textColor="#FF000000"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvWorkoutTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Next Workout"
-                android:textColor="@color/nr_on_surface"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:text="Upper Body Strength"
+            android:textColor="#FF757575"
+            android:textSize="16sp" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:layout_marginTop="8dp"
-                android:text="Upper Body Strength"
-                android:textColor="@color/nr_on_surface_variant"
-                android:textSize="16sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="3 exercises • 45 min"
-                android:textColor="@color/nr_on_surface_variant"
-                android:textSize="14sp" />
-        </LinearLayout>
-
-    </com.google.android.material.card.MaterialCardView>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="3 exercises • 45 min"
+            android:textColor="#FF757575"
+            android:textSize="14sp" />
+    </LinearLayout>
 
     <!-- Stats Row -->
     <LinearLayout
@@ -71,7 +63,9 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:background="#FFCCCCCC"
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -86,7 +80,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0"
-                android:textColor="@color/nr_on_surface"
+                android:textColor="#FF000000"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -95,7 +89,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Streak"
-                android:textColor="@color/nr_on_surface_variant"
+                android:textColor="#FF757575"
                 android:textSize="14sp" />
         </LinearLayout>
 
@@ -111,7 +105,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0 kg"
-                android:textColor="@color/nr_on_surface"
+                android:textColor="#FF000000"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -120,7 +114,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Target Weight"
-                android:textColor="@color/nr_on_surface_variant"
+                android:textColor="#FF757575"
                 android:textSize="14sp" />
         </LinearLayout>
 

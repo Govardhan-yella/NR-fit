@@ -10,6 +10,9 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
     private val exerciseDao = database.exerciseDao()
     private val workoutLogDao = database.workoutLogDao()
     private val completedProgramDao = database.completedProgramDao()
+    private val nutritionItemDao = database.nutritionItemDao()
+    private val foodLogDao = database.foodLogDao()
+    private val dailyIntakeDao = database.dailyIntakeDao()
 
     suspend fun getUser(userId: String): User? = userDao.getUser(userId)
 
@@ -60,6 +63,33 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
 
     suspend fun getAllCompletedPrograms(): List<CompletedProgram> =
         completedProgramDao.getAllCompletedPrograms()
+
+    // Nutrition Item operations
+    suspend fun getNutritionItem(itemId: String): NutritionItem? = nutritionItemDao.getItem(itemId)
+    suspend fun searchNutritionItems(query: String): List<NutritionItem> = nutritionItemDao.searchItems(query)
+    suspend fun getAllNutritionItems(): List<NutritionItem> = nutritionItemDao.getAllItems()
+    suspend fun insertNutritionItem(item: NutritionItem) = nutritionItemDao.insertItem(item)
+    suspend fun insertNutritionItems(items: List<NutritionItem>) = nutritionItemDao.insertItems(items)
+    suspend fun updateNutritionItem(item: NutritionItem) = nutritionItemDao.updateItem(item)
+    suspend fun deleteNutritionItem(item: NutritionItem) = nutritionItemDao.deleteItem(item)
+
+    // Food Log operations
+    suspend fun getFoodsForMeal(mealType: String, start: Long, end: Long): List<FoodLog> =
+        foodLogDao.getFoodsForMeal(mealType, start, end)
+    suspend fun getFoodsForDay(start: Long, end: Long): List<FoodLog> =
+        foodLogDao.getFoodsForDay(start, end)
+    suspend fun getTotalCaloriesForDay(start: Long, end: Long): Float? =
+        foodLogDao.getTotalCaloriesForDay(start, end)
+    suspend fun insertFoodLog(log: FoodLog) = foodLogDao.insertLog(log)
+    suspend fun insertFoodLogs(logs: List<FoodLog>) = foodLogDao.insertLogs(logs)
+    suspend fun deleteFoodLog(log: FoodLog) = foodLogDao.deleteLog(log)
+
+    // Daily Intake operations
+    suspend fun getIntakeForDate(date: Long): DailyIntake? = dailyIntakeDao.getIntakeForDate(date)
+    suspend fun getRecentIntakes(limit: Int = 7): List<DailyIntake> = dailyIntakeDao.getRecentIntakes(limit)
+    suspend fun insertDailyIntake(intake: DailyIntake) = dailyIntakeDao.insertIntake(intake)
+    suspend fun updateDailyIntake(intake: DailyIntake) = dailyIntakeDao.updateIntake(intake)
+    suspend fun deleteAllDailyIntakes() = dailyIntakeDao.deleteAllIntakes()
 
     companion object {
         @Volatile

@@ -85,7 +85,7 @@
                     android:layout_width="96dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    app:layout_constraintBaseline_toBaselineOf="@id/etServingSize"
+                    app:layout_constraintTop_toBottomOf="@id/layoutServingSize"
                     app:layout_constraintEnd_toEndOf="parent"
                     android:background="@drawable/unit_spinner_background"
                     android:layout_marginEnd="8dp" />
@@ -100,7 +100,7 @@
                     android:textAppearance="?attr/textAppearanceHeadlineMedium"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@id/scrollView"
+                    app:layout_constraintTop_toBottomOf="@id/layoutServingSize"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
 
@@ -476,7 +476,7 @@
                     android:textAppearance="?attr/textAppearanceHeadlineMedium"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@id/btnAddFood"
+                    app:layout_constraintTop_toBottomOf="@id/layoutAddedSugar"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
 

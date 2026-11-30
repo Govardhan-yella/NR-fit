@@ -74,7 +74,7 @@
         <item name="iconTint">?attr/colorPrimary</item>
     </style>
 
-    <style name="Widget.Material3.CircularProgressIndicator" parent="Widget.Material3.CircularProgressIndicator">
+    <style name="Widget.Material3.CircularProgressIndicator.Custom" parent="Widget.Material3.CircularProgressIndicator">
         <item name="color">?attr/colorPrimary</item>
         <item name="tint">?attr/colorPrimary</item>
     </style>

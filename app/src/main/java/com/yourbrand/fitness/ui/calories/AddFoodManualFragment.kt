@@ -1,13 +1,22 @@
 package com.yourbrand.fitness.ui.calories
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import com.yourbrand.fitness.databinding.FragmentAddFoodManualBinding
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.yourbrand.fitness.R
+import com.yourbrand.fitness.data.model.DailyIntake
+import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
+import com.yourbrand.fitness.data.repository.AppDatabase
+import com.yourbrand.fitness.data.repository.FitnessRepository
+import com.yourbrand.fitness.databinding.FragmentAddFoodManualBinding
+import com.yourbrand.fitness.util.DateTimeUtils
+import kotlinx.coroutines.launch
 import java.util.UUID
 
 class AddFoodManualFragment : Fragment() {
@@ -41,12 +50,12 @@ class AddFoodManualFragment : Fragment() {
 
     private fun setupMealSpinner() {
         val meals = listOf(
-            "Breakfast",
-            "Lunch",
-            "Dinner",
-            "Snack",
-            "Pre-Workout",
-            "Post-Workout"
+            getString(R.string.meal_breakfast),
+            getString(R.string.meal_lunch),
+            getString(R.string.meal_dinner),
+            getString(R.string.meal_snack),
+            getString(R.string.meal_pre_workout),
+            getString(R.string.meal_post_workout)
         )
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, meals)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -55,10 +64,51 @@ class AddFoodManualFragment : Fragment() {
 
     private fun setupSaveButton() {
         binding.btnSaveFood.setOnClickListener {
-            val foodItem = createFoodItem()
-            // TODO: Save to database
-            // TODO: Add to daily intake
-            parentFragmentManager.popBackStack()
+            saveFoodItem()
+        }
+    }
+
+    private fun saveFoodItem() {
+        val foodItem = createFoodItem()
+
+        if (foodItem.name.isBlank()) {
+            Toast.makeText(requireContext(), "Please enter food name", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        lifecycleScope.launch {
+            try {
+                val database = AppDatabase.getInstance(requireContext())
+                val repository = FitnessRepository.getInstance(database)
+
+                val existingItem = repository.searchNutritionItems(foodItem.name).firstOrNull { it.name.equals(foodItem.name, ignoreCase = true) }
+                val itemToUse = existingItem ?: foodItem
+
+                if (existingItem == null) {
+                    repository.insertNutritionItem(foodItem)
+                }
+
+                val mealType = binding.spinnerMeal.selectedItem.toString()
+                val quantity = 1f
+                val foodLog = FoodLog(
+                    nutritionItemId = itemToUse.id,
+                    mealType = mealType,
+                    quantity = quantity,
+                    loggedAt = System.currentTimeMillis()
+                )
+                repository.insertFoodLog(foodLog)
+
+                // Use atomic repository method to avoid race condition
+                repository.addNutritionToTodayIntake(itemToUse, quantity)
+
+                Toast.makeText(requireContext(), "Food saved successfully!", Toast.LENGTH_SHORT).show()
+                parentFragmentManager.popBackStack()
+            } catch (e: java.sql.SQLException) {
+                Toast.makeText(requireContext(), "Database error: ${e.message}", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Unexpected error: ${e.message}", Toast.LENGTH_SHORT).show()
+                android.util.Log.e("AddFoodManualFragment", "saveFoodItem failed", e)
+            }
         }
     }
 

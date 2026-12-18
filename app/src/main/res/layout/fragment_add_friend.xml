@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background"
+    android:fillViewport="true"
+    android:paddingHorizontal="@dimen/screen_margin_horizontal"
+    android:paddingTop="@dimen/spacing_md"
+    android:paddingBottom="@dimen/spacing_2xl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Search Section -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarAddFriend"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/nr_background"
+            android:elevation="0dp"
+            app:title="@string/add_friend"
+            app:titleTextColor="@color/nr_on_surface"
+            app:navigationIcon="@drawable/ic_close_24"
+            app:navigationIconTint="@color/nr_on_surface" />
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:text="@string/search_friends_by_username"
+            android:textColor="@color/nr_on_surface_variant" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NRfit.Card.Flat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/card_padding_md"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilSearchUsername"
+                    style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/spacing_xs">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etSearchUsername"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/username"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/nr_on_surface"
+                        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSearch"
+                    style="@style/Widget.NRfit.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/button_height"
+                    android:text="@string/search" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Search Result Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSearchResult"
+            style="@style/Widget.NRfit.Card.Flat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="@dimen/spacing_md">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivResultAvatar"
+                        android:layout_width="@dimen/icon_2xl"
+                        android:layout_height="@dimen/icon_2xl"
+                        android:layout_marginEnd="@dimen/spacing_md"
+                        android:src="@drawable/ic_person_24"
+                        android:background="@color/nr_surface_variant"
+                        android:contentDescription="@string/user_avatar"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Circle" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvResultDisplayName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Display Name"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="@color/nr_on_surface"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvResultUsername"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xxs"
+                            android:text="@username"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="@color/nr_on_surface_variant" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="@dimen/spacing_md">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/tvResultLevel"
+                        style="@style/Widget.NRfit.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/chip_height"
+                        android:text="Level 1"
+                        android:textColor="@color/nr_primary"
+                        app:chipBackgroundColor="@color/nr_primary_10"
+                        android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvResultXp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:text="1,234 XP"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/nr_on_surface_variant" />
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSendRequest"
+                    style="@style/Widget.NRfit.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:text="@string/send_request" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Info Card -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NRfit.Card.Flat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/TextAppearance.NRfit.MicroLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_md"
+                    android:text="@string/how_it_works"
+                    android:textColor="@color/nr_on_surface" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:text="@string/search_friends_how"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:text="@string/send_request_how"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:text="@string/accepted_feed_how"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/compete_leaderboards_how"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

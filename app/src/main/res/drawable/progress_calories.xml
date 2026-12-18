@@ -2,12 +2,13 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
-            <solid android:color="@color/nr_surface"/>
+            <solid android:color="@color/nr_surface_variant"/>
+            <corners android:radius="8dp"/>
         </shape>
     </item>
     <item android:id="@android:id/progress">
         <shape android:shape="rectangle">
-            <solid android:color="@color/nr_on_primary"/>
+            <solid android:color="@color/nr_primary"/>
             <corners android:radius="8dp"/>
         </shape>
     </item>

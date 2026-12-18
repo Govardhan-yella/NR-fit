@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/nr_background"
+        android:fillViewport="true"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_2xl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header -->
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/body_measurements"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="@color/nr_on_surface"
+                android:layout_marginBottom="@dimen/spacing_xxs"/>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/track_body_composition"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/nr_on_surface_variant"
+                android:layout_marginBottom="@dimen/spacing_lg"/>
+
+            <!-- Weight Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NRfit.Card.Flat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:cardCornerRadius="@dimen/card_corner_xl">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/body_weight"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="@color/nr_on_surface"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddWeight"
+                            style="@style/Widget.NRfit.Button.Outlined"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/button_height"
+                            android:text="@string/add"/>
+                    </LinearLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvCurrentWeight"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="-- kg"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                        android:textColor="@color/nr_primary"
+                        android:gravity="center"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:layout_marginBottom="@dimen/spacing_sm"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stroke_hairline"
+                        android:background="@color/nr_stroke"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:layout_marginBottom="@dimen/spacing_xs">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvWeightChange"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/weight_change"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="@color/nr_on_surface_variant"/>
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvWeightChangeValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="--"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="@color/nr_primary"/>
+                    </LinearLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvWeightTrend"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/no_weight_data"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/nr_on_surface_variant"
+                        android:layout_marginBottom="@dimen/spacing_xs"/>
+
+                    <!-- Mini chart placeholder -->
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivWeightChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/chart_height_lg"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="@string/weight_chart"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Body Fat Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NRfit.Card.Flat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:id="@+id/cardBodyFat"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                app:cardCornerRadius="@dimen/card_corner_xl">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/body_fat_percentage"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/nr_on_surface"/>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAddBodyFat"
+                                style="@style/Widget.NRfit.Button.Outlined"
+                                android:layout_width="wrap_content"
+                                android:layout_height="@dimen/button_height"
+                                android:text="@string/add"/>
+                        </LinearLayout>
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvCurrentBodyFat"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="--%"
+                            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                            android:textColor="@color/nr_primary"
+                            android:gravity="center"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:layout_marginBottom="@dimen/spacing_xs"/>
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvBodyFatCategory"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/no_body_fat_data"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="@color/nr_on_surface_variant"
+                            android:gravity="center"
+                            android:layout_marginBottom="@dimen/spacing_xs"/>
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/ivBodyFatChart"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/chart_height_md"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="@string/body_fat_chart"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Circumference Measurements Section -->
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/TextAppearance.NRfit.MicroLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/circumference_measurements"
+                android:layout_marginBottom="@dimen/spacing_xs"
+                android:layout_marginTop="@dimen/spacing_md"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCircumferences"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="@dimen/spacing_md"/>
+
+            <!-- Add Measurement FAB -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fabAddMeasurement"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/spacing_xxl"
+                android:layout_marginEnd="@dimen/screen_margin_horizontal"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:contentDescription="@string/add_measurement"
+                app:srcCompat="@drawable/ic_add_24"
+                app:backgroundTint="@color/nr_primary"
+                app:tint="@color/nr_on_primary"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

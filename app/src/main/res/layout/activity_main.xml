@@ -5,24 +5,99 @@
     android:id="@+id/coordinator"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_surface">
+    android:background="@color/nr_background">
 
-    <FrameLayout
-        android:id="@+id/frame_container"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/bottom_nav" />
+        android:orientation="vertical">
 
-    <!-- Bottom Navigation Bar with premium styling -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_nav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:background="@color/nr_surface"
-        android:elevation="16dp"
-        app:menu="@menu/bottom_nav_menu"
-        app:itemIconTint="@color/nr_on_surface_variant"
-        app:itemTextColor="@color/nr_on_surface" />
+        <FrameLayout
+            android:id="@+id/frame_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Persistent In-App Live Workout Mini-Player Pill -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/liveWorkoutPill"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/spacing_sm"
+            android:layout_marginBottom="@dimen/spacing_xxs"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/nr_primary_soft"
+            app:cardCornerRadius="@dimen/card_corner_xl"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/nr_primary"
+            app:strokeWidth="@dimen/stroke_hairline">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_xs">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_md"
+                    android:layout_height="@dimen/icon_md"
+                    android:src="@drawable/ic_dumbbell_24"
+                    app:tint="@color/nr_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvMiniWorkoutTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Active Workout"
+                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textColor="@color/nr_on_surface"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvMiniWorkoutStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:text="0 sets logged • Tap to resume"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/nr_primary" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/chip_background_primary"
+                    android:paddingHorizontal="@dimen/chip_padding_horizontal"
+                    android:paddingVertical="@dimen/chip_padding_vertical"
+                    android:text="Resume"
+                    android:textColor="@color/nr_on_primary"
+                    android:textSize="@dimen/text_size_xs"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/nr_surface"
+            app:elevation="0dp"
+            app:itemActiveIndicatorStyle="@style/Widget.Material3.BottomNavigationView.ActiveIndicator"
+            app:itemIconTint="@color/bottom_nav_item_icon_tint"
+            app:itemTextColor="@color/bottom_nav_item_icon_tint"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/bottom_nav_menu" />
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

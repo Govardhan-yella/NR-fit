@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background"
+    android:fillViewport="true"
+    android:paddingHorizontal="@dimen/screen_margin_horizontal"
+    android:paddingTop="@dimen/spacing_md"
+    android:paddingBottom="@dimen/spacing_2xl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Pending Requests Section -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvPendingHeader"
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:layout_marginStart="@dimen/spacing_xxs"
+            android:text="@string/friend_requests"
+            android:textColor="@color/nr_on_surface" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/pendingRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="@dimen/spacing_xl" />
+
+        <!-- Friends Section -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginStart="@dimen/spacing_xxs"
+            android:text="@string/your_friends"
+            android:textColor="@color/nr_on_surface" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/friendsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+        <!-- Empty State -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/emptyFriends"
+            style="@style/Widget.NRfit.Card.Flat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_xl">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="@dimen/spacing_2xl">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="@dimen/icon_3xl"
+                    android:layout_height="@dimen/icon_3xl"
+                    android:src="@drawable/ic_people_24"
+                    android:tint="@color/nr_on_surface_variant"
+                    android:contentDescription="@string/no_friends" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:text="@string/no_friends_yet"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/nr_on_surface"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="@string/add_friends_to_share"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant"
+                    android:gravity="center" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

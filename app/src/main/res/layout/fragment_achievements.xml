@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_2xl">
+
+        <!-- Progress Summary -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_xl"
+            app:cardElevation="@dimen/elevation_level0"
+            app:strokeWidth="@dimen/stroke_thin"
+            app:strokeColor="@color/nr_stroke"
+            app:cardBackgroundColor="@color/nr_surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Progress"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/nr_on_surface"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs">
+
+                        <TextView
+                            android:id="@+id/tvUnlockedCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="12"
+                            android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                            android:textColor="@color/nr_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xxs"
+                            android:text="Unlocked"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/nr_on_surface_variant" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="@dimen/stroke_hairline"
+                        android:layout_height="40dp"
+                        android:layout_marginHorizontal="@dimen/spacing_md"
+                        android:background="@color/nr_stroke" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs">
+
+                        <TextView
+                            android:id="@+id/tvTotalXP"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="2,450"
+                            android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                            android:textColor="@color/nr_on_surface"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xxs"
+                            android:text="Total XP"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/nr_on_surface_variant" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="@dimen/stroke_hairline"
+                        android:layout_height="40dp"
+                        android:layout_marginHorizontal="@dimen/spacing_md"
+                        android:background="@color/nr_stroke" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs">
+
+                        <TextView
+                            android:id="@+id/tvCompletionRate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="34%"
+                            android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                            android:textColor="@color/nr_on_surface"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xxs"
+                            android:text="Completion"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/nr_on_surface_variant" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Category Filters -->
+        <TextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:text="YOUR ACHIEVEMENTS" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/categoryChipGroup"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chip_height"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xs"
+            app:singleSelection="true"
+            app:chipSpacing="@dimen/chip_spacing"
+            app:chipSpacingHorizontal="@dimen/chip_spacing">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="All"
+                android:checkable="true"
+                android:checked="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipWorkout"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Workouts"
+                android:checkable="true"
+                android:checked="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipNutrition"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Nutrition"
+                android:checkable="true"
+                android:checked="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSocial"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Social"
+                android:checkable="true"
+                android:checked="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStreaks"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Streaks"
+                android:checkable="true"
+                android:checked="false" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- Achievements List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/achievementsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+        <!-- Empty State -->
+        <LinearLayout
+            android:id="@+id/emptyAchievements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="@dimen/spacing_2xl"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_3xl"
+                android:layout_height="@dimen/icon_3xl"
+                android:src="@drawable/ic_trophy_24"
+                android:tint="@color/nr_on_surface_variant"
+                android:contentDescription="No achievements" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text="No achievements yet"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/nr_on_surface"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:text="Complete workouts and log meals to unlock achievements"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/nr_on_surface_variant"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

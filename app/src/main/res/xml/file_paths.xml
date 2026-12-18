@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="meal_snap_photos"
+        path="Pictures/MealSnap" />
+    <cache-path
+        name="meal_snap_cache"
+        path="MealSnap" />
+</paths>

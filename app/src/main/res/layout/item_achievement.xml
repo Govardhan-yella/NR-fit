@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.NRfit.Card.Flat"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    app:cardCornerRadius="@dimen/card_corner_md"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/card_padding_md"
+        android:gravity="center_vertical">
+
+        <FrameLayout
+            android:id="@+id/iconContainer"
+            android:layout_width="@dimen/icon_3xl"
+            android:layout_height="@dimen/icon_3xl"
+            android:background="@drawable/circle_background"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/ivAchievementIcon"
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:src="@drawable/ic_trophy_24"
+                android:tint="@color/nr_primary"
+                android:contentDescription="Achievement icon" />
+
+            <!-- Locked overlay -->
+            <ImageView
+                android:id="@+id/ivLockedOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#80000000"
+                android:src="@drawable/ic_lock_24"
+                android:padding="@dimen/spacing_md"
+                android:tint="@android:color/white"
+                android:visibility="gone"
+                android:contentDescription="Locked" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_md"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvAchievementName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Achievement Name"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/nr_on_surface"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAchievementDescription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxs"
+                android:text="Achievement description goes here"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/nr_on_surface_variant" />
+
+            <!-- Progress Bar for in-progress achievements -->
+            <LinearLayout
+                android:id="@+id/progressContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvProgressText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="5 / 10 workouts"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/nr_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/tvProgressPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="50%"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/nr_primary"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/progress_md"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:indeterminate="false"
+                    app:indicatorColor="@color/nr_primary"
+                    app:trackColor="@color/nr_stroke"
+                    app:trackCornerRadius="3dp"
+                    app:trackThickness="@dimen/progress_md" />
+
+            </LinearLayout>
+
+            <!-- XP Reward -->
+            <TextView
+                android:id="@+id/tvXpReward"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:text="+50 XP"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="@color/nr_primary"
+                android:background="@drawable/chip_background"
+                android:paddingHorizontal="@dimen/chip_padding_horizontal"
+                android:paddingVertical="@dimen/chip_padding_vertical" />
+
+        </LinearLayout>
+
+        <!-- Category Badge -->
+        <TextView
+            android:id="@+id/tvCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:text="WORKOUT"
+            android:textAppearance="?attr/textAppearanceLabelSmall"
+            android:textColor="@color/nr_on_surface_variant"
+            android:background="@drawable/chip_outline_background"
+            android:paddingHorizontal="@dimen/chip_padding_horizontal"
+            android:paddingVertical="@dimen/chip_padding_vertical" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

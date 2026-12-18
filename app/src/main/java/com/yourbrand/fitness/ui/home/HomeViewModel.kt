@@ -4,17 +4,40 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.yourbrand.fitness.data.model.DailyIntake
+import com.yourbrand.fitness.data.model.ProgramPhaseEntity
 import com.yourbrand.fitness.data.model.User
+import com.yourbrand.fitness.data.model.WorkoutProgram
 import com.yourbrand.fitness.data.repository.FitnessRepository
+import com.yourbrand.fitness.data.repository.WorkoutLogDao
+import com.yourbrand.fitness.util.DateTimeUtils
 import kotlinx.coroutines.launch
+
+data class MacroData(
+    val proteinPercent: Float,
+    val carbsPercent: Float,
+    val fatPercent: Float,
+    val calories: Float,
+    val goalCalories: Float,
+    val proteinGrams: Float,
+    val goalProtein: Float,
+    val carbsGrams: Float,
+    val goalCarbs: Float,
+    val fatGrams: Float,
+    val goalFat: Float,
+    val waterMl: Float
+)
 
 class HomeViewModel(private val repository: FitnessRepository) : ViewModel() {
 
     private val _user = MutableLiveData<User?>()
     val user: LiveData<User?> = _user
 
-    private val _nextWorkout = MutableLiveData<String?>()
-    val nextWorkout: LiveData<String?> = _nextWorkout
+    private val _activeProgram = MutableLiveData<WorkoutProgram?>()
+    val activeProgram: LiveData<WorkoutProgram?> = _activeProgram
+
+    private val _activePhase = MutableLiveData<ProgramPhaseEntity?>()
+    val activePhase: LiveData<ProgramPhaseEntity?> = _activePhase
 
     private val _totalWorkouts = MutableLiveData<Int>()
     val totalWorkouts: LiveData<Int> = _totalWorkouts
@@ -22,29 +45,95 @@ class HomeViewModel(private val repository: FitnessRepository) : ViewModel() {
     private val _currentStreak = MutableLiveData<Int>()
     val currentStreak: LiveData<Int> = _currentStreak
 
+    private val _topPR = MutableLiveData<WorkoutLogDao.ExercisePRSummary?>()
+    val topPR: LiveData<WorkoutLogDao.ExercisePRSummary?> = _topPR
+
+    private val _macroData = MutableLiveData<MacroData>()
+    val macroData: LiveData<MacroData> = _macroData
+
+    private val _dailyIntake = MutableLiveData<DailyIntake?>()
+    val dailyIntake: LiveData<DailyIntake?> = _dailyIntake
+
     fun loadUserData() {
         viewModelScope.launch {
             val user = repository.getUser("default_user")
             _user.postValue(user)
-            _totalWorkouts.postValue(0)
-            _currentStreak.postValue(0)
+
+            val today = DateTimeUtils.getTodayStartTimestamp()
+            val intake = repository.getIntakeForDate(today) ?: DailyIntake(
+                date = today,
+                goalCalories = 2000f,
+                goalProtein = 150f,
+                goalCarbs = 250f,
+                goalFat = 70f,
+                waterIntakeMl = 0f
+            )
+            _dailyIntake.postValue(intake)
+            postMacroData(intake)
+
+            val programs = repository.getAllPrograms()
+            val featuredProgram = programs.firstOrNull()
+            _activeProgram.postValue(featuredProgram)
+            if (featuredProgram != null) {
+                val phase = repository.getPhaseForWeek(featuredProgram.id, featuredProgram.currentWeek)
+                _activePhase.postValue(phase)
+            } else {
+                _activePhase.postValue(null)
+            }
+
+            _totalWorkouts.postValue(repository.getTotalWorkoutsCount())
+            _currentStreak.postValue(repository.getCurrentStreak())
+            _topPR.postValue(repository.getAllExercisePRs().maxByOrNull { it.max_1rm })
         }
     }
 
-    fun getNextWorkout() {
+    fun addWater(deltaMl: Float) {
         viewModelScope.launch {
-            // TODO: Get next scheduled workout from user's program progress
-            _nextWorkout.postValue(null)
+            val updated = repository.addWaterToTodayIntake(deltaMl)
+            _dailyIntake.postValue(updated)
+            postMacroData(updated)
         }
     }
 
     fun updateWeight(newWeight: Float) {
         viewModelScope.launch {
-            val currentUser = _user.value
-            if (currentUser != null) {
-                repository.updateUser(currentUser.copy(weightKg = newWeight))
-                _user.postValue(currentUser.copy(weightKg = newWeight))
-            }
+            val currentUser = _user.value ?: User(
+                id = "default_user",
+                name = "NRfit Athlete",
+                age = 28,
+                heightCm = 175f,
+                weightKg = newWeight,
+                targetWeightKg = newWeight
+            )
+            val updated = currentUser.copy(weightKg = newWeight)
+            repository.insertUser(updated)
+            repository.insertBodyMeasurement(
+                com.yourbrand.fitness.data.model.BodyMeasurement(
+                    date = System.currentTimeMillis(),
+                    type = com.yourbrand.fitness.data.model.BodyMeasurement.MeasurementType.WEIGHT,
+                    value = newWeight
+                )
+            )
+            _user.postValue(updated)
         }
+    }
+
+    private fun postMacroData(intake: DailyIntake) {
+        _macroData.postValue(
+            MacroData(
+                proteinPercent = intake.getProteinPercent().coerceIn(0f, 100f),
+                carbsPercent = intake.getCarbsPercent().coerceIn(0f, 100f),
+                fatPercent = intake.getFatPercent().coerceIn(0f, 100f),
+                calories = intake.totalCalories,
+                goalCalories = intake.goalCalories,
+                proteinGrams = intake.totalProtein,
+                goalProtein = intake.goalProtein,
+                carbsGrams = intake.totalCarbs,
+                goalCarbs = intake.goalCarbs,
+                fatGrams = intake.totalFat,
+                goalFat = intake.goalFat,
+                waterMl = intake.waterIntakeMl
+            )
+        )
     }
 }

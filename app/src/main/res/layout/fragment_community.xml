@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/nr_background"
+        android:elevation="@dimen/elevation_level0">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/nr_background"
+            android:elevation="@dimen/elevation_level0"
+            app:title="Community"
+            app:titleTextColor="@color/nr_on_surface"
+            app:navigationIcon="@null"
+            app:menu="@menu/community_toolbar_menu" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:background="@color/nr_background"
+            app:tabIndicatorColor="@color/nr_primary"
+            app:tabIndicatorHeight="@dimen/stroke_thin"
+            app:tabSelectedTextColor="@color/nr_primary"
+            app:tabTextColor="@color/nr_on_surface_variant"
+            app:tabTextAppearance="@style/TextAppearance.NRfit.MicroLabel"
+            app:tabMode="scrollable"
+            app:tabGravity="center" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddFriend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/screen_margin_horizontal"
+        android:src="@drawable/ic_add_24"
+        android:contentDescription="Add Friend"
+        app:backgroundTint="@color/nr_primary"
+        app:tint="@color/nr_on_primary"
+        app:layout_anchor="@id/viewPager"
+        app:layout_anchorGravity="bottom|end" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

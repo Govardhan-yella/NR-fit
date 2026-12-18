@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background"
+    android:fillViewport="true"
+    android:paddingHorizontal="@dimen/screen_margin_horizontal"
+    android:paddingTop="@dimen/spacing_md"
+    android:paddingBottom="@dimen/spacing_2xl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- My Pods Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_sm">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/TextAppearance.NRfit.MicroLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/my_pods"
+                android:textColor="@color/nr_on_surface" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCreatePod"
+                style="@style/Widget.NRfit.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/button_height"
+                android:text="@string/create"
+                android:textAllCaps="false" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/myPodsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="@dimen/spacing_xl" />
+
+        <!-- Discover Pods Section -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginStart="@dimen/spacing_xxs"
+            android:text="@string/discover_pods"
+            android:textColor="@color/nr_on_surface" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/discoverPodsRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+        <!-- Empty State -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/emptyPods"
+            style="@style/Widget.NRfit.Card.Flat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_xl">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="@dimen/spacing_2xl">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="@dimen/icon_3xl"
+                    android:layout_height="@dimen/icon_3xl"
+                    android:src="@drawable/ic_group_24"
+                    android:tint="@color/nr_on_surface_variant"
+                    android:contentDescription="@string/no_pods" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:text="@string/no_pods_yet"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/nr_on_surface"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="@string/join_or_create_pod"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant"
+                    android:gravity="center" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

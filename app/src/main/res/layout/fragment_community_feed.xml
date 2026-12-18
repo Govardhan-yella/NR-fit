@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_2xl">
+
+        <!-- Create Post Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_xl"
+            app:cardElevation="0dp"
+            app:strokeWidth="@dimen/stroke_hairline"
+            app:strokeColor="@color/nr_stroke"
+            app:cardBackgroundColor="@color/nr_surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_2xl"
+                        android:layout_height="@dimen/icon_2xl"
+                        android:background="@drawable/circle_background"
+                        android:gravity="center"
+                        android:src="@drawable/ic_person_24"
+                        android:padding="@dimen/spacing_xs"
+                        android:contentDescription="User avatar" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/spacing_md"
+                        android:text="What's on your mind?"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/nr_on_surface_variant" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/stroke_hairline"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:layout_marginBottom="@dimen/spacing_md"
+                    android:background="@color/nr_stroke" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Workout"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="@color/nr_primary"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs"
+                        android:background="@drawable/chip_background"
+                        android:layout_marginEnd="@dimen/spacing_xs" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Achievement"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="@color/nr_on_surface_variant"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs"
+                        android:background="@drawable/chip_outline_background"
+                        android:layout_marginEnd="@dimen/spacing_xs" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Photo"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="@color/nr_on_surface_variant"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs"
+                        android:background="@drawable/chip_outline_background" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Friend Activities Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/friend_activities"
+            android:textAppearance="@style/TextAppearance.NRfit.MicroLabel"
+            android:textColor="@color/nr_on_surface_variant"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:layout_marginTop="@dimen/spacing_xs"/>
+
+        <!-- Friend Activities RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/feedRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false"
+            android:paddingBottom="@dimen/spacing_md" />
+
+        <!-- Empty State -->
+        <LinearLayout
+            android:id="@+id/emptyFeed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="@dimen/spacing_2xl"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_3xl"
+                android:layout_height="@dimen/icon_3xl"
+                android:src="@drawable/ic_people_24"
+                android:tint="@color/nr_on_surface_variant"
+                android:contentDescription="No activity" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text="No activity yet"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/nr_on_surface"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:text="Add friends to see their workouts and achievements here"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/nr_on_surface_variant"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Macro Ring Custom Attributes -->
+    <declare-styleable name="MacroRingView">
+        <attr name="ringColor" format="color" />
+        <attr name="progressColor" format="color" />
+        <attr name="label" format="string" />
+        <attr name="unit" format="string" />
+    </declare-styleable>
+</resources>

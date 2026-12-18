@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/card_padding"
+    android:paddingBottom="@dimen/spacing_md"
+    android:background="@color/nr_surface">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/add_custom_food"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="@color/nr_on_surface"
+        android:layout_marginBottom="@dimen/spacing_md"/>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_md"
+        android:hint="@string/food_name"
+        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+        app:boxBackgroundColor="@color/nr_surface"
+        app:boxStrokeColor="@color/nr_stroke"
+        app:boxCornerRadiusTopStart="@dimen/card_corner_sm"
+        app:boxCornerRadiusTopEnd="@dimen/card_corner_sm"
+        app:boxCornerRadiusBottomStart="@dimen/card_corner_sm"
+        app:boxCornerRadiusBottomEnd="@dimen/card_corner_sm">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etCustomFoodName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapWords"
+            android:textSize="@dimen/text_size_md"
+            android:textColor="@color/nr_on_surface"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_md"
+        android:hint="@string/calories_kcal"
+        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+        app:boxBackgroundColor="@color/nr_surface"
+        app:boxStrokeColor="@color/nr_stroke"
+        app:boxCornerRadiusTopStart="@dimen/card_corner_sm"
+        app:boxCornerRadiusTopEnd="@dimen/card_corner_sm"
+        app:boxCornerRadiusBottomStart="@dimen/card_corner_sm"
+        app:boxCornerRadiusBottomEnd="@dimen/card_corner_sm">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etCustomCalories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="numberDecimal"
+            android:textSize="@dimen/text_size_md"
+            android:textColor="@color/nr_on_surface"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="@dimen/spacing_md"
+        android:weightSum="3">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/spacing_xs"
+            android:hint="@string/protein_g"
+            style="@style/Widget.NRfit.TextInputLayout.Outlined"
+            app:boxBackgroundColor="@color/nr_surface"
+            app:boxStrokeColor="@color/nr_stroke"
+            app:boxCornerRadiusTopStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusTopEnd="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomEnd="@dimen/card_corner_sm">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCustomProtein"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/nr_on_surface"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:layout_marginEnd="@dimen/spacing_xs"
+            android:hint="@string/carbs_g"
+            style="@style/Widget.NRfit.TextInputLayout.Outlined"
+            app:boxBackgroundColor="@color/nr_surface"
+            app:boxStrokeColor="@color/nr_stroke"
+            app:boxCornerRadiusTopStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusTopEnd="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomEnd="@dimen/card_corner_sm">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCustomCarbs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/nr_on_surface"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:hint="@string/fat_g"
+            style="@style/Widget.NRfit.TextInputLayout.Outlined"
+            app:boxBackgroundColor="@color/nr_surface"
+            app:boxStrokeColor="@color/nr_stroke"
+            app:boxCornerRadiusTopStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusTopEnd="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomEnd="@dimen/card_corner_sm">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCustomFat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/nr_on_surface"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        android:weightSum="2">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/spacing_xs"
+            android:hint="@string/quantity"
+            style="@style/Widget.NRfit.TextInputLayout.Outlined"
+            app:boxBackgroundColor="@color/nr_surface"
+            app:boxStrokeColor="@color/nr_stroke"
+            app:boxCornerRadiusTopStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusTopEnd="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomEnd="@dimen/card_corner_sm">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCustomQuantity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/nr_on_surface"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:hint="@string/unit_g_oz_etc"
+            style="@style/Widget.NRfit.TextInputLayout.Outlined"
+            app:boxBackgroundColor="@color/nr_surface"
+            app:boxStrokeColor="@color/nr_stroke"
+            app:boxCornerRadiusTopStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusTopEnd="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomStart="@dimen/card_corner_sm"
+            app:boxCornerRadiusBottomEnd="@dimen/card_corner_sm">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCustomUnit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/nr_on_surface"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSave"
+        style="@style/Widget.NRfit.Button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:text="@string/save"
+        android:layout_marginTop="@dimen/spacing_md"/>
+</LinearLayout>

@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/nr_background"
+        android:fillViewport="true"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_xxl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:text="@string/progress_photos" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/compare_your_transformation"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/nr_on_surface_variant"
+            android:layout_marginBottom="@dimen/spacing_lg"/>
+
+        <!-- Angle Selector -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NRfit.Card.Flat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_xl">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/TextAppearance.NRfit.MicroLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/select_angle"
+                    android:layout_marginBottom="@dimen/spacing_sm"/>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupAngles"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/chip_height"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/spacing_xs"
+                    android:paddingBottom="@dimen/spacing_xs"
+                    app:chipSpacing="@dimen/chip_spacing"
+                    app:chipSpacingHorizontal="@dimen/chip_spacing"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFront"
+                        style="@style/Widget.NRfit.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/chip_height"
+                        android:text="@string/front"
+                        android:checkable="true" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSide"
+                        style="@style/Widget.NRfit.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/chip_height"
+                        android:text="@string/side"
+                        android:checkable="true" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipBack"
+                        style="@style/Widget.NRfit.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/chip_height"
+                        android:text="@string/back"
+                        android:checkable="true" />
+                </com.google.android.material.chip.ChipGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Comparison View -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NRfit.Card.Flat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:id="@+id/cardComparison"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            app:cardCornerRadius="@dimen/card_corner_xl">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvComparisonTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/side_by_side"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/nr_on_surface"
+                    android:layout_marginBottom="@dimen/spacing_md"/>
+
+                <LinearLayout
+                    android:id="@+id/llComparisonImages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginBottom="@dimen/spacing_md">
+
+                    <!-- Before Image -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvBeforeLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/before"
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
+                            android:textColor="@color/nr_on_surface_variant"
+                            android:layout_marginBottom="@dimen/spacing_xs"/>
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivBefore"
+                            android:layout_width="@dimen/photo_width"
+                            android:layout_height="@dimen/photo_height"
+                            android:scaleType="centerCrop"
+                            android:background="@color/nr_surface_variant"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CornerMedium"
+                            android:contentDescription="@string/before_photo"/>
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvBeforeDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/nr_on_surface_variant"
+                            android:layout_marginTop="@dimen/spacing_xs"/>
+                    </LinearLayout>
+
+                    <!-- After Image -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="@dimen/spacing_xs">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvAfterLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/after"
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
+                            android:textColor="@color/nr_on_surface_variant"
+                            android:layout_marginBottom="@dimen/spacing_xs"/>
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivAfter"
+                            android:layout_width="@dimen/photo_width"
+                            android:layout_height="@dimen/photo_height"
+                            android:scaleType="centerCrop"
+                            android:background="@color/nr_surface_variant"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CornerMedium"
+                            android:contentDescription="@string/after_photo"/>
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvAfterDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/nr_on_surface_variant"
+                            android:layout_marginTop="@dimen/spacing_xs"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="@dimen/spacing_xs">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectBefore"
+                        style="@style/Widget.NRfit.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/button_height"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_weight="1"
+                        android:text="@string/select_before"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectAfter"
+                        style="@style/Widget.NRfit.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/button_height"
+                        android:layout_weight="1"
+                        android:text="@string/select_after"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Photo Grid -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/all_photos"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:layout_marginTop="@dimen/spacing_xs"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPhotos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"/>
+
+        <!-- FAB -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabAddPhoto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginEnd="@dimen/screen_margin_horizontal"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:contentDescription="@string/add_photo"
+            app:srcCompat="@drawable/ic_camera_24"
+            app:backgroundTint="@color/nr_primary"
+            app:tint="@color/nr_on_primary"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

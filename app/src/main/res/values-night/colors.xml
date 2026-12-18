@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NRfit Dark Palette — Refined Subtle Elegance -->
+    <color name="nr_primary">#FF2FD6AF</color>
+    <color name="nr_primary_variant">#FF1FB892</color>
+    <color name="nr_primary_soft">#FF0C2A25</color>
+    <color name="nr_primary_10">#1A2FD6AF</color>
+    <color name="nr_on_primary">#FF041512</color>
+
+    <color name="nr_secondary">#FF8FD0C4</color>
+    <color name="nr_secondary_variant">#FF70B8A3</color>
+    <color name="nr_on_secondary">#FF041512</color>
+
+    <!-- Surfaces — softer, more readable with subtle warmth -->
+    <color name="nr_background">#FF0C100F</color>
+    <color name="nr_surface">#FF141A19</color>
+    <color name="nr_surface_elevated">#FF1C2221</color>
+    <color name="nr_surface_variant">#FF202827</color>
+    <color name="nr_on_surface">#FFECEDED</color>
+    <color name="nr_on_surface_variant">#FF949A99</color>
+    <color name="nr_stroke">#FF2C3332</color>
+    <color name="nr_outline">#FF424A49</color>
+    <color name="nr_outline_strong">#FF58605F</color>
+
+    <!-- Error -->
+    <color name="nr_error">#FFFF8A7A</color>
+    <color name="nr_on_error">#FF3A1A16</color>
+
+    <!-- Macro & Hydration indicators — refined for harmony -->
+    <color name="proteincolor">#FF4ED996</color>
+    <color name="proteincolor_dark">#FF37B578</color>
+    <color name="carbscolor">#FF6EB8E8</color>
+    <color name="carbscolor_dark">#FF5298C0</color>
+    <color name="fatcolor">#FFFFAF5E</color>
+    <color name="fatcolor_dark">#FFE09045</color>
+    <color name="caloriescolor">#FF2FD6AF</color>
+    <color name="caloriescolor_dark">#FF1FB892</color>
+    <color name="watercolor">#FF5FD3E8</color>
+    <color name="watercolor_dark">#FF45B8CB</color>
+
+    <!-- Semantic -->
+    <color name="success">#FF4ED996</color>
+    <color name="warning">#FFFFAF5E</color>
+
+    <!-- Difficulty & Accent chips — more muted -->
+    <color name="green_200">#FF14382C</color>
+    <color name="yellow_200">#FF382E14</color>
+    <color name="red_200">#FF381C16</color>
+    <color name="blue_200">#FF142A38</color>
+    <color name="green_500">#FF4ED996</color>
+    <color name="yellow_500">#FFF0C85E</color>
+    <color name="orange_500">#FFFFAF5E</color>
+    <color name="red_500">#FFFF8A7A</color>
+    <color name="blue_500">#FF6EB8E8</color>
+    <color name="gray">#FF828887</color>
+
+    <color name="light_gray">#FF2C3332</color>
+
+    <!-- Chip Styles -->
+    <color name="nr_chip_background">#FF1C2322</color>
+    <color name="nr_chip_text">#FFECEDED</color>
+
+    <!-- Scan Food Overlay -->
+    <color name="nr_scrim">#80000000</color>
+
+    <!-- Macro colors for food log -->
+    <color name="nr_protein">#FF4ED996</color>
+    <color name="nr_carbs">#FF6EB8E8</color>
+    <color name="nr_fat">#FFFFAF5E</color>
+</resources>

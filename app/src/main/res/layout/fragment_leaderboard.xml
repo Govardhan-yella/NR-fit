@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_2xl">
+
+        <!-- Filter Chips -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/periodChipGroup"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chip_height"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xs"
+            app:singleSelection="true"
+            app:chipSpacing="@dimen/chip_spacing"
+            app:chipSpacingHorizontal="@dimen/chip_spacing">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDaily"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Daily"
+                android:checkable="true"
+                android:checked="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipWeekly"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Weekly"
+                android:checkable="true"
+                android:checked="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMonthly"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Monthly"
+                android:checkable="true"
+                android:checked="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAllTime"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="All Time"
+                android:checkable="true"
+                android:checked="false" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/categoryChipGroup"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/chip_height"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_xs"
+            android:paddingBottom="@dimen/spacing_xs"
+            app:singleSelection="true"
+            app:chipSpacing="@dimen/chip_spacing"
+            app:chipSpacingHorizontal="@dimen/chip_spacing">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipXP"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="XP"
+                android:checkable="true"
+                android:checked="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipCalories"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Calories"
+                android:checkable="true"
+                android:checked="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipWorkouts"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Workouts"
+                android:checkable="true"
+                android:checked="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStreak"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Streak"
+                android:checkable="true"
+                android:checked="false" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- Top 3 Podium -->
+        <LinearLayout
+            android:id="@+id/podiumContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_xl"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="@dimen/card_padding">
+
+            <!-- 2nd Place -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="@dimen/spacing_xl">
+
+                <FrameLayout
+                    android:layout_width="@dimen/icon_3xl"
+                    android:layout_height="@dimen/icon_3xl"
+                    android:background="@drawable/circle_background_silver"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tvSecondPlace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="2"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvSecondName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="Runner Up"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="@color/nr_on_surface"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/tvSecondScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:text="1,234 XP"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+            </LinearLayout>
+
+            <!-- 1st Place -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="0dp">
+
+                <FrameLayout
+                    android:layout_width="@dimen/icon_4xl"
+                    android:layout_height="@dimen/icon_4xl"
+                    android:background="@drawable/circle_background_gold"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tvFirstPlace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1"
+                        android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvFirstName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="Champion"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/nr_on_surface"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/tvFirstScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:text="2,567 XP"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_primary"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- 3rd Place -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="@dimen/spacing_2xl">
+
+                <FrameLayout
+                    android:layout_width="@dimen/icon_2xl"
+                    android:layout_height="@dimen/icon_2xl"
+                    android:background="@drawable/circle_background_bronze"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/tvThirdPlace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvThirdName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="Third Place"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="@color/nr_on_surface"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/tvThirdScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:text="987 XP"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Full Leaderboard -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:text="Full Rankings"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="@color/nr_on_surface"
+            android:textStyle="bold" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/leaderboardRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+        <!-- Empty State -->
+        <LinearLayout
+            android:id="@+id/emptyLeaderboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="@dimen/spacing_2xl"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_3xl"
+                android:layout_height="@dimen/icon_3xl"
+                android:src="@drawable/ic_trophy_24"
+                android:tint="@color/nr_on_surface_variant"
+                android:contentDescription="No leaderboard data" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="No leaderboard data"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/nr_on_surface"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

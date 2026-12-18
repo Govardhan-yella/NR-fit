@@ -1,143 +1,671 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_surface"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/nr_background"
+    android:fillViewport="true">
 
-    <!-- Welcome Text -->
-    <TextView
-        android:id="@+id/tvWelcome"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="Welcome back!"
-        android:textColor="@color/nr_on_surface"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-    <!-- Next Workout Card -->
-    <LinearLayout
-        android:id="@+id/nextWorkoutCard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="80dp"
-        android:layout_marginBottom="24dp"
-        android:background="@drawable/card_background_simple"
-        android:padding="16dp"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvWorkoutTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Next Workout"
-            android:textColor="#FF000000"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:layout_marginTop="8dp"
-            android:text="Upper Body Strength"
-            android:textColor="#FF757575"
-            android:textSize="16sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="3 exercises • 45 min"
-            android:textColor="#FF757575"
-            android:textSize="14sp" />
-    </LinearLayout>
-
-    <!-- Stats Row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:background="#FFCCCCCC"
-        android:padding="16dp">
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_lg"
+        android:paddingBottom="@dimen/spacing_xxl">
 
+        <!-- Header Bar with Streak Pill & Community Button -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/textTotalWorkouts"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="0"
-                android:textColor="#FF000000"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/textCurrentStreak"
+                <TextView
+                    android:id="@+id/tvDateSubhead"
+                    style="@style/TextAppearance.NRfit.MicroLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TODAY'S BRIEF" />
+
+                <TextView
+                    android:id="@+id/tvWelcome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:text="Ready to train"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textColor="@color/nr_on_surface"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Streak Pill -->
+            <LinearLayout
+                android:id="@+id/pillStreak"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Streak"
-                android:textColor="#FF757575"
-                android:textSize="14sp" />
+                android:layout_height="@dimen/chip_height"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:background="@drawable/chip_background"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/chip_padding_horizontal"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_sm"
+                    android:layout_height="@dimen/icon_size_sm"
+                    android:src="@drawable/ic_fire_24"
+                    app:tint="@color/warning" />
+
+                <TextView
+                    android:id="@+id/textCurrentStreak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:fontFeatureSettings="tnum"
+                    android:text="0d"
+                    android:textColor="@color/nr_on_surface"
+                    android:textSize="@dimen/text_size_sm"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Community Shortcut -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnCommunityShortcut"
+                android:layout_width="@dimen/fab_size_sm"
+                android:layout_height="@dimen/fab_size_sm"
+                app:cardBackgroundColor="@color/nr_surface"
+                app:cardCornerRadius="@dimen/card_radius_xl"
+                app:cardElevation="@dimen/elevation_level0"
+                app:strokeColor="@color/nr_stroke"
+                app:strokeWidth="@dimen/stroke_thin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_md"
+                    android:layout_height="@dimen/icon_size_md"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_people_24"
+                    app:tint="@color/nr_on_surface" />
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <!-- WIDGET 1: Today's Training Hero (STNDRD-style) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/nextWorkoutCard"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:cardBackgroundColor="@color/nr_surface"
+            app:cardCornerRadius="@dimen/card_radius_lg"
+            app:cardElevation="@dimen/elevation_level0"
+            app:strokeColor="@color/nr_stroke"
+            app:strokeWidth="@dimen/stroke_thin"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
 
-            <TextView
-                android:id="@+id/textCurrentWeight"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="0 kg"
-                android:textColor="#FF000000"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding_lg">
 
-            <TextView
-                android:id="@+id/textTargetWeight"
-                android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvWorkoutTitle"
+                        style="@style/TextAppearance.NRfit.MicroLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="NEXT SESSION" />
+
+                    <TextView
+                        android:id="@+id/tvPhaseBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/chip_background"
+                        android:paddingHorizontal="@dimen/chip_padding_horizontal"
+                        android:paddingVertical="@dimen/spacing_xs"
+                        android:text="Accumulation • Wk 1"
+                        android:textColor="@color/nr_primary"
+                        android:textSize="@dimen/text_size_xs"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvWorkoutName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="StrongLifts 5x5"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textColor="@color/nr_on_surface"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvWorkoutDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:text="45 min • Progressive overload"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStartTodayWorkout"
+                        style="@style/Widget.NRfit.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/button_height"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:layout_weight="1"
+                        android:text="Start Session"
+                        app:icon="@drawable/ic_dumbbell_24"
+                        app:iconSize="@dimen/icon_size_md" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenPrograms"
+                        style="@style/Widget.NRfit.Button.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/button_height"
+                        android:layout_marginStart="@dimen/spacing_sm"
+                        android:text="Programs" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- WIDGET 2: Unified Fuel & Macro Bento Widget -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/fuelBentoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:cardBackgroundColor="@color/nr_surface"
+            app:cardCornerRadius="@dimen/card_radius_lg"
+            app:cardElevation="@dimen/elevation_level0"
+            app:strokeColor="@color/nr_stroke"
+            app:strokeWidth="@dimen/stroke_thin"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Target Weight"
-                android:textColor="#FF757575"
-                android:textSize="14sp" />
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvIntakeHeader"
+                            style="@style/TextAppearance.NRfit.MicroLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="DAILY FUEL" />
+
+                        <TextView
+                            android:id="@+id/tvCalories"
+                            style="@style/TextAppearance.NRfit.Metric"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:text="0 / 2000 kcal"
+                            android:textColor="@color/nr_on_surface"
+                            android:textSize="@dimen/text_size_xl" />
+
+                        <TextView
+                            android:id="@+id/tvIntakeSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:fontFeatureSettings="tnum"
+                            android:text="P 0g • C 0g • F 0g"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/nr_on_surface_variant" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvCaloriesRemaining"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/chip_background"
+                        android:fontFeatureSettings="tnum"
+                        android:paddingHorizontal="@dimen/chip_padding_horizontal"
+                        android:paddingVertical="@dimen/spacing_xs"
+                        android:text="2000 left"
+                        android:textColor="@color/nr_primary"
+                        android:textSize="@dimen/text_size_sm"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Macro Rings Row -->
+                <LinearLayout
+                    android:id="@+id/macroRingsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <com.yourbrand.fitness.ui.components.MacroRingView
+                        android:id="@+id/macroProteinRing"
+                        android:layout_width="@dimen/ring_size_lg"
+                        android:layout_height="@dimen/ring_size_lg"
+                        android:layout_marginEnd="@dimen/spacing_md"
+                        app:label="Protein"
+                        app:progressColor="@color/nr_primary" />
+
+                    <com.yourbrand.fitness.ui.components.MacroRingView
+                        android:id="@+id/macroCarbsRing"
+                        android:layout_width="@dimen/ring_size_lg"
+                        android:layout_height="@dimen/ring_size_lg"
+                        android:layout_marginEnd="@dimen/spacing_md"
+                        app:label="Carbs"
+                        app:progressColor="@color/carbscolor" />
+
+                    <com.yourbrand.fitness.ui.components.MacroRingView
+                        android:id="@+id/macroFatsRing"
+                        android:layout_width="@dimen/ring_size_lg"
+                        android:layout_height="@dimen/ring_size_lg"
+                        app:label="Fats"
+                        app:progressColor="@color/fatcolor" />
+                </LinearLayout>
+
+                <!-- Quick Fuel Actions inside Widget -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickScanFood"
+                        style="@style/Widget.NRfit.Button.Tonal"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/button_height_sm"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:layout_weight="1"
+                        android:text="Scan Barcode"
+                        app:icon="@drawable/ic_camera_24"
+                        app:iconSize="@dimen/icon_size_md" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickAddFood"
+                        style="@style/Widget.NRfit.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/button_height_sm"
+                        android:layout_weight="1"
+                        android:text="Log Meal"
+                        app:icon="@drawable/ic_add_24"
+                        app:iconSize="@dimen/icon_size_md" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- WIDGET 3 & 4: Hydration + Weight Quick-Check-In (2-Column Bento) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <!-- Hydration In-App Widget -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/hydrationWidgetCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/nr_surface"
+                app:cardCornerRadius="@dimen/card_radius_lg"
+                app:cardElevation="@dimen/elevation_level0"
+                app:strokeColor="@color/nr_stroke"
+                app:strokeWidth="@dimen/stroke_thin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_md">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_size_sm"
+                            android:layout_height="@dimen/icon_size_sm"
+                            android:src="@drawable/ic_water_drop_24"
+                            app:tint="@color/watercolor" />
+
+                        <TextView
+                            style="@style/TextAppearance.NRfit.MicroLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_xs"
+                            android:text="HYDRATION" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvWidgetWaterValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:fontFeatureSettings="tnum"
+                        android:text="0.0 / 4.0 L"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/nr_on_surface"
+                        android:textStyle="bold" />
+
+                    <ProgressBar
+                        android:id="@+id/progressWidgetWater"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/progress_thin"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:max="4000"
+                        android:progress="0"
+                        android:progressTint="@color/watercolor" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnWater250"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/spacing_xs"
+                            android:layout_weight="1"
+                            android:background="@drawable/chip_background"
+                            android:gravity="center"
+                            android:paddingVertical="@dimen/spacing_xs"
+                            android:text="+250ml"
+                            android:textColor="@color/watercolor"
+                            android:textSize="@dimen/text_size_xs"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackgroundBorderless" />
+
+                        <TextView
+                            android:id="@+id/btnWater500"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/chip_background"
+                            android:gravity="center"
+                            android:paddingVertical="@dimen/spacing_xs"
+                            android:text="+500ml"
+                            android:textColor="@color/watercolor"
+                            android:textSize="@dimen/text_size_xs"
+                            android:textStyle="bold"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackgroundBorderless" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Weight & Check-In In-App Widget -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/weightCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/nr_surface"
+                app:cardCornerRadius="@dimen/card_radius_lg"
+                app:cardElevation="@dimen/elevation_level0"
+                app:strokeColor="@color/nr_stroke"
+                app:strokeWidth="@dimen/stroke_thin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_md">
+
+                    <TextView
+                        style="@style/TextAppearance.NRfit.MicroLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BODY WEIGHT" />
+
+                    <TextView
+                        android:id="@+id/textCurrentWeight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:fontFeatureSettings="tnum"
+                        android:text="75.0 kg"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/nr_on_surface"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/textTargetWeight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:fontFeatureSettings="tnum"
+                        android:text="Target: 70 kg"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/nr_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/btnQuickLogWeight"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:background="@drawable/chip_background"
+                        android:gravity="center"
+                        android:paddingVertical="@dimen/spacing_xs"
+                        android:text="Log Weight"
+                        android:textColor="@color/nr_primary"
+                        android:textSize="@dimen/text_size_xs"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackgroundBorderless" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
+
+        <!-- WIDGET 5: PR & Sessions Pulse + Quick Hub Shortcuts -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/totalWorkoutsCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/nr_surface"
+                app:cardCornerRadius="@dimen/card_radius_lg"
+                app:cardElevation="@dimen/elevation_level0"
+                app:strokeColor="@color/nr_stroke"
+                app:strokeWidth="@dimen/stroke_thin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_md">
+
+                    <TextView
+                        style="@style/TextAppearance.NRfit.MicroLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SESSIONS" />
+
+                    <TextView
+                        android:id="@+id/textTotalWorkouts"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:fontFeatureSettings="tnum"
+                        android:text="0"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        android:textColor="@color/nr_on_surface"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/prPulseCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/nr_surface"
+                app:cardCornerRadius="@dimen/card_radius_lg"
+                app:cardElevation="@dimen/elevation_level0"
+                app:strokeColor="@color/nr_stroke"
+                app:strokeWidth="@dimen/stroke_thin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_md">
+
+                    <TextView
+                        style="@style/TextAppearance.NRfit.MicroLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BEST 1RM PR" />
+
+                    <TextView
+                        android:id="@+id/tvTopPRValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:ellipsize="end"
+                        android:fontFeatureSettings="tnum"
+                        android:maxLines="1"
+                        android:text="Tap to view"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/nr_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Quick-Jump Strip to Previously Hidden Tools -->
+        <TextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:text="QUICK MODULES" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTilePRs"
+                    style="@style/Widget.NRfit.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:text="PRs &amp; 1RM"
+                    app:icon="@drawable/ic_bolt_24"
+                    app:iconSize="@dimen/icon_size_sm" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTilePeriodization"
+                    style="@style/Widget.NRfit.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:text="Phases"
+                    app:icon="@drawable/ic_trending_up_24"
+                    app:iconSize="@dimen/icon_size_sm" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTileBody"
+                    style="@style/Widget.NRfit.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:text="Body Stats"
+                    app:icon="@drawable/ic_person_24"
+                    app:iconSize="@dimen/icon_size_sm" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTilePhotos"
+                    style="@style/Widget.NRfit.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
+                    android:text="Photos"
+                    app:icon="@drawable/ic_photo_library_24"
+                    app:iconSize="@dimen/icon_size_sm" />
+            </LinearLayout>
+        </HorizontalScrollView>
 
     </LinearLayout>
-
-    <!-- Current Weight Section -->
-    <TextView
-        android:id="@+id/tvWeightLabel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Current Weight"
-        android:textColor="@color/nr_on_surface"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp" />
-
-    <TextView
-        android:id="@+id/tvWeightValue"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="0 kg"
-        android:textColor="@color/nr_on_surface"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-</LinearLayout>
+</androidx.core.widget.NestedScrollView>

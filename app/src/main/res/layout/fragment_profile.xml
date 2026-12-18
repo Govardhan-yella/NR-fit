@@ -1,137 +1,279 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/nr_background"
+    android:fillViewport="true">
 
-    <!-- Profile Header -->
     <LinearLayout
+        android:id="@+id/rootContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:orientation="vertical"
-        android:layout_marginBottom="32dp">
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_2xl">
 
-        <FrameLayout
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:background="@drawable/circle_background"
-            android:gravity="center">
+        <!-- Profile Header Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:cardBackgroundColor="@color/nr_surface"
+            app:cardCornerRadius="@dimen/card_corner_xl"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/nr_stroke"
+            app:strokeWidth="@dimen/stroke_thin"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
 
-            <TextView
-                android:layout_width="60dp"
-                android:layout_height="60dp"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="N"
-                android:textColor="@android:color/white"
-                android:textSize="40sp"
-                android:textStyle="bold" />
-        </FrameLayout>
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding_lg">
 
+                <FrameLayout
+                    android:layout_width="@dimen/icon_3xl"
+                    android:layout_height="@dimen/icon_3xl"
+                    android:background="@drawable/circle_background">
+
+                    <TextView
+                        android:id="@+id/tvInitial"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="N"
+                        android:textColor="@color/nr_on_primary"
+                        android:textSize="@dimen/text_size_3xl"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="NRfit Athlete"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textColor="@color/nr_on_surface"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xxs"
+                    android:text="Strength &amp; Nutrition"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/nr_on_surface_variant" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditProfile"
+                    style="@style/Widget.NRfit.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="Edit Profile"
+                    app:icon="@drawable/ic_edit_24"
+                    app:iconSize="@dimen/icon_sm" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Stats Bento Grid -->
         <TextView
-            android:id="@+id/tvUserName"
+            android:id="@+id/tvStatsHeader"
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:text="ATHLETE METRICS" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:text="NR fit"
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
-        <TextView
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xxs"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/nr_surface"
+                app:cardCornerRadius="@dimen/card_corner_xl"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/nr_stroke"
+                app:strokeWidth="@dimen/stroke_thin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_md">
+
+                    <TextView
+                        android:id="@+id/tvAge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:text="Age: 30"
+                        android:textColor="@color/nr_on_surface"
+                        android:textSize="@dimen/text_size_md"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvHeight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xxs"
+                        android:fontFeatureSettings="tnum"
+                        android:text="Height: 175 cm"
+                        android:textColor="@color/nr_on_surface_variant"
+                        android:textSize="@dimen/text_size_sm" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xxs"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/nr_surface"
+                app:cardCornerRadius="@dimen/card_corner_xl"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/nr_stroke"
+                app:strokeWidth="@dimen/stroke_thin"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_md">
+
+                    <TextView
+                        android:id="@+id/tvWeight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:text="Weight: 75 kg"
+                        android:textColor="@color/nr_on_surface"
+                        android:textSize="@dimen/text_size_md"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTargetWeight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xxs"
+                        android:fontFeatureSettings="tnum"
+                        android:text="Target: 70 kg"
+                        android:textColor="@color/nr_primary"
+                        android:textSize="@dimen/text_size_sm"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Theme Toggle Card -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Fitness Enthusiast"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="16sp" />
+            android:layout_marginBottom="@dimen/spacing_md"
+            app:cardBackgroundColor="@color/nr_surface"
+            app:cardCornerRadius="@dimen/card_corner_xl"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/nr_stroke"
+            app:strokeWidth="@dimen/stroke_thin"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/card_padding_lg"
+                android:paddingVertical="@dimen/spacing_md">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Obsidian Dark Mode"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        android:textColor="@color/nr_on_surface"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="High-contrast gym-ready theme"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/nr_on_surface_variant" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchDarkMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Hub Shortcuts -->
+        <TextView
+            style="@style/TextAppearance.NRfit.MicroLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:text="COMMUNITY &amp; TRAINING TOOLS" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenCommunity"
+            style="@style/Widget.NRfit.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:gravity="start|center_vertical"
+            android:text="Community, Pods &amp; Leaderboard"
+            app:icon="@drawable/ic_people_24"
+            app:iconSize="@dimen/icon_sm" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenPeriodization"
+            style="@style/Widget.NRfit.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginBottom="@dimen/spacing_xs"
+            android:gravity="start|center_vertical"
+            android:text="Training Phases &amp; Periodization"
+            app:icon="@drawable/ic_trending_up_24"
+            app:iconSize="@dimen/icon_sm" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenPRDashboard"
+            style="@style/Widget.NRfit.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:gravity="start|center_vertical"
+            android:text="Personal Records &amp; 1RM Analytics"
+            app:icon="@drawable/ic_bolt_24"
+            app:iconSize="@dimen/icon_sm" />
+
     </LinearLayout>
-
-    <!-- Stats Section -->
-    <TextView
-        android:id="@+id/tvStatsHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Your Stats"
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
-
-    <!-- Age -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvAge"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Age: 30"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="16sp" />
-    </LinearLayout>
-
-    <!-- Height -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvHeight"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Height: 175 cm"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="16sp" />
-    </LinearLayout>
-
-    <!-- Weight -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvWeight"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Weight: 75 kg"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="16sp" />
-    </LinearLayout>
-
-    <!-- Target Weight -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/tvTargetWeight"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Target Weight: 70 kg"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="16sp" />
-    </LinearLayout>
-
-    <!-- Edit Button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnEditProfile"
-        style="@style/Widget.Material3.Button"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Edit Profile" />
-
-</LinearLayout>
+</androidx.core.widget.NestedScrollView>

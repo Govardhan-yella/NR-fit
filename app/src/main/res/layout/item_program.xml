@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_xs"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    style="@style/Widget.NRfit.Card.Flat">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/card_padding">
+
+        <TextView
+            android:id="@+id/tvProgramName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_xxs"
+            android:text="Program Name"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+            android:textColor="@color/nr_on_surface"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="@dimen/text_sm"
+            android:autoSizeMaxTextSize="@dimen/text_xl"
+            android:autoSizeStepGranularity="1sp" />
+
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            android:text="Description"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/nr_on_surface_variant"
+            app:layout_constraintTop_toBottomOf="@id/tvProgramName"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/tvDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="Duration"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/nr_on_surface_variant"
+            app:layout_constraintTop_toBottomOf="@id/tvDescription"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/chip_height"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="Difficulty"
+            android:textSize="@dimen/text_xs"
+            app:chipStrokeColor="@color/nr_outline"
+            app:chipStrokeWidth="1dp"
+            style="@style/Widget.NRfit.Chip.Filter"
+            app:layout_constraintTop_toBottomOf="@id/tvDuration"
+            app:layout_constraintStart_toEndOf="@id/tvDuration" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipPremium"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/chip_height"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="Premium"
+            android:textSize="@dimen/text_xs"
+            android:visibility="gone"
+            app:chipBackgroundColor="@color/nr_surface_variant"
+            style="@style/Widget.NRfit.Chip.Filter"
+            app:layout_constraintTop_toBottomOf="@id/tvDuration"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

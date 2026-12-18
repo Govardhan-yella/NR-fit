@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/nr_background"
+        android:fillViewport="true"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_md"
+        android:paddingBottom="@dimen/spacing_2xl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header -->
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/periodization"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="@color/nr_on_surface"
+                android:layout_marginBottom="@dimen/spacing_xxs"/>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/manage_training_phases"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/nr_on_surface_variant"
+                android:layout_marginBottom="@dimen/spacing_lg"/>
+
+            <!-- Current Program Info Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NRfit.Card.Flat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:id="@+id/cardCurrentProgram"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_lg">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/active_program"
+                            android:textAppearance="?attr/textAppearanceTitleSmall"
+                            android:textColor="@color/nr_on_surface_variant"
+                            android:layout_marginBottom="@dimen/spacing_xxs"/>
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvProgramName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="--"
+                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                            android:textColor="@color/nr_on_surface"
+                            android:layout_marginBottom="@dimen/spacing_md"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvPeriodizationType"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/periodization_type"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/nr_on_surface_variant"/>
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvPeriodizationTypeValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="--"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    android:textColor="@color/nr_primary"/>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="end">
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvCurrentPhase"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/current_phase"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/nr_on_surface_variant"/>
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvCurrentPhaseValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="--"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    android:textColor="@color/nr_primary"/>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="end">
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvCurrentWeek"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/week"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/nr_on_surface_variant"/>
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvCurrentWeekValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="--"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    android:textColor="@color/nr_primary"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Progress Bar -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="@dimen/spacing_md">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvProgressLabel"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/phase_progress"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="@color/nr_on_surface_variant"/>
+
+                                <com.google.android.material.textview.MaterialTextView
+                                    android:id="@+id/tvProgressPercent"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0%"
+                                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                                    android:textColor="@color/nr_primary"/>
+                            </LinearLayout>
+
+                            <com.google.android.material.progressindicator.LinearProgressIndicator
+                                android:id="@+id/progressPhase"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/stroke_thick"
+                                android:layout_marginTop="@dimen/spacing_xxs"
+                                android:progress="0"
+                                app:indicatorColor="@color/nr_primary"
+                                app:trackColor="@color/nr_outline"
+                                app:trackCornerRadius="@dimen/card_corner_xs"/>
+                        </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Phases List -->
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/program_phases"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/nr_on_surface"
+                android:layout_marginBottom="@dimen/spacing_xs"
+                android:layout_marginTop="@dimen/spacing_xs"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPhases"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"/>
+
+            <!-- Phase Detail Card (shown when phase selected) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NRfit.Card.Flat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:id="@+id/cardPhaseDetail"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_lg">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvPhaseDetailTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/phase_details"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            android:textColor="@color/nr_on_surface"
+                            android:layout_marginBottom="@dimen/spacing_md"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="@dimen/spacing_xs">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/volume_multiplier"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="@color/nr_on_surface_variant"/>
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/tvVolumeMultiplier"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1.0x"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/nr_on_surface"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="@dimen/spacing_xs">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/intensity_multiplier"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="@color/nr_on_surface_variant"/>
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/tvIntensityMultiplier"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1.0x"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/nr_on_surface"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="@dimen/spacing_xs">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/target_rpe"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="@color/nr_on_surface_variant"/>
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/tvTargetRPE"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="8"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/nr_on_surface"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="@dimen/spacing_xs">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/duration_weeks"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="@color/nr_on_surface_variant"/>
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/tvDurationWeeks"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/nr_on_surface"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="@dimen/spacing_xs">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/focus"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="@color/nr_on_surface_variant"/>
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/tvFocus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="--"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="@color/nr_on_surface"/>
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAdvancePhase"
+                            style="@style/Widget.NRfit.Button.Filled"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/button_height"
+                            android:layout_marginTop="@dimen/spacing_md"
+                            android:text="@string/advance_to_next_phase"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Phase Progression Chart -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.NRfit.Card.Flat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:id="@+id/cardPhaseChart"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_lg">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Phase Progression"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/nr_on_surface"
+                        android:layout_marginBottom="@dimen/spacing_md"/>
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartPhaseProgression"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/chart_height_lg" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Regenerate Phases Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRegenerate"
+                style="@style/Widget.NRfit.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:text="Regenerate Phases"
+                android:visibility="gone"/>
+
+            <!-- No Program State -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvNoProgram"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/no_active_program"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="@color/nr_on_surface_variant"
+                android:layout_marginTop="@dimen/spacing_xxl"
+                android:visibility="gone"/>
+
+            <!-- Add Phase FAB (for creating new programs) -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fabAddPhase"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginEnd="@dimen/screen_margin_horizontal"
+                android:layout_marginBottom="@dimen/spacing_md"
+                android:contentDescription="@string/add_phase"
+                app:srcCompat="@drawable/ic_add_24"
+                app:backgroundTint="@color/nr_primary"
+                app:tint="@color/nr_on_primary"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

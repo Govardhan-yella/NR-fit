@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nr_background">
+
+    <!-- Top Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarMealSnap"
+        style="@style/Widget.NRfit.Toolbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/ic_close_24"
+        app:navigationIconTint="@color/nr_on_surface"
+        app:title="AI Meal Snap"
+        app:titleTextColor="@color/nr_on_surface" />
+
+    <!-- Camera View (Initial State) -->
+    <LinearLayout
+        android:id="@+id/layoutCameraView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_xl"
+        app:layout_constraintBottom_toTopOf="@id/bottomControlsPill"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarMealSnap">
+
+        <ImageView
+            android:layout_width="@dimen/icon_3xl"
+            android:layout_height="@dimen/icon_3xl"
+            android:src="@drawable/ic_camera_24"
+            app:tint="@color/nr_on_surface_variant" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:text="Snap Your Meal"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textColor="@color/nr_on_surface"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/spacing_xl"
+            android:text="Take a photo of your meal and let AI estimate macros instantly"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/nr_on_surface_variant" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCamera"
+                style="@style/Widget.NRfit.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_marginEnd="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:text="Take Photo"
+                app:icon="@drawable/ic_camera_24"
+                app:iconSize="@dimen/icon_size_md" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGallery"
+                style="@style/Widget.NRfit.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_weight="1"
+                android:text="Choose Photo"
+                app:icon="@drawable/ic_photo_library_24"
+                app:iconSize="@dimen/icon_size_md" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Photo Preview (After Capture) -->
+    <LinearLayout
+        android:id="@+id/layoutPhotoPreview"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomControlsPill"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarMealSnap">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivMealPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:adjustViewBounds="true"
+            android:background="@color/nr_surface_variant"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CornerMedium" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/spacing_md"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRetake"
+                style="@style/Widget.NRfit.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_md"
+                android:layout_marginEnd="@dimen/spacing_md"
+                android:layout_weight="1"
+                android:text="Retake"
+                app:icon="@drawable/ic_camera_24"
+                app:iconSize="@dimen/icon_size_sm" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAnalyze"
+                style="@style/Widget.NRfit.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_md"
+                android:layout_weight="1"
+                android:text="Analyze Meal"
+                app:icon="@drawable/ic_bolt_24"
+                app:iconSize="@dimen/icon_size_sm" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Analysis Result -->
+    <LinearLayout
+        android:id="@+id/layoutAnalysisResult"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomControlsPill"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarMealSnap">
+
+        <ProgressBar
+            android:id="@+id/progressAnalysis"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/stroke_width"
+            android:indeterminate="true"
+            android:progressTint="@color/nr_primary" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:paddingHorizontal="@dimen/screen_margin_horizontal"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_2xl">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAnalysisStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="@dimen/spacing_xl"
+                    android:text="AI is analyzing your meal..."
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/nr_on_surface" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardAnalysisResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/nr_surface"
+                    app:cardCornerRadius="@dimen/card_corner_lg"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/nr_stroke"
+                    app:strokeWidth="@dimen/stroke_width">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvDetectedMealName"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:autoSizeTextType="uniform"
+                                        android:autoSizeMinTextSize="16sp"
+                                        android:autoSizeMaxTextSize="24sp"
+                                        android:autoSizeStepGranularity="1sp"
+                                        android:text="Meal Name"
+                                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                                        android:textColor="@color/nr_on_surface"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tvConfidence"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/spacing_xxs"
+                                        android:text="Confidence: 0%"
+                                        android:textAppearance="?attr/textAppearanceBodySmall"
+                                        android:textColor="@color/nr_on_surface_variant" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/tvCaloriesResult"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:autoSizeTextType="uniform"
+                                    android:autoSizeMinTextSize="14sp"
+                                    android:autoSizeMaxTextSize="20sp"
+                                    android:autoSizeStepGranularity="1sp"
+                                    android:background="@drawable/chip_background_primary"
+                                    android:fontFeatureSettings="tnum"
+                                    android:paddingHorizontal="@dimen/spacing_md"
+                                    android:paddingVertical="@dimen/spacing_xs"
+                                    android:text="0 kcal"
+                                    android:textColor="@color/nr_on_primary"
+                                    android:textSize="@dimen/text_md"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <!-- Macro Grid -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_md"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:padding="@dimen/spacing_md">
+
+                                    <TextView
+                                        style="@style/TextAppearance.NRfit.MicroLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="PROTEIN" />
+
+                                    <TextView
+                                        android:id="@+id/tvProteinResult"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/spacing_xxs"
+                                        android:autoSizeTextType="uniform"
+                                        android:autoSizeMinTextSize="16sp"
+                                        android:autoSizeMaxTextSize="24sp"
+                                        android:autoSizeStepGranularity="1sp"
+                                        android:fontFeatureSettings="tnum"
+                                        android:text="0g"
+                                        android:textColor="@color/nr_primary"
+                                        android:textSize="@dimen/text_lg"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:padding="@dimen/spacing_md">
+
+                                    <TextView
+                                        style="@style/TextAppearance.NRfit.MicroLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="CARBS" />
+
+                                    <TextView
+                                        android:id="@+id/tvCarbsResult"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/spacing_xxs"
+                                        android:autoSizeTextType="uniform"
+                                        android:autoSizeMinTextSize="16sp"
+                                        android:autoSizeMaxTextSize="24sp"
+                                        android:autoSizeStepGranularity="1sp"
+                                        android:fontFeatureSettings="tnum"
+                                        android:text="0g"
+                                        android:textColor="@color/carbscolor"
+                                        android:textSize="@dimen/text_lg"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:padding="@dimen/spacing_md">
+
+                                    <TextView
+                                        style="@style/TextAppearance.NRfit.MicroLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="FAT" />
+
+                                    <TextView
+                                        android:id="@+id/tvFatResult"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/spacing_xxs"
+                                        android:autoSizeTextType="uniform"
+                                        android:autoSizeMinTextSize="16sp"
+                                        android:autoSizeMaxTextSize="24sp"
+                                        android:autoSizeStepGranularity="1sp"
+                                        android:fontFeatureSettings="tnum"
+                                        android:text="0g"
+                                        android:textColor="@color/fatcolor"
+                                        android:textSize="@dimen/text_lg"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Additional Nutrients -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_md"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:padding="@dimen/spacing_sm">
+
+                                    <TextView
+                                        style="@style/TextAppearance.NRfit.MicroLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="FIBER" />
+
+                                    <TextView
+                                        android:id="@+id/tvFiberResult"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/spacing_xxs"
+                                        android:fontFeatureSettings="tnum"
+                                        android:text="0g"
+                                        android:textColor="@color/nr_on_surface"
+                                        android:textSize="@dimen/text_md"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:padding="@dimen/spacing_sm">
+
+                                    <TextView
+                                        style="@style/TextAppearance.NRfit.MicroLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="SUGAR" />
+
+                                    <TextView
+                                        android:id="@+id/tvSugarResult"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/spacing_xxs"
+                                        android:fontFeatureSettings="tnum"
+                                        android:text="0g"
+                                        android:textColor="@color/nr_on_surface"
+                                        android:textSize="@dimen/text_md"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:padding="@dimen/spacing_sm">
+
+                                    <TextView
+                                        style="@style/TextAppearance.NRfit.MicroLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="SODIUM" />
+
+                                    <TextView
+                                        android:id="@+id/tvSodiumResult"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/spacing_xxs"
+                                        android:fontFeatureSettings="tnum"
+                                        android:text="0mg"
+                                        android:textColor="@color/nr_on_surface"
+                                        android:textSize="@dimen/text_md"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <TextView
+                                style="@style/TextAppearance.NRfit.MicroLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_md"
+                                android:text="DETECTED INGREDIENTS" />
+
+                            <TextView
+                                android:id="@+id/tvIngredientsDetected"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_xxs"
+                                android:text="Ingredients will appear here"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="@color/nr_on_surface_variant" />
+
+                            <!-- Serving Multiplier -->
+                            <TextView
+                                style="@style/TextAppearance.NRfit.MicroLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_md"
+                                android:text="SERVING MULTIPLIER" />
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/chipGroupServingMultiplier"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/chip_height"
+                                android:layout_marginTop="@dimen/spacing_xxs"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="@dimen/spacing_xxs"
+                                android:paddingBottom="@dimen/spacing_xxs"
+                                app:chipSpacing="@dimen/spacing_xxs"
+                                app:chipSpacingHorizontal="@dimen/spacing_xxs"
+                                app:selectionRequired="true"
+                                app:singleSelection="true" />
+
+                            <!-- Meal Type -->
+                            <TextView
+                                style="@style/TextAppearance.NRfit.MicroLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_md"
+                                android:text="LOG TO MEAL" />
+
+                            <HorizontalScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_xxs"
+                                android:scrollbars="none">
+
+                                <com.google.android.material.chip.ChipGroup
+                                    android:id="@+id/chipGroupMealType"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="@dimen/chip_height"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="@dimen/spacing_xxs"
+                                    android:paddingBottom="@dimen/spacing_xxs"
+                                    app:chipSpacing="@dimen/spacing_xxs"
+                                    app:chipSpacingHorizontal="@dimen/spacing_xxs"
+                                    app:selectionRequired="true"
+                                    app:singleSelection="true">
+
+                                    <com.google.android.material.chip.Chip
+                                        android:id="@+id/chipMealBreakfast"
+                                        style="@style/Widget.NRfit.Chip.Filter"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="@dimen/chip_height"
+                                        android:text="Breakfast" />
+
+                                    <com.google.android.material.chip.Chip
+                                        android:id="@+id/chipMealLunch"
+                                        style="@style/Widget.NRfit.Chip.Filter"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="@dimen/chip_height"
+                                        android:text="Lunch" />
+
+                                    <com.google.android.material.chip.Chip
+                                        android:id="@+id/chipMealDinner"
+                                        style="@style/Widget.NRfit.Chip.Filter"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="@dimen/chip_height"
+                                        android:text="Dinner" />
+
+                                    <com.google.android.material.chip.Chip
+                                        android:id="@+id/chipMealSnack"
+                                        style="@style/Widget.NRfit.Chip.Filter"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="@dimen/chip_height"
+                                        android:checked="true"
+                                        android:text="Snack" />
+                                </com.google.android.material.chip.ChipGroup>
+                            </HorizontalScrollView>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+
+    <!-- Bottom Controls Pill (for Log button in result state) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bottomControlsPill"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/screen_margin"
+        app:cardBackgroundColor="@color/nr_surface"
+        app:cardCornerRadius="@dimen/card_corner_xl"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/nr_stroke"
+        app:strokeWidth="@dimen/stroke_width"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_md">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogMeal"
+                style="@style/Widget.NRfit.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_weight="1"
+                android:text="Log This Meal"
+                app:icon="@drawable/ic_check_24"
+                app:iconSize="@dimen/icon_size_md" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,19 +1,38 @@
 package com.yourbrand.fitness.ui.calories
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ProgressBar
-import android.widget.TextView
-import com.google.android.material.card.MaterialCardView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.yourbrand.fitness.MainActivity
+import com.yourbrand.fitness.R
+import com.yourbrand.fitness.data.model.DailyIntake
+import com.yourbrand.fitness.data.model.FoodLog
+import com.yourbrand.fitness.data.model.NutritionItem
+import com.yourbrand.fitness.data.repository.AppDatabase
+import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentCaloriesBinding
+import com.yourbrand.fitness.ui.calories.QuickAddMealBottomSheet
+import com.yourbrand.fitness.ui.calories.RecentScansBottomSheet
+import com.yourbrand.fitness.ui.calories.TdeeCalculatorBottomSheet
+import com.yourbrand.fitness.ui.components.MacroRingView
+import com.yourbrand.fitness.util.DateTimeUtils
+import kotlinx.coroutines.launch
 
 class CaloriesFragment : Fragment() {
 
     private var _binding: FragmentCaloriesBinding? = null
     private val binding get() = _binding!!
+    private lateinit var repository: FitnessRepository
+    private lateinit var foodLogAdapter: FoodLogAdapter
+
+    private var allFoodLogs: List<FoodLog> = emptyList()
+    private var cachedNutritionItems: Map<String, NutritionItem> = emptyMap()
+    private var selectedMealFilter: String? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,33 +46,176 @@ class CaloriesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        setupCaloriesUI()
+        foodLogAdapter = FoodLogAdapter { foodLog ->
+            deleteFoodLog(foodLog)
+        }
+        binding.recyclerViewFoodLog.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerViewFoodLog.adapter = foodLogAdapter
+
+        setupFilterChips()
+        setupActionButtons()
+
+        lifecycleScope.launch {
+            val database = AppDatabase.getInstance(requireContext())
+            repository = FitnessRepository.getInstance(database)
+            loadDailyData()
+            loadFoodLog()
+        }
     }
 
-    private fun setupCaloriesUI() {
-        // Macro tracker cards
-        setupMacroCard(binding.cardCalories, binding.progressCalories, "Calories", 1800f, 2000f, "kcal")
-        setupMacroCard(binding.cardProtein, binding.progressProtein, "Protein", 120f, 150f, "g")
-        setupMacroCard(binding.cardCarbs, binding.progressCarbs, "Carbs", 200f, 250f, "g")
-        setupMacroCard(binding.cardFat, binding.progressFat, "Fat", 65f, 80f, "g")
-
-        // Water intake
-        binding.tvWaterIntake.text = "2.5 L / 4.0 L"
-        setupWaterProgress()
+    override fun onResume() {
+        super.onResume()
+        if (::repository.isInitialized) {
+            loadDailyData()
+            loadFoodLog()
+        }
     }
 
-    private fun setupWaterProgress() {
-        val current = 2.5f
-        val goal = 4.0f
-        val percent = if (goal > 0) (current / goal) * 100 else 0f
-        binding.progressWater.progress = percent.toInt().coerceAtMost(100)
+    private fun setupFilterChips() {
+        binding.chipGroupMealFilter.setOnCheckedStateChangeListener { _, checkedIds ->
+            selectedMealFilter = when (checkedIds.firstOrNull()) {
+                R.id.chipFilterBreakfast -> FoodLog.MEAL_BREAKFAST
+                R.id.chipFilterLunch -> FoodLog.MEAL_LUNCH
+                R.id.chipFilterDinner -> FoodLog.MEAL_DINNER
+                R.id.chipFilterSnack -> FoodLog.MEAL_SNACK
+                else -> null
+            }
+            applyFoodLogFilter()
+        }
     }
 
-    private fun setupMacroCard(card: MaterialCardView,
-                               progressBar: ProgressBar,
-                               label: String, current: Float, goal: Float, unit: String) {
-        val percent = if (goal > 0) (current / goal) * 100 else 0f
-        progressBar.progress = percent.toInt().coerceAtMost(100)
+    private fun loadDailyData() {
+        lifecycleScope.launch {
+            try {
+                val today = DateTimeUtils.getTodayStartTimestamp()
+                val intake = repository.getIntakeForDate(today) ?: DailyIntake(
+                    date = today,
+                    goalCalories = 2000f,
+                    goalProtein = 150f,
+                    goalCarbs = 250f,
+                    goalFat = 70f,
+                    waterIntakeMl = 0f
+                )
+                setupCaloriesUI(intake)
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error loading data: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun loadFoodLog() {
+        lifecycleScope.launch {
+            try {
+                val today = DateTimeUtils.getTodayStartTimestamp()
+                val endOfDay = today + 86400000L
+                val foodLogs = repository.getFoodsForDay(today, endOfDay)
+
+                val nutritionItems = mutableMapOf<String, NutritionItem>()
+                for (log in foodLogs) {
+                    if (!nutritionItems.containsKey(log.nutritionItemId)) {
+                        repository.getNutritionItem(log.nutritionItemId)?.let {
+                            nutritionItems[log.nutritionItemId] = it
+                        }
+                    }
+                }
+                allFoodLogs = foodLogs
+                cachedNutritionItems = nutritionItems
+                applyFoodLogFilter()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error loading food log: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun applyFoodLogFilter() {
+        val filtered = if (selectedMealFilter == null) {
+            allFoodLogs
+        } else {
+            allFoodLogs.filter { it.mealType.equals(selectedMealFilter, ignoreCase = true) }
+        }
+        foodLogAdapter.submitList(filtered, cachedNutritionItems)
+        binding.tvEmptyFoodLog.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun deleteFoodLog(foodLog: FoodLog) {
+        lifecycleScope.launch {
+            try {
+                val nutritionItem = repository.getNutritionItem(foodLog.nutritionItemId)
+                if (nutritionItem != null) {
+                    repository.subtractNutritionFromTodayIntake(nutritionItem, foodLog.quantity)
+                }
+                repository.deleteFoodLog(foodLog)
+                loadFoodLog()
+                loadDailyData()
+                Toast.makeText(requireContext(), "Food deleted", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error deleting food: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun setupCaloriesUI(dailyIntake: DailyIntake) {
+        val goalCal = dailyIntake.goalCalories.toInt().coerceAtLeast(1)
+        val calPct = ((dailyIntake.totalCalories / goalCal) * 100).toInt()
+        binding.progressCalories.max = goalCal
+        binding.progressCalories.progress = dailyIntake.totalCalories.toInt().coerceAtMost(goalCal)
+        binding.tvCaloriesText.text = "${dailyIntake.totalCalories.toInt()} / $goalCal kcal"
+        binding.tvCaloriesUnit.text = "$calPct% of goal"
+
+        val goalP = dailyIntake.goalProtein.toInt().coerceAtLeast(1)
+        val proteinPct = (dailyIntake.totalProtein / goalP).coerceIn(0f, 1f)
+        binding.ringProtein.setProgress(proteinPct)
+        binding.tvProteinValue.text = "${dailyIntake.totalProtein.toInt()} / $goalP g"
+
+        val goalC = dailyIntake.goalCarbs.toInt().coerceAtLeast(1)
+        val carbsPct = (dailyIntake.totalCarbs / goalC).coerceIn(0f, 1f)
+        binding.ringCarbs.setProgress(carbsPct)
+        binding.tvCarbsValue.text = "${dailyIntake.totalCarbs.toInt()} / $goalC g"
+
+        val goalF = dailyIntake.goalFat.toInt().coerceAtLeast(1)
+        val fatPct = (dailyIntake.totalFat / goalF).coerceIn(0f, 1f)
+        binding.ringFat.setProgress(fatPct)
+        binding.tvFatValue.text = "${dailyIntake.totalFat.toInt()} / $goalF g"
+
+        val waterGoalMl = 4000
+        binding.progressWater.max = waterGoalMl
+        binding.progressWater.progress = dailyIntake.waterIntakeMl.toInt().coerceAtMost(waterGoalMl)
+        binding.tvWaterIntake.text = String.format("%.1f L / 4.0 L", dailyIntake.waterIntakeMl / 1000f)
+    }
+
+    private fun setupActionButtons() {
+        binding.btnAddFood.setOnClickListener {
+            QuickAddMealBottomSheet().show(childFragmentManager, "quick_add_meal")
+        }
+        binding.btnCameraScan.setOnClickListener {
+            val nav = activity as? MainActivity
+            nav?.openFragment(ScanFoodFragment())
+        }
+        binding.btnAiMealSnap.setOnClickListener {
+            val nav = activity as? MainActivity
+            nav?.openFragment(AiMealSnapFragment())
+        }
+        binding.btnQuickWater250.setOnClickListener { logWater(250f) }
+        binding.btnQuickWater500.setOnClickListener { logWater(500f) }
+
+        // New widget buttons
+        binding.btnQuickAddMeal?.setOnClickListener {
+            QuickAddMealBottomSheet().show(childFragmentManager, "quick_add_meal")
+        }
+        binding.btnRecentScans?.setOnClickListener {
+            RecentScansBottomSheet().show(childFragmentManager, "recent_scans")
+        }
+        binding.btnTdeeCalculator?.setOnClickListener {
+            TdeeCalculatorBottomSheet().show(childFragmentManager, "tdee_calculator")
+        }
+    }
+
+    private fun logWater(deltaMl: Float) {
+        lifecycleScope.launch {
+            val updated = repository.addWaterToTodayIntake(deltaMl)
+            setupCaloriesUI(updated)
+            Toast.makeText(requireContext(), "+${deltaMl.toInt()} ml logged", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onDestroyView() {

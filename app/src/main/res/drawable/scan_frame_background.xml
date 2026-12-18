@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Perfect corner overlay for 280×180 frame with 20dp corner cutout, 4dp stroke width -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Transparent center (the scan window) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Top border: spans from 20dp to 260dp (280 - 20*2), height 4dp -->
+    <item
+        android:left="20dp"
+        android:right="20dp"
+        android:top="0dp"
+        android:bottom="176dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+
+    <!-- Bottom border: spans from 20dp to 260dp, at y=176 to 180 (4dp height) -->
+    <item
+        android:left="20dp"
+        android:right="20dp"
+        android:top="176dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+
+    <!-- Left border: full height (180dp), width 4dp at x=0 to 4 -->
+    <item
+        android:left="0dp"
+        android:right="276dp"
+        android:top="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+
+    <!-- Right border: full height, at x=276 to 280 -->
+    <item
+        android:left="276dp"
+        android:right="0dp"
+        android:top="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+
+    <!-- Top-Left corner L-shape: horizontal (0,0)-(20,4) + vertical (0,0)-(4,20) -->
+    <item
+        android:left="0dp"
+        android:right="260dp"
+        android:top="0dp"
+        android:bottom="176dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+
+    <!-- Top-Right corner L-shape: horizontal (260,0)-(280,4) + vertical (276,0)-(280,20) -->
+    <item
+        android:left="260dp"
+        android:right="0dp"
+        android:top="0dp"
+        android:bottom="176dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+
+    <!-- Bottom-Left corner L-shape: horizontal (0,176)-(20,180) + vertical (0,160)-(4,180) -->
+    <item
+        android:left="0dp"
+        android:right="260dp"
+        android:top="160dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+
+    <!-- Bottom-Right corner L-shape: horizontal (260,176)-(280,180) + vertical (276,160)-(280,180) -->
+    <item
+        android:left="260dp"
+        android:right="0dp"
+        android:top="160dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/nr_primary" />
+        </shape>
+    </item>
+</layer-list>

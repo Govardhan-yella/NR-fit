@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.NRfit.Card.Flat"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_sm"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardCornerRadius="@dimen/card_corner_md"
+    app:cardBackgroundColor="@color/nr_surface_variant">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/card_padding_md">
+
+        <TextView
+            android:id="@+id/tvScanName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Chicken Breast"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="@color/nr_on_surface"
+            android:textStyle="bold"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="@dimen/text_sm"
+            android:autoSizeMaxTextSize="@dimen/text_lg"
+            android:autoSizeStepGranularity="1sp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tvScanMealType"/>
+
+        <TextView
+            android:id="@+id/tvScanMealType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LUNCH"
+            android:textAppearance="?attr/textAppearanceLabelSmall"
+            android:textStyle="bold"
+            android:textColor="@color/nr_on_surface"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingVertical="@dimen/spacing_xxs"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:background="@drawable/chip_lunch_bg"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <TextView
+            android:id="@+id/tvScanMacros"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="P:31g C:0g F:3.6g | 165 kcal"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/nr_on_surface_variant"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="@dimen/text_xs"
+            android:autoSizeMaxTextSize="@dimen/text_sm"
+            android:autoSizeStepGranularity="1sp"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            app:layout_constraintTop_toBottomOf="@id/tvScanName"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tvScanQuantity"/>
+
+        <TextView
+            android:id="@+id/tvScanTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2:30 PM"
+            android:textAppearance="?attr/textAppearanceLabelSmall"
+            android:textColor="@color/nr_on_surface_variant"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            app:layout_constraintTop_toBottomOf="@id/tvScanMealType"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <TextView
+            android:id="@+id/tvScanQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="100g"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textStyle="bold"
+            android:textColor="@color/nr_primary"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            app:layout_constraintTop_toBottomOf="@id/tvScanMacros"
+            app:layout_constraintEnd_toStartOf="@id/btnScanReAdd"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScanReAdd"
+            style="@style/Widget.NRfit.Button"
+            android:layout_width="@dimen/button_height"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:icon="@drawable/ic_add_24"
+            app:iconGravity="textStart"
+            app:iconSize="@dimen/icon_sm"
+            android:paddingHorizontal="0dp"
+            app:layout_constraintTop_toBottomOf="@id/tvScanName"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/tvScanQuantity"
+            app:cornerRadius="@dimen/card_corner_xl"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

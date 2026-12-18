@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NRfit" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/nr_primary</item>
+        <item name="colorPrimaryVariant">@color/nr_primary_variant</item>
+        <item name="colorOnPrimary">@color/nr_on_primary</item>
+
+        <item name="colorSecondary">@color/nr_secondary</item>
+        <item name="colorSecondaryVariant">@color/nr_secondary_variant</item>
+        <item name="colorOnSecondary">@color/nr_on_secondary</item>
+
+        <item name="colorSurface">@color/nr_surface</item>
+        <item name="colorSurfaceVariant">@color/nr_surface_variant</item>
+        <item name="colorOnSurface">@color/nr_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/nr_on_surface_variant</item>
+        <item name="colorOutline">@color/nr_stroke</item>
+
+        <item name="android:colorBackground">@color/nr_background</item>
+        <item name="colorOnBackground">@color/nr_on_surface</item>
+
+        <item name="colorError">@color/nr_error</item>
+        <item name="colorOnError">@color/nr_on_error</item>
+
+        <item name="android:statusBarColor">@color/nr_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/nr_surface</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.NRfit.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.NRfit.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.NRfit.LargeComponent</item>
+
+        <item name="toolbarStyle">@style/Widget.NRfit.Toolbar</item>
+        <item name="buttonStyle">@style/Widget.NRfit.Button</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.NRfit.CircularProgressIndicator</item>
+    </style>
+
+    <style name="Theme.NRfit.NoActionBar" parent="Theme.NRfit">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

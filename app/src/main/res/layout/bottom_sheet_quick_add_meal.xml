@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/nr_surface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:paddingTop="@dimen/spacing_lg"
+        android:paddingBottom="@dimen/spacing_2xl">
+
+        <!-- Handle Bar -->
+        <View
+            android:layout_width="@dimen/icon_xl"
+            android:layout_height="@dimen/stroke_thin"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:background="@color/nr_stroke"
+            android:alpha="0.6"/>
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Quick Add Meal"
+            android:textSize="@dimen/text_size_3xl"
+            android:textStyle="bold"
+            android:textColor="@color/nr_on_surface"
+            android:layout_marginBottom="@dimen/spacing_xs"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap a food to add instantly"
+            android:textSize="@dimen/text_size_md"
+            android:textColor="@color/nr_on_surface_variant"
+            android:layout_marginBottom="@dimen/spacing_lg"/>
+
+        <!-- Meal Type Chips -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Meal Type"
+            android:textSize="@dimen/text_size_sm"
+            android:textStyle="bold"
+            android:textColor="@color/nr_on_surface_variant"
+            android:layout_marginBottom="@dimen/spacing_sm"/>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupMealType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:chipSpacing="@dimen/spacing_sm">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipQuickBreakfast"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Breakfast"
+                android:checkable="true"
+                android:checked="false"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipQuickLunch"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Lunch"
+                android:checkable="true"
+                android:checked="false"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipQuickDinner"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Dinner"
+                android:checkable="true"
+                android:checked="false"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipQuickSnack"
+                style="@style/Widget.NRfit.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/chip_height"
+                android:text="Snack"
+                android:checkable="true"
+                android:checked="true"/>
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- Quick Foods List -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Common Foods"
+            android:textSize="@dimen/text_size_sm"
+            android:textStyle="bold"
+            android:textColor="@color/nr_on_surface_variant"
+            android:layout_marginBottom="@dimen/spacing_md"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerQuickFoods"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/item_quick_food"/>
+
+        <!-- Custom Entry Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCustomEntry"
+            style="@style/Widget.NRfit.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:text="Add Custom Food"
+            app:icon="@drawable/ic_add_24"
+            app:iconGravity="start"
+            app:iconSize="@dimen/icon_size_md"/>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -3,21 +3,21 @@
     <item
         android:id="@+id/home"
         android:icon="@drawable/ic_home_24"
-        android:title="@string/home" />
+        android:title="Today" />
     <item
         android:id="@+id/programs"
         android:icon="@drawable/ic_dumbbell_24"
-        android:title="@string/programs" />
+        android:title="Train" />
     <item
         android:id="@+id/calories"
-        android:icon="@drawable/ic_chart_line_24"
-        android:title="@string/calories" />
+        android:icon="@drawable/ic_nutrition_24"
+        android:title="Fuel" />
     <item
         android:id="@+id/progress"
         android:icon="@drawable/ic_chart_line_24"
-        android:title="@string/progress" />
+        android:title="Progress" />
     <item
         android:id="@+id/profile"
         android:icon="@drawable/ic_person_24"
-        android:title="@string/profile" />
+        android:title="You" />
 </menu>

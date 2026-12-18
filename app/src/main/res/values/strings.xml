@@ -9,6 +9,7 @@
     <string name="programs">Programs</string>
     <string name="progress">Progress</string>
     <string name="calories">Calories</string>
+    <string name="community">Community</string>
 
     <!-- Home Screen -->
     <string name="next_workout">Next Workout</string>
@@ -67,4 +68,253 @@
     <string name="my_progress">My Progress</string>
     <string name="this_month">This Month</string>
     <string name="all_time">All Time</string>
+
+    <!-- Meal Types -->
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <string name="meal_snack">Snack</string>
+    <string name="meal_pre_workout">Pre-Workout</string>
+    <string name="meal_post_workout">Post-Workout</string>
+
+    <!-- Food Log -->
+    <string name="food_icon">Food icon</string>
+    <string name="delete_food">Delete food</string>
+
+    <!-- Periodization -->
+    <string name="periodization">Periodization</string>
+    <string name="manage_training_phases">Manage your training phases and track progression</string>
+    <string name="active_program">Active Program</string>
+    <string name="periodization_type">Periodization Type</string>
+    <string name="current_phase">Current Phase</string>
+    <string name="week">Week</string>
+    <string name="phase_progress">Phase Progress</string>
+    <string name="program_phases">Program Phases</string>
+    <string name="phase_details">Phase Details</string>
+    <string name="volume_multiplier">Volume Multiplier</string>
+    <string name="intensity_multiplier">Intensity Multiplier</string>
+    <string name="target_rpe">Target RPE</string>
+    <string name="duration_weeks">Duration (Weeks)</string>
+    <string name="focus">Focus</string>
+    <string name="add_phase">Add Phase</string>
+    <string name="advance_to_next_phase">Advance to Next Phase</string>
+    <string name="no_active_program">No active program</string>
+    <string name="select_program_first">Select a program to view periodization</string>
+    <string name="linear">Linear</string>
+    <string name="undulating">Undulating</string>
+    <string name="block">Block</string>
+    <string name="conjugate">Conjugate</string>
+    <string name="none">None</string>
+    <string name="strength">Strength</string>
+    <string name="hypertrophy">Hypertrophy</string>
+    <string name="power">Power</string>
+    <string name="endurance">Endurance</string>
+    <string name="deload">Deload</string>
+
+    <!-- Body Measurement -->
+    <string name="body_measurements">Body Measurements</string>
+    <string name="track_body_composition">Track your body composition over time</string>
+    <string name="body_weight">Body Weight</string>
+    <string name="weight_change">Weight Change</string>
+    <string name="weight_chart">Weight Chart</string>
+    <string name="body_fat_percentage">Body Fat %</string>
+    <string name="body_fat_chart">Body Fat Chart</string>
+    <string name="circumference_measurements">Circumference Measurements</string>
+    <string name="add_measurement">Add Measurement</string>
+
+    <!-- PR Dashboard -->
+    <string name="personal_records">Personal Records</string>
+    <string name="track_your_strength_progress">Track your strength progress over time</string>
+    <string name="total_prs">Total PRs</string>
+    <string name="lifetime_volume">Lifetime Volume</string>
+    <string name="volume_progression">Volume Progression</string>
+    <string name="volume_chart">Volume Chart</string>
+
+    <!-- Progress Photo -->
+    <string name="progress_photos">Progress Photos</string>
+    <string name="track_visual_progress">Track your visual progress over time</string>
+    <string name="front">Front</string>
+    <string name="back">Back</string>
+    <string name="left">Left</string>
+    <string name="right">Right</string>
+    <string name="add_photo">Add Photo</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="choose_from_gallery">Choose from Gallery</string>
+    <string name="no_photos">No photos yet</string>
+    <string name="comparison">Comparison</string>
+
+    <!-- Periodization -->
+    <string name="advance_phase">Advance Phase</string>
+
+    <!-- General / Forms -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="date">Date</string>
+    <string name="value">Value</string>
+    <string name="unit">Unit</string>
+    <string name="notes">Notes</string>
+    <string name="measurement_type">Measurement Type</string>
+    <string name="select_type">Select Type</string>
+    <string name="chest">Chest</string>
+    <string name="waist">Waist</string>
+    <string name="hips">Hips</string>
+    <string name="thigh">Thigh</string>
+    <string name="arm">Arm</string>
+    <string name="forearm">Forearm</string>
+    <string name="calf">Calf</string>
+    <string name="neck">Neck</string>
+    <string name="shoulder">Shoulder</string>
+
+    <!-- PR Dashboard additional -->
+    <string name="estimated_1rm_progression">Estimated 1RM Progression</string>
+    <string name="onerm_chart">1RM Chart</string>
+    <string name="weekly_frequency">Weekly Frequency</string>
+    <string name="frequency_chart">Frequency Chart</string>
+
+    <!-- Progress Photo -->
+    <string name="compare_your_transformation">Compare your transformation</string>
+    <string name="select_angle">Select Angle</string>
+    <string name="side_by_side">Side by side</string>
+    <string name="before">Before</string>
+    <string name="before_photo">Before Photo</string>
+    <string name="after">After</string>
+    <string name="after_photo">After Photo</string>
+    <string name="select_before">Select Before</string>
+    <string name="select_after">Select After</string>
+    <string name="all_photos">All Photos</string>
+
+    <!-- Body Measurement dialogs -->
+    <string name="dialog_add_measurement">Add Measurement</string>
+    <string name="add_weight">Add Weight</string>
+    <string name="add_body_fat">Add Body Fat</string>
+    <string name="measurement_saved">Measurement saved</string>
+    <string name="invalid_value">Invalid value entered</string>
+    <string name="add_circumference_measurement">Add Circumference</string>
+    <string name="value_cm">Value (cm)</string>
+    <string name="body_part">Body Part</string>
+
+    <!-- Body measurement history -->
+    <string name="last_measured">Last measured: %1$s</string>
+    <string name="no_weight_data">No weight data yet</string>
+    <string name="no_body_fat_data">No body fat data yet</string>
+
+    <!-- Add button -->
+    <string name="add">Add</string>
+
+    <!-- Circumference body parts -->
+    <string-array name="circumference_body_parts">
+        <item>Chest</item>
+        <item>Waist</item>
+        <item>Hips</item>
+        <item>Thigh</item>
+        <item>Arm</item>
+        <item>Forearm</item>
+        <item>Calf</item>
+        <item>Neck</item>
+        <item>Shoulder</item>
+    </string-array>
+
+    <!-- Body fat categories -->
+    <string name="essential_fat">Essential Fat</string>
+    <string name="athletic">Athletic</string>
+    <string name="fitness">Fitness</string>
+    <string name="average">Average</string>
+    <string name="obese">Obese</string>
+    <string name="progress_photo">Progress photo</string>
+    <string name="delete">Delete</string>
+
+    <!-- TDEE Calculator Arrays -->
+    <string-array name="gender_array">
+        <item>Male</item>
+        <item>Female</item>
+    </string-array>
+
+    <string-array name="activity_level_array">
+        <item>Sedentary (little or no exercise)</item>
+        <item>Lightly Active (light exercise 1-3 days/week)</item>
+        <item>Moderately Active (moderate exercise 3-5 days/week)</item>
+        <item>Very Active (hard exercise 6-7 days/week)</item>
+        <item>Extra Active (very hard exercise, physical job)</item>
+    </string-array>
+
+    <string-array name="goal_array">
+        <item>Lose Weight</item>
+        <item>Maintain Weight</item>
+        <item>Gain Muscle</item>
+    </string-array>
+
+    <!-- Quick Add / Custom Food -->
+    <string name="add_custom_food">Add Custom Food</string>
+    <string name="food_name">Food Name</string>
+    <string name="calories_kcal">Calories (kcal)</string>
+    <string name="protein_g">Protein (g)</string>
+    <string name="carbs_g">Carbs (g)</string>
+    <string name="fat_g">Fat (g)</string>
+    <string name="quantity">Quantity</string>
+    <string name="unit_g_oz_etc">Unit (g, oz, etc.)</string>
+
+    <!-- Add Friend -->
+    <string name="add_friend">Add Friend</string>
+    <string name="search_friends_by_username">Search friends by username</string>
+    <string name="username">Username</string>
+    <string name="search">Search</string>
+    <string name="user_avatar">User Avatar</string>
+    <string name="send_request">Send Request</string>
+    <string name="how_it_works">How it works</string>
+    <string name="search_friends_how">Search for friends by username and send a request</string>
+    <string name="send_request_how">Send friend requests to connect</string>
+    <string name="accepted_feed_how">See their activity in your feed once accepted</string>
+    <string name="compete_leaderboards_how">Compete on leaderboards together</string>
+
+    <!-- Community Feed -->
+    <string name="friend_activities">Friend Activities</string>
+
+    <!-- Friends -->
+    <string name="friend_requests">Friend Requests</string>
+    <string name="your_friends">Your Friends</string>
+    <string name="no_friends">No Friends</string>
+    <string name="no_friends_yet">No friends yet</string>
+    <string name="add_friends_to_share">Add friends to share your journey</string>
+
+    <!-- Pods -->
+    <string name="my_pods">My Pods</string>
+    <string name="create">Create</string>
+    <string name="discover_pods">Discover Pods</string>
+    <string name="no_pods">No Pods</string>
+    <string name="no_pods_yet">No pods yet</string>
+    <string name="join_or_create_pod">Join or create a pod to train together</string>
+
+    <!-- Achievements Filter Chips -->
+    <string name="filter_all">All</string>
+    <string name="filter_unlocked">Unlocked</string>
+    <string name="filter_locked">Locked</string>
+    <string name="filter_progress">In Progress</string>
+
+    <!-- PR Dashboard -->
+    <string name="filter">Filter</string>
+    <string name="all">All</string>
+
+    <!-- Progress Photo -->
+    <string name="side">Side</string>
+
+    <!-- Recent Scans Bottom Sheet -->
+    <string name="recent_scans">Recent Scans</string>
+    <string name="tap_to_readd_food">Tap to re-add this food</string>
+    <string name="no_recent_scans">No recent scans yet</string>
+
+    <!-- Edit Profile -->
+    <string name="name">Name</string>
+    <string name="height_cm">Height (cm)</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="target_weight_kg">Target Weight (kg)</string>
+    <string name="save_changes">Save Changes</string>
+
+    <!-- Program List -->
+    <string name="training_splits">Training Splits</string>
+    <string name="training_phases_deloads">Training Phases &amp; Deloads</string>
+    <string name="view_current_mesocycle">View Current Mesocycle</string>
+    <string name="filter_short_on_time">Short on Time</string>
+    <string name="filter_beginner">Beginner</string>
+    <string name="filter_intermediate_plus">Intermediate+</string>
+    <string name="your_programs">Your Programs</string>
 </resources>

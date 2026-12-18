@@ -1,0 +1,246 @@
+package com.yourbrand.fitness.ui.calories
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.yourbrand.fitness.R
+import com.yourbrand.fitness.data.model.FoodLog
+import com.yourbrand.fitness.data.model.NutritionItem
+import com.yourbrand.fitness.data.repository.AppDatabase
+import com.yourbrand.fitness.data.repository.FitnessRepository
+import com.yourbrand.fitness.databinding.BottomSheetQuickAddMealBinding
+import kotlinx.coroutines.launch
+
+class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
+
+    private var _binding: BottomSheetQuickAddMealBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var repository: FitnessRepository
+    private var selectedMealType = FoodLog.MEAL_SNACK
+    private val quickFoods = listOf(
+        QuickFood("Banana", 105f, 1.3f, 27f, 0.4f, 1f, "medium"),
+        QuickFood("Apple", 95f, 0.5f, 25f, 0.3f, 1f, "medium"),
+        QuickFood("Egg (whole)", 78f, 6.3f, 0.6f, 5.3f, 1f, "large"),
+        QuickFood("Egg Whites", 51f, 10.9f, 0.7f, 0.2f, 1f, "cup"),
+        QuickFood("Chicken Breast", 165f, 31f, 0f, 3.6f, 100f, "g"),
+        QuickFood("Salmon", 208f, 20f, 0f, 13f, 100f, "g"),
+        QuickFood("Greek Yogurt (0%)", 59f, 10f, 3.6f, 0.4f, 100f, "g"),
+        QuickFood("Cottage Cheese (2%)", 98f, 11f, 3.4f, 4.3f, 100f, "g"),
+        QuickFood("Oats (dry)", 389f, 16.9f, 66f, 6.9f, 100f, "g"),
+        QuickFood("Brown Rice (cooked)", 111f, 2.6f, 23f, 0.9f, 100f, "g"),
+        QuickFood("Sweet Potato", 86f, 1.6f, 20f, 0.1f, 100f, "g"),
+        QuickFood("Avocado", 160f, 2f, 8.5f, 14.7f, 100f, "g"),
+        QuickFood("Almonds", 579f, 21f, 22f, 50f, 100f, "g"),
+        QuickFood("Whey Protein", 120f, 24f, 3f, 1.5f, 30f, "g (1 scoop)"),
+        QuickFood("Peanut Butter", 588f, 25f, 20f, 50f, 32f, "g (2 tbsp)"),
+        QuickFood("Olive Oil", 884f, 0f, 0f, 100f, 14f, "g (1 tbsp)"),
+        QuickFood("Broccoli", 34f, 2.8f, 6.6f, 0.4f, 100f, "g"),
+        QuickFood("Spinach", 23f, 2.9f, 3.6f, 0.4f, 100f, "g"),
+        QuickFood("Blueberries", 57f, 0.7f, 14.5f, 0.3f, 100f, "g"),
+        QuickFood("White Bread", 265f, 9f, 49f, 3.2f, 1f, "slice"),
+        QuickFood("Whole Wheat Bread", 247f, 13f, 41f, 4.2f, 1f, "slice"),
+    )
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = BottomSheetQuickAddMealBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        setupMealTypeChips()
+        setupQuickFoodList()
+        setupCustomEntry()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val database = AppDatabase.getInstance(requireContext())
+            repository = FitnessRepository.getInstance(database)
+        }
+    }
+
+    private fun setupMealTypeChips() {
+        binding.chipGroupMealType.setOnCheckedStateChangeListener { _, checkedIds ->
+            selectedMealType = when (checkedIds.firstOrNull()) {
+                R.id.chipQuickBreakfast -> FoodLog.MEAL_BREAKFAST
+                R.id.chipQuickLunch -> FoodLog.MEAL_LUNCH
+                R.id.chipQuickDinner -> FoodLog.MEAL_DINNER
+                else -> FoodLog.MEAL_SNACK
+            }
+        }
+    }
+
+    private fun setupQuickFoodList() {
+        binding.recyclerQuickFoods.adapter = QuickFoodAdapter(quickFoods) { food, quantity ->
+            addQuickFood(food, quantity)
+        }
+        binding.recyclerQuickFoods.setHasFixedSize(true)
+    }
+
+    private fun setupCustomEntry() {
+        binding.btnCustomEntry.setOnClickListener {
+            showCustomFoodDialog()
+        }
+    }
+
+    private fun addQuickFood(food: QuickFood, quantity: Float) {
+        lifecycleScope.launch {
+            try {
+                // Item stores macros per one base serving; FoodLog carries the multiplier
+                val itemId = "QUICK_${food.name.replace(" ", "_").uppercase()}_${food.baseAmount.toInt()}"
+                var item = repository.getNutritionItem(itemId)
+                if (item == null) {
+                    item = NutritionItem(
+                        id = itemId,
+                        name = food.name,
+                        servingSize = food.baseAmount,
+                        servingUnit = food.unit,
+                        calories = food.calories,
+                        protein = food.protein,
+                        carbs = food.carbs,
+                        fat = food.fat
+                    )
+                    repository.insertNutritionItem(item)
+                }
+
+                val multiplier = quantity / food.baseAmount
+                val foodLog = FoodLog(
+                    nutritionItemId = item.id,
+                    mealType = selectedMealType,
+                    quantity = multiplier
+                )
+                repository.insertFoodLog(foodLog)
+                repository.addNutritionToTodayIntake(item, multiplier)
+
+                Toast.makeText(requireContext(), "${food.name} added to $selectedMealType", Toast.LENGTH_SHORT).show()
+                dismiss()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun showCustomFoodDialog() {
+        val view = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_custom_food, null)
+        val etName = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomFoodName)
+        val etCalories = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomCalories)
+        val etProtein = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomProtein)
+        val etCarbs = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomCarbs)
+        val etFat = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomFat)
+        val etQuantity = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomQuantity)
+        val etUnit = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomUnit)
+
+        etQuantity.setText("100")
+        etUnit.setText("g")
+
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Custom Food Entry")
+            .setView(view)
+            .setPositiveButton("Add") { _, _ ->
+                val name = etName.text.toString().trim()
+                val calories = etCalories.text.toString().toFloatOrNull() ?: 0f
+                val protein = etProtein.text.toString().toFloatOrNull() ?: 0f
+                val carbs = etCarbs.text.toString().toFloatOrNull() ?: 0f
+                val fat = etFat.text.toString().toFloatOrNull() ?: 0f
+                val quantity = etQuantity.text.toString().toFloatOrNull() ?: 100f
+                val unit = etUnit.text.toString().trim().takeIf { it.isNotBlank() } ?: "g"
+
+                if (name.isNotEmpty() && calories > 0) {
+                    addCustomFood(name, calories, protein, carbs, fat, quantity, unit)
+                } else {
+                    Toast.makeText(requireContext(), "Name and calories required", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun addCustomFood(name: String, calories: Float, protein: Float, carbs: Float, fat: Float, quantity: Float, unit: String) {
+        lifecycleScope.launch {
+            try {
+                // Macros entered are for the given quantity; normalize to per-1-serving so
+                // the FoodLog quantity multiplier keeps quantities consistent
+                val nutritionItem = NutritionItem(
+                    id = "CUSTOM_${name.replace(" ", "_").uppercase()}_${System.currentTimeMillis()}",
+                    name = name,
+                    servingSize = quantity,
+                    servingUnit = unit,
+                    calories = calories,
+                    protein = protein,
+                    carbs = carbs,
+                    fat = fat
+                )
+
+                val foodLog = FoodLog(
+                    nutritionItemId = nutritionItem.id,
+                    mealType = selectedMealType,
+                    quantity = 1f
+                )
+                repository.insertNutritionItem(nutritionItem)
+                repository.insertFoodLog(foodLog)
+                repository.addNutritionToTodayIntake(nutritionItem, 1f)
+
+                Toast.makeText(requireContext(), "$name added to $selectedMealType", Toast.LENGTH_SHORT).show()
+                dismiss()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    data class QuickFood(
+        val name: String,
+        val calories: Float,
+        val protein: Float,
+        val carbs: Float,
+        val fat: Float,
+        val baseAmount: Float,
+        val unit: String
+    )
+
+    class QuickFoodAdapter(
+        private val foods: List<QuickFood>,
+        private val onClick: (QuickFood, Float) -> Unit
+    ) : androidx.recyclerview.widget.RecyclerView.Adapter<QuickFoodAdapter.ViewHolder>() {
+
+        inner class ViewHolder(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
+            val tvName: android.widget.TextView = view.findViewById(R.id.tvQuickFoodName)
+            val tvMacros: android.widget.TextView = view.findViewById(R.id.tvQuickFoodMacros)
+            val tvUnit: android.widget.TextView = view.findViewById(R.id.tvQuickFoodUnit)
+            val btnAdd: com.google.android.material.button.MaterialButton = view.findViewById(R.id.btnQuickAdd)
+            val etQuantity: com.google.android.material.textfield.TextInputEditText = view.findViewById(R.id.etQuickQuantity)
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_quick_food, parent, false)
+            return ViewHolder(view)
+        }
+
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            val food = foods[position]
+            holder.tvName.text = food.name
+            holder.tvMacros.text = "P:${food.protein.toInt()}g C:${food.carbs.toInt()}g F:${food.fat.toInt()}g | ${food.calories.toInt()} kcal"
+            holder.tvUnit.text = "per ${food.baseAmount.toInt()} ${food.unit}"
+            holder.etQuantity.setText(food.baseAmount.toString())
+            holder.btnAdd.setOnClickListener {
+                val qty = holder.etQuantity.text.toString().toFloatOrNull() ?: food.baseAmount
+                onClick(food, qty)
+            }
+        }
+
+        override fun getItemCount(): Int = foods.size
+    }
+}

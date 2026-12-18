@@ -1,49 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- NRfit Brand Colors - Premium Fitness Theme -->
-    <color name="nr_primary">#FF1B7C6B</color>      <!-- Teal Green - Primary -->
-    <color name="nr_primary_variant">#FF004D40</color> <!-- Dark Teal -->
-    <color name="nr_on_primary">#FF000000</color>   <!-- Black text on teal -->
+    <!-- NRfit Light Palette — Refined Subtle Elegance -->
+    <color name="nr_primary">#FF0D7A6A</color>
+    <color name="nr_primary_variant">#FF0A5D50</color>
+    <color name="nr_primary_soft">#FFE6F4F2</color>
+    <color name="nr_primary_10">#1A0D7A6A</color>
+    <color name="nr_on_primary">#FFFFFFFF</color>
 
-    <color name="nr_secondary">#FFFFA726</color>    <!-- Orange Accent -->
-    <color name="nr_secondary_variant">#FFEF6C00</color> <!-- Dark Orange -->
-    <color name="nr_on_secondary">#FF000000</color> <!-- Black text on orange -->
+    <color name="nr_secondary">#FF446A64</color>
+    <color name="nr_secondary_variant">#FF33524D</color>
+    <color name="nr_on_secondary">#FFFFFFFF</color>
 
-    <!-- Surface colors -->
-    <color name="nr_background">#FFFAFAFA</color>   <!-- Light Gray Background -->
-    <color name="nr_surface">#FFFFFFFF</color>     <!-- White Surface -->
-    <color name="nr_surface_variant">#FFEEEEEE</color> <!-- Light Gray Surface -->
-    <color name="nr_on_surface">#FF000000</color>  <!-- Black text on white -->
-    <color name="nr_on_surface_variant">#FF757575</color> <!-- Gray for secondary text -->
+    <!-- Surfaces — softer, more readable -->
+    <color name="nr_background">#FFFAFAF9</color>
+    <color name="nr_surface">#FFFFFFFF</color>
+    <color name="nr_surface_elevated">#FFFFFFFF</color>
+    <color name="nr_surface_variant">#FFF0F0ED</color>
+    <color name="nr_on_surface">#FF1A1D1C</color>
+    <color name="nr_on_surface_variant">#FF5A615F</color>
+    <color name="nr_stroke">#FFE8E9E6</color>
+    <color name="nr_outline">#FFD0D4D1</color>
+    <color name="nr_outline_strong">#FFBCC0BD</color>
 
-    <!-- Error colors -->
-    <color name="nr_error">#FFD32F2F</color>       <!-- Red for errors -->
+    <!-- Error -->
+    <color name="nr_error">#FFB84B3E</color>
     <color name="nr_on_error">#FFFFFFFF</color>
 
-    <!-- Macro-specific accent colors for progress visualization -->
-    <color name="proteincolor">#FF4CAF50</color>     <!-- Light Green -->
-    <color name="proteincolor_dark">#FF388E3C</color> <!-- Dark Green -->
-    <color name="carbscolor">#FF90CAF9</color>       <!-- Light Blue -->
-    <color name="carbscolor_dark">#FF1976D2</color>  <!-- Dark Blue -->
-    <color name="fatcolor">#FFE0B2</color>          <!-- Light Amber -->
-    <color name="fatcolor_dark">#FFF57C00</color>    <!-- Dark Amber -->
-    <color name="caloriescolor">#FF81C784</color>    <!-- Light Emerald -->
-    <color name="caloriescolor_dark">#FF4CAF50</color> <!-- Dark Emerald -->
-    <color name="watercolor">#FF81D4FA</color>     <!-- Light Cyan -->
-    <color name="watercolor_dark">#FF00BCD4</color>  <!-- Dark Cyan -->
+    <!-- Macro & Hydration indicators — refined for harmony -->
+    <color name="proteincolor">#FF1E8A5A</color>
+    <color name="proteincolor_dark">#FF166B45</color>
+    <color name="carbscolor">#FF2E75A8</color>
+    <color name="carbscolor_dark">#FF235A85</color>
+    <color name="fatcolor">#FFC57B2E</color>
+    <color name="fatcolor_dark">#FF9A5D22</color>
+    <color name="caloriescolor">#FF0D7A6A</color>
+    <color name="caloriescolor_dark">#FF0A5D50</color>
+    <color name="watercolor">#FF258F9F</color>
+    <color name="watercolor_dark">#FF1C707D</color>
 
-    <!-- Success and warning -->
-    <color name="success">#FF4CAF50</color>         <!-- Success green -->
-    <color name="warning">#FFFF9800</color>         <!-- Warning orange -->
+    <!-- Semantic -->
+    <color name="success">#FF1E8A5A</color>
+    <color name="warning">#FFC57B2E</color>
 
-    <!-- Legacy color names for compatibility -->
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- Difficulty & Accent chips — more muted -->
+    <color name="green_200">#FFD8EDE3</color>
+    <color name="yellow_200">#FFF3E8D0</color>
+    <color name="red_200">#FFF3DED8</color>
+    <color name="blue_200">#FFD8E5F0</color>
+    <color name="green_500">#FF1E8A5A</color>
+    <color name="yellow_500">#FFA87E24</color>
+    <color name="orange_500">#FFC57B2E</color>
+    <color name="red_500">#FFB84B3E</color>
+    <color name="blue_500">#FF2E75A8</color>
+    <color name="gray">#FF727876</color>
+
+    <!-- Chip Styles -->
+    <color name="nr_chip_background">#FFF5F5F3</color>
+    <color name="nr_chip_text">#FF1A1D1C</color>
+
+    <!-- Scan Food Overlay -->
+    <color name="nr_scrim">#80000000</color>
+
+    <!-- Macro colors for food log -->
+    <color name="nr_protein">#FF1E8A5A</color>
+    <color name="nr_carbs">#FF2E75A8</color>
+    <color name="nr_fat">#FFC57B2E</color>
+
+    <!-- Legacy aliases -->
+    <color name="purple_200">#FFE2E0E8</color>
+    <color name="purple_500">#FF736592</color>
+    <color name="purple_700">#FF574B72</color>
+    <color name="teal_200">#FF95C8C0</color>
+    <color name="teal_700">#FF0D7A6A</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="gray">#808080</color>
-    <color name="light_gray">#EEEEEE</color>
+    <color name="light_gray">#FFECECE8</color>
 </resources>

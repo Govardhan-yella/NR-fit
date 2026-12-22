@@ -181,7 +181,7 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Search"
-                app:icon="@drawable/ic_search_24"
+                app:icon="@drawable/ic_manage_search_24"
                 app:iconGravity="textStart"
                 app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
@@ -226,7 +226,7 @@
                     android:layout_marginEnd="@dimen/spacing_md"
                     android:background="@color/nr_surface_variant"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/ic_nutrition_24"
+                    android:src="@drawable/ic_restaurant_24"
                     app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.CornerMedium" />
 
                 <LinearLayout

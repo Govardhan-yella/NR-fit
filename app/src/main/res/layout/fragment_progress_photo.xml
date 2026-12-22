@@ -261,7 +261,7 @@
             android:layout_marginEnd="@dimen/screen_margin_horizontal"
             android:layout_marginBottom="@dimen/spacing_md"
             android:contentDescription="@string/add_photo"
-            app:srcCompat="@drawable/ic_camera_24"
+            app:srcCompat="@drawable/ic_photo_camera_24"
             app:backgroundTint="@color/nr_primary"
             app:tint="@color/nr_on_primary"/>
     </LinearLayout>

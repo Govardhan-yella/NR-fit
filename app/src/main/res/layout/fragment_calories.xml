@@ -415,7 +415,7 @@
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="Scan"
                 android:textSize="@dimen/text_size_xs"
-                app:icon="@drawable/ic_camera_24"
+                app:icon="@drawable/ic_barcode_scanner_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
             
@@ -431,7 +431,7 @@
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="AI Snap"
                 android:textSize="@dimen/text_size_xs"
-                app:icon="@drawable/ic_ai_24"
+                app:icon="@drawable/ic_photo_camera_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
             

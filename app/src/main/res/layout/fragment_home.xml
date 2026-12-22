@@ -186,7 +186,7 @@
                         android:layout_marginEnd="@dimen/spacing_sm"
                         android:layout_weight="1"
                         android:text="Start Session"
-                        app:icon="@drawable/ic_dumbbell_24"
+                        app:icon="@drawable/ic_fitness_center_24"
                         app:iconSize="@dimen/icon_size_md" />
 
                     
@@ -329,7 +329,7 @@
                         android:minHeight="@dimen/btn_height_lg"
                         android:text="Scan"
                         android:textSize="@dimen/text_size_xs"
-                        app:icon="@drawable/ic_camera_24"
+                        app:icon="@drawable/ic_barcode_scanner_24"
                         app:iconSize="@dimen/icon_size_sm" />
 
                     

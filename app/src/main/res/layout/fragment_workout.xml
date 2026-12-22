@@ -197,7 +197,7 @@
             android:layout_height="@dimen/icon_lg"
             android:contentDescription="@string/content_desc_empty_state"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_dumbbell_24"
+            android:src="@drawable/ic_fitness_center_24"
             app:tint="@color/nr_on_surface_variant" />
 
         <TextView

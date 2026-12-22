@@ -42,7 +42,7 @@
                     android:layout_width="@dimen/icon_md"
                     android:layout_height="@dimen/icon_md"
                     android:contentDescription="@string/content_desc_dumbbell"
-                    android:src="@drawable/ic_dumbbell_24"
+                    android:src="@drawable/ic_fitness_center_24"
                     app:tint="@color/nr_on_primary" />
 
                 <LinearLayout

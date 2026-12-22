@@ -36,7 +36,7 @@
         <ImageView
             android:layout_width="@dimen/icon_3xl"
             android:layout_height="@dimen/icon_3xl"
-            android:src="@drawable/ic_camera_24"
+            android:src="@drawable/ic_photo_camera_24"
             app:tint="@color/nr_on_surface_variant" />
 
         <TextView
@@ -75,7 +75,7 @@
                 android:layout_marginEnd="@dimen/spacing_md"
                 android:layout_weight="1"
                 android:text="Take Photo"
-                app:icon="@drawable/ic_camera_24"
+                app:icon="@drawable/ic_photo_camera_24"
                 app:iconSize="@dimen/icon_size_md" />
 
             
@@ -131,7 +131,7 @@
                 android:layout_marginEnd="@dimen/spacing_md"
                 android:layout_weight="1"
                 android:text="Retake"
-                app:icon="@drawable/ic_camera_24"
+                app:icon="@drawable/ic_photo_camera_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
             

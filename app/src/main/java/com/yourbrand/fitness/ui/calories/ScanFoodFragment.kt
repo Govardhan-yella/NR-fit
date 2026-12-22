@@ -51,6 +51,8 @@ import com.yourbrand.fitness.data.model.ScannedFoodResult
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentScanFoodBinding
+import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
@@ -495,24 +497,21 @@ class ScanFoodFragment : Fragment() {
                 }
 
                 val itemToUse = existingItem ?: nutritionItem
-                if (existingItem == null) {
-                    repository.insertNutritionItem(nutritionItem)
-                }
-
                 val foodLog = FoodLog(
                     nutritionItemId = itemToUse.id,
                     mealType = selectedMealType,
                     quantity = selectedMultiplier,
                     loggedAt = System.currentTimeMillis()
                 )
-                repository.insertFoodLog(foodLog)
-                repository.addNutritionToTodayIntake(itemToUse, selectedMultiplier)
+                val added = UndoActions.logFood(
+                    repository = repository,
+                    item = itemToUse,
+                    foodLog = foodLog,
+                    quantity = selectedMultiplier,
+                    newCatalogItem = if (existingItem == null) nutritionItem else null
+                )
 
-                Toast.makeText(
-                    requireContext(),
-                    "${result.name} (${selectedMultiplier}×) added to $selectedMealType",
-                    Toast.LENGTH_SHORT
-                ).show()
+                showUndo("${result.name} added to $selectedMealType") { added.undo() }
                 parentFragmentManager.popBackStack()
             } catch (e: Exception) {
                 Log.e("ScanFoodFragment", "Failed to add food", e)

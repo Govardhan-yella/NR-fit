@@ -47,34 +47,39 @@ class BodyMeasurementViewModel(private val repository: FitnessRepository) : View
         }
     }
 
-    fun addMeasurement(type: BodyMeasurement.MeasurementType, value: Float) {
-        viewModelScope.launch {
-            val measurement = BodyMeasurement(
-                type = type,
-                value = value,
-                date = System.currentTimeMillis()
-            )
-            repository.insertBodyMeasurement(measurement)
-            loadData()
-        }
+    suspend fun addMeasurement(type: BodyMeasurement.MeasurementType, value: Float): Long {
+        val measurement = BodyMeasurement(
+            type = type,
+            value = value,
+            date = System.currentTimeMillis()
+        )
+        val id = repository.insertBodyMeasurement(measurement)
+        loadData()
+        return id
     }
 
-    fun addCircumference(bodyPart: String, value: Float) {
-        viewModelScope.launch {
-            val measurement = BodyMeasurement(
-                type = BodyMeasurement.MeasurementType.CIRCUMFERENCE,
-                value = value,
-                bodyPart = bodyPart,
-                date = System.currentTimeMillis()
-            )
-            repository.insertBodyMeasurement(measurement)
-            loadData()
-        }
+    suspend fun addCircumference(bodyPart: String, value: Float): Long {
+        val measurement = BodyMeasurement(
+            type = BodyMeasurement.MeasurementType.CIRCUMFERENCE,
+            value = value,
+            bodyPart = bodyPart,
+            date = System.currentTimeMillis()
+        )
+        val id = repository.insertBodyMeasurement(measurement)
+        loadData()
+        return id
     }
 
     fun deleteMeasurement(id: Long) {
         viewModelScope.launch {
             repository.deleteBodyMeasurement(id)
+            loadData()
+        }
+    }
+
+    fun restoreMeasurement(measurement: BodyMeasurement) {
+        viewModelScope.launch {
+            repository.insertBodyMeasurement(measurement)
             loadData()
         }
     }

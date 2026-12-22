@@ -11,6 +11,7 @@ import com.yourbrand.fitness.data.model.User
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentEditProfileBinding
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class EditProfileFragment : Fragment() {
@@ -154,7 +155,7 @@ class EditProfileFragment : Fragment() {
                 )
                 repository.updateUser(updated)
                 activity?.runOnUiThread {
-                    Toast.makeText(requireContext(), "Profile updated!", Toast.LENGTH_SHORT).show()
+                    showUndo("Profile updated!") { repository.updateUser(user) }
                     parentFragmentManager.popBackStack()
                 }
             } catch (e: Exception) {

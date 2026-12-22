@@ -16,6 +16,8 @@ import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentAddFoodManualBinding
 import com.yourbrand.fitness.util.DateTimeUtils
+import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -83,10 +85,6 @@ class AddFoodManualFragment : Fragment() {
                 val existingItem = repository.searchNutritionItems(foodItem.name).firstOrNull { it.name.equals(foodItem.name, ignoreCase = true) }
                 val itemToUse = existingItem ?: foodItem
 
-                if (existingItem == null) {
-                    repository.insertNutritionItem(foodItem)
-                }
-
                 val mealType = binding.spinnerMeal.selectedItem.toString()
                 val quantity = 1f
                 val foodLog = FoodLog(
@@ -95,12 +93,15 @@ class AddFoodManualFragment : Fragment() {
                     quantity = quantity,
                     loggedAt = System.currentTimeMillis()
                 )
-                repository.insertFoodLog(foodLog)
+                val result = UndoActions.logFood(
+                    repository = repository,
+                    item = itemToUse,
+                    foodLog = foodLog,
+                    quantity = quantity,
+                    newCatalogItem = if (existingItem == null) foodItem else null
+                )
 
-                // Use atomic repository method to avoid race condition
-                repository.addNutritionToTodayIntake(itemToUse, quantity)
-
-                Toast.makeText(requireContext(), "Food saved successfully!", Toast.LENGTH_SHORT).show()
+                showUndo("${itemToUse.name} logged") { result.undo() }
                 parentFragmentManager.popBackStack()
             } catch (e: java.sql.SQLException) {
                 Toast.makeText(requireContext(), "Database error: ${e.message}", Toast.LENGTH_SHORT).show()

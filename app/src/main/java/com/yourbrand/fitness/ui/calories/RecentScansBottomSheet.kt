@@ -15,6 +15,8 @@ import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
+import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -106,17 +108,20 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
                     carbs = item.carbs,
                     fat = item.fat
                 )
-                repo.insertNutritionItem(nutritionItem)
-
                 val foodLog = FoodLog(
                     nutritionItemId = nutritionItem.id,
                     mealType = item.mealType,
                     quantity = 1f
                 )
-                repo.insertFoodLog(foodLog)
-                repo.addNutritionToTodayIntake(nutritionItem, 1f)
+                val added = UndoActions.logFood(
+                    repository = repo,
+                    item = nutritionItem,
+                    foodLog = foodLog,
+                    quantity = 1f,
+                    newCatalogItem = nutritionItem
+                )
 
-                Toast.makeText(requireContext(), "${item.name} added again", Toast.LENGTH_SHORT).show()
+                showUndo("${item.name} added again") { added.undo() }
                 dismiss()
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()

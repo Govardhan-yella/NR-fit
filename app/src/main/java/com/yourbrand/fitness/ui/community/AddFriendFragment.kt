@@ -13,6 +13,7 @@ import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.CommunityUserDao
 import com.yourbrand.fitness.data.repository.FriendshipDao
 import com.yourbrand.fitness.databinding.FragmentAddFriendBinding
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class AddFriendFragment : Fragment() {
@@ -134,7 +135,12 @@ class AddFriendFragment : Fragment() {
                 )
                 friendshipDao.insertFriendship(reverseFriendship)
 
-                Toast.makeText(requireContext(), "Friend request sent to $username", Toast.LENGTH_SHORT).show()
+                showUndo("Friend request sent to $username") {
+                    friendshipDao.deleteFriendship(friendship)
+                    friendshipDao.deleteFriendship(reverseFriendship)
+                    binding.btnSendRequest.isEnabled = true
+                    binding.btnSendRequest.text = "Send Request"
+                }
                 binding.btnSendRequest.isEnabled = false
                 binding.btnSendRequest.text = "Request Sent"
             } catch (e: Exception) {

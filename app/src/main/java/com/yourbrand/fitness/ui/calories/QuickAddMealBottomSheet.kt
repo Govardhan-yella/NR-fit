@@ -13,6 +13,8 @@ import com.yourbrand.fitness.data.model.NutritionItem
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.BottomSheetQuickAddMealBinding
+import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
@@ -96,9 +98,9 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
             try {
                 // Item stores macros per one base serving; FoodLog carries the multiplier
                 val itemId = "QUICK_${food.name.replace(" ", "_").uppercase()}_${food.baseAmount.toInt()}"
-                var item = repository.getNutritionItem(itemId)
-                if (item == null) {
-                    item = NutritionItem(
+                val existing = repository.getNutritionItem(itemId)
+                val newCatalogItem: NutritionItem? = if (existing == null) {
+                    NutritionItem(
                         id = itemId,
                         name = food.name,
                         servingSize = food.baseAmount,
@@ -108,8 +110,8 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
                         carbs = food.carbs,
                         fat = food.fat
                     )
-                    repository.insertNutritionItem(item)
-                }
+                } else null
+                val item = existing ?: newCatalogItem!!
 
                 val multiplier = quantity / food.baseAmount
                 val foodLog = FoodLog(
@@ -117,10 +119,15 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
                     mealType = selectedMealType,
                     quantity = multiplier
                 )
-                repository.insertFoodLog(foodLog)
-                repository.addNutritionToTodayIntake(item, multiplier)
+                val added = UndoActions.logFood(
+                    repository = repository,
+                    item = item,
+                    foodLog = foodLog,
+                    quantity = multiplier,
+                    newCatalogItem = newCatalogItem
+                )
 
-                Toast.makeText(requireContext(), "${food.name} added to $selectedMealType", Toast.LENGTH_SHORT).show()
+                showUndo("${food.name} added to $selectedMealType") { added.undo() }
                 dismiss()
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
@@ -184,11 +191,15 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
                     mealType = selectedMealType,
                     quantity = 1f
                 )
-                repository.insertNutritionItem(nutritionItem)
-                repository.insertFoodLog(foodLog)
-                repository.addNutritionToTodayIntake(nutritionItem, 1f)
+                val added = UndoActions.logFood(
+                    repository = repository,
+                    item = nutritionItem,
+                    foodLog = foodLog,
+                    quantity = 1f,
+                    newCatalogItem = nutritionItem
+                )
 
-                Toast.makeText(requireContext(), "$name added to $selectedMealType", Toast.LENGTH_SHORT).show()
+                showUndo("$name added to $selectedMealType") { added.undo() }
                 dismiss()
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()

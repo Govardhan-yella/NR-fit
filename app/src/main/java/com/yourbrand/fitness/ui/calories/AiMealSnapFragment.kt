@@ -24,6 +24,8 @@ import com.yourbrand.fitness.data.model.NutritionItem
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentAiMealSnapBinding
+import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 
@@ -338,11 +340,15 @@ class AiMealSnapFragment : Fragment() {
                     quantity = 1.0f
                 )
 
-                repository.insertNutritionItem(nutritionItem)
-                repository.insertFoodLog(foodLog)
-                repository.addNutritionToTodayIntake(nutritionItem, 1.0f)
+                val added = UndoActions.logFood(
+                    repository = repository,
+                    item = nutritionItem,
+                    foodLog = foodLog,
+                    quantity = 1.0f,
+                    newCatalogItem = nutritionItem
+                )
 
-                Toast.makeText(requireContext(), "Logged: $mealName", Toast.LENGTH_SHORT).show()
+                showUndo("Logged: $mealName") { added.undo() }
                 findNavController().navigateUp()
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error logging meal: ${e.message}", Toast.LENGTH_SHORT).show()

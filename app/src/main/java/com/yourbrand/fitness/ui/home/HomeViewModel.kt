@@ -95,26 +95,33 @@ class HomeViewModel(private val repository: FitnessRepository) : ViewModel() {
         }
     }
 
-    fun updateWeight(newWeight: Float) {
-        viewModelScope.launch {
-            val currentUser = _user.value ?: User(
-                id = "default_user",
-                name = "NRfit Athlete",
-                age = 28,
-                heightCm = 175f,
-                weightKg = newWeight,
-                targetWeightKg = newWeight
+    /** Saves the new weight and returns a reversible action for undo. */
+    suspend fun updateWeight(newWeight: Float): () -> Unit {
+        val currentUser = repository.getUser("default_user") ?: _user.value ?: User(
+            id = "default_user",
+            name = "NRfit Athlete",
+            age = 28,
+            heightCm = 175f,
+            weightKg = newWeight,
+            targetWeightKg = newWeight
+        )
+        val updated = currentUser.copy(weightKg = newWeight)
+        val measurementId = repository.insertBodyMeasurement(
+            com.yourbrand.fitness.data.model.BodyMeasurement(
+                date = System.currentTimeMillis(),
+                type = com.yourbrand.fitness.data.model.BodyMeasurement.MeasurementType.WEIGHT,
+                value = newWeight
             )
-            val updated = currentUser.copy(weightKg = newWeight)
-            repository.insertUser(updated)
-            repository.insertBodyMeasurement(
-                com.yourbrand.fitness.data.model.BodyMeasurement(
-                    date = System.currentTimeMillis(),
-                    type = com.yourbrand.fitness.data.model.BodyMeasurement.MeasurementType.WEIGHT,
-                    value = newWeight
-                )
-            )
-            _user.postValue(updated)
+        )
+        repository.insertUser(updated)
+        _user.postValue(updated)
+        return {
+            viewModelScope.launch {
+                repository.insertUser(currentUser)
+                repository.deleteBodyMeasurement(measurementId)
+                _user.postValue(currentUser)
+                loadUserData()
+            }
         }
     }
 

@@ -25,6 +25,9 @@ interface WorkoutLogDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertLogs(logs: List<WorkoutLog>)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertLogsReturningIds(logs: List<WorkoutLog>): List<Long>
+
     @Update
     suspend fun updateLog(log: WorkoutLog)
 

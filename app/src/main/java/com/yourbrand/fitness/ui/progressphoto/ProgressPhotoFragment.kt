@@ -29,6 +29,7 @@ import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.ProgressPhoto
 import com.yourbrand.fitness.databinding.FragmentProgressPhotoBinding
 import com.yourbrand.fitness.util.formatDate
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class ProgressPhotoFragment : Fragment() {
@@ -37,13 +38,19 @@ class ProgressPhotoFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: ProgressPhotoViewModel by viewModels()
 
-    private val photoAdapter = ProgressPhotoAdapter { photo -> viewModel.deletePhoto(photo.id) }
+    private val photoAdapter = ProgressPhotoAdapter { photo ->
+        viewModel.deletePhoto(photo.id)
+        showUndo("Photo deleted") { viewModel.restorePhoto(photo) }
+    }
     private var selectedAngle: ProgressPhoto.PhotoAngle = ProgressPhoto.PhotoAngle.FRONT
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             result.data?.data?.let { uri ->
-                viewModel.savePhoto(uri, selectedAngle, requireContext())
+                lifecycleScope.launch {
+                    val saved = viewModel.savePhoto(uri, selectedAngle)
+                    showUndo("Progress photo saved") { viewModel.deletePhoto(saved.id) }
+                }
             }
         }
     }

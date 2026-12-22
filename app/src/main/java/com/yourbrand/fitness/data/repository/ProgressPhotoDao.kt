@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.Flow
 interface ProgressPhotoDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertPhoto(photo: ProgressPhoto)
+    suspend fun insertPhoto(photo: ProgressPhoto): Long
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPhotos(photos: List<ProgressPhoto>)

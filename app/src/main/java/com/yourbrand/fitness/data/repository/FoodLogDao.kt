@@ -19,6 +19,9 @@ interface FoodLogDao {
     suspend fun insertLog(log: FoodLog)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertLogReturningId(log: FoodLog): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertLogs(logs: List<FoodLog>)
 
     @Delete

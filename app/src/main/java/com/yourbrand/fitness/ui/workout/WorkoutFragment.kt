@@ -17,6 +17,7 @@ import com.yourbrand.fitness.data.model.WorkoutLog
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentWorkoutBinding
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -205,18 +206,22 @@ class WorkoutFragment : Fragment() {
                     )
                 }
 
-                repository.insertWorkoutLogs(logs)
+                val savedLogs = repository.insertWorkoutLogsReturningIds(logs)
                 setsLoggedInSession += sets.size
                 WorkoutSessionState.incrementSets(sets.size)
                 startRestTimer(90)
 
-                val bestNewOneRM = logs.mapNotNull { it.estimatedOneRM }.maxOrNull() ?: 0f
+                val bestNewOneRM = savedLogs.mapNotNull { it.estimatedOneRM }.maxOrNull() ?: 0f
                 val msg = if (bestNewOneRM > previousBest && previousBest > 0f) {
                     "NEW PR! ${exercise.name}: ${bestNewOneRM.toInt()} kg est. 1RM"
                 } else {
                     "${exercise.name} logged (${sets.size} sets)"
                 }
-                Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+                showUndo(msg) {
+                    repository.deleteWorkoutLogs(savedLogs)
+                    setsLoggedInSession = (setsLoggedInSession - sets.size).coerceAtLeast(0)
+                    WorkoutSessionState.decrementSets(sets.size)
+                }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error logging exercise: ${e.message}", Toast.LENGTH_SHORT).show()
             }

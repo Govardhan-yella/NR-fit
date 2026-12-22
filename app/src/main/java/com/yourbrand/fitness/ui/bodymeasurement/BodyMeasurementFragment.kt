@@ -33,6 +33,7 @@ import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.BodyMeasurement
 import com.yourbrand.fitness.databinding.FragmentBodyMeasurementBinding
 import com.yourbrand.fitness.util.formatDate
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class BodyMeasurementFragment : Fragment() {
@@ -41,7 +42,10 @@ class BodyMeasurementFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: BodyMeasurementViewModel by viewModels()
 
-    private val circumferenceAdapter = CircumferenceAdapter()
+    private val circumferenceAdapter = CircumferenceAdapter { measurement ->
+        viewModel.deleteMeasurement(measurement.id)
+        showUndo("Measurement deleted") { viewModel.restoreMeasurement(measurement) }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -195,9 +199,11 @@ class BodyMeasurementFragment : Fragment() {
 
         btnSave.setOnClickListener {
             etValue.text?.toString()?.toFloatOrNull()?.let { value ->
-                viewModel.addMeasurement(type, value)
-                dialog.dismiss()
-                Toast.makeText(requireContext(), R.string.measurement_saved, Toast.LENGTH_SHORT).show()
+                lifecycleScope.launch {
+                    val id = viewModel.addMeasurement(type, value)
+                    dialog.dismiss()
+                    showUndo(getString(R.string.measurement_saved)) { viewModel.deleteMeasurement(id) }
+                }
             } ?: Toast.makeText(requireContext(), R.string.invalid_value, Toast.LENGTH_SHORT).show()
         }
 
@@ -223,9 +229,11 @@ class BodyMeasurementFragment : Fragment() {
         btnSave.setOnClickListener {
             etValue.text?.toString()?.toFloatOrNull()?.let { value ->
                 val bodyPart = spinner.selectedItem as String
-                viewModel.addCircumference(bodyPart, value)
-                dialog.dismiss()
-                Toast.makeText(requireContext(), R.string.measurement_saved, Toast.LENGTH_SHORT).show()
+                lifecycleScope.launch {
+                    val id = viewModel.addCircumference(bodyPart, value)
+                    dialog.dismiss()
+                    showUndo(getString(R.string.measurement_saved)) { viewModel.deleteMeasurement(id) }
+                }
             } ?: Toast.makeText(requireContext(), R.string.invalid_value, Toast.LENGTH_SHORT).show()
         }
 
@@ -257,7 +265,9 @@ class BodyMeasurementFragment : Fragment() {
     }
 }
 
-class CircumferenceAdapter : ListAdapter<BodyMeasurement, CircumferenceAdapter.ViewHolder>(DiffCallback()) {
+class CircumferenceAdapter(
+    private val onDelete: (BodyMeasurement) -> Unit
+) : ListAdapter<BodyMeasurement, CircumferenceAdapter.ViewHolder>(DiffCallback()) {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_circumference, parent, false)
@@ -265,7 +275,7 @@ class CircumferenceAdapter : ListAdapter<BodyMeasurement, CircumferenceAdapter.V
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        holder.bind(getItem(position), onDelete)
     }
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -274,13 +284,11 @@ class CircumferenceAdapter : ListAdapter<BodyMeasurement, CircumferenceAdapter.V
         private val tvDate: MaterialTextView = view.findViewById(R.id.tvDate)
         private val btnDelete: MaterialButton = view.findViewById(R.id.btnDelete)
 
-        fun bind(measurement: BodyMeasurement) {
+        fun bind(measurement: BodyMeasurement, onDelete: (BodyMeasurement) -> Unit) {
             tvBodyPart.text = measurement.bodyPart ?: measurement.type.name
             tvValue.text = String.format("%.1f cm", measurement.value)
             tvDate.text = measurement.date.formatDate()
-            btnDelete.setOnClickListener {
-                // Delete action - would call viewModel.deleteMeasurement(measurement.id)
-            }
+            btnDelete.setOnClickListener { onDelete(measurement) }
         }
     }
 

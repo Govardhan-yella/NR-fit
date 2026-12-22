@@ -38,6 +38,12 @@ object WorkoutSessionState {
         _status.value = current.copy(setsCompleted = current.setsCompleted + addedSets)
     }
 
+    fun decrementSets(removedSets: Int) {
+        val current = _status.value ?: return
+        if (!current.isActive) return
+        _status.value = current.copy(setsCompleted = (current.setsCompleted - removedSets).coerceAtLeast(0))
+    }
+
     fun updateRest(seconds: Int) {
         val current = _status.value ?: return
         if (!current.isActive) return

@@ -44,14 +44,23 @@ class ProgressPhotoViewModel(private val repository: FitnessRepository) : ViewMo
         }
     }
 
-    fun savePhoto(uri: android.net.Uri, angle: ProgressPhoto.PhotoAngle, context: android.content.Context) {
+    suspend fun savePhoto(
+        uri: android.net.Uri,
+        angle: ProgressPhoto.PhotoAngle
+    ): ProgressPhoto {
+        // Store the picked URI string as the file path (MediaStore content URI)
+        val photo = ProgressPhoto(
+            date = System.currentTimeMillis(),
+            filePath = uri.toString(),
+            angle = angle
+        )
+        val saved = repository.insertPhotoReturningId(photo)
+        loadData()
+        return saved
+    }
+
+    fun restorePhoto(photo: ProgressPhoto) {
         viewModelScope.launch {
-            // Store the picked URI string as the file path (MediaStore content URI)
-            val photo = ProgressPhoto(
-                date = System.currentTimeMillis(),
-                filePath = uri.toString(),
-                angle = angle
-            )
             repository.insertPhoto(photo)
             loadData()
         }

@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
@@ -24,6 +25,8 @@ import com.yourbrand.fitness.ui.periodization.PeriodizationFragment
 import com.yourbrand.fitness.ui.prdashboard.PRDashboardFragment
 import com.yourbrand.fitness.ui.progressphoto.ProgressPhotoFragment
 import com.yourbrand.fitness.ui.workout.WorkoutFragment
+import com.yourbrand.fitness.util.showUndo
+import kotlinx.coroutines.launch
 import kotlin.math.max
 
 class HomeFragment : Fragment() {
@@ -101,12 +104,12 @@ class HomeFragment : Fragment() {
 
         binding.btnWater250.setOnClickListener {
             viewModel.addWater(250f)
-            Toast.makeText(requireContext(), "+250 ml logged", Toast.LENGTH_SHORT).show()
+            showUndo("+250 ml logged") { viewModel.addWater(-250f) }
         }
 
         binding.btnWater500.setOnClickListener {
             viewModel.addWater(500f)
-            Toast.makeText(requireContext(), "+500 ml logged", Toast.LENGTH_SHORT).show()
+            showUndo("+500 ml logged") { viewModel.addWater(-500f) }
         }
 
         binding.btnQuickLogWeight.setOnClickListener {
@@ -210,8 +213,10 @@ class HomeFragment : Fragment() {
             .setPositiveButton("Save") { _, _ ->
                 val value = input.text.toString().toFloatOrNull()
                 if (value != null && value in 20f..350f) {
-                    viewModel.updateWeight(value)
-                    Toast.makeText(requireContext(), "Weight saved", Toast.LENGTH_SHORT).show()
+                    lifecycleScope.launch {
+                        val undo = viewModel.updateWeight(value)
+                        showUndo("Weight saved", undo)
+                    }
                 } else {
                     Toast.makeText(requireContext(), "Enter a valid weight", Toast.LENGTH_SHORT).show()
                 }

@@ -16,6 +16,8 @@ import com.google.android.material.textfield.TextInputEditText
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
+import com.yourbrand.fitness.util.UndoFeedback
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
@@ -174,6 +176,10 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             val repo = repository ?: return@launch
             try {
+                val previousIntake = repo.getIntakeForDate(
+                    com.yourbrand.fitness.util.DateTimeUtils.getTodayStartTimestamp()
+                )
+                val existing = repo.getUser("default_user")
                 repo.updateTodayGoals(
                     calories = targets.calories.toFloat(),
                     protein = targets.protein.toFloat(),
@@ -185,7 +191,6 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
                 val age = binding.etAge.text.toString().toIntOrNull()
                 val height = binding.etHeight.text.toString().toFloatOrNull()
                 val weight = binding.etWeight.text.toString().toFloatOrNull()
-                val existing = repo.getUser("default_user")
                 if (existing != null && age != null && height != null && weight != null) {
                     repo.updateUser(
                         existing.copy(
@@ -197,7 +202,10 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
                     )
                 }
 
-                Toast.makeText(requireContext(), "Targets saved!", Toast.LENGTH_SHORT).show()
+                showUndo("Targets saved!") {
+                    UndoFeedback.restoreIntake(repo, previousIntake)
+                    if (existing != null) repo.updateUser(existing)
+                }
                 dismiss()
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error saving: ${e.message}", Toast.LENGTH_SHORT).show()

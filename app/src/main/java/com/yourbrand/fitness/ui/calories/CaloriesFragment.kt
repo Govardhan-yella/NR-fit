@@ -25,6 +25,8 @@ import com.yourbrand.fitness.ui.calories.RecentScansBottomSheet
 import com.yourbrand.fitness.ui.calories.TdeeCalculatorBottomSheet
 import com.yourbrand.fitness.ui.components.MacroRingView
 import com.yourbrand.fitness.util.DateTimeUtils
+import com.yourbrand.fitness.util.UndoFeedback
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class CaloriesFragment : Fragment() {
@@ -169,6 +171,7 @@ class CaloriesFragment : Fragment() {
     private fun deleteFoodLog(foodLog: FoodLog) {
         lifecycleScope.launch {
             try {
+                val previousIntake = repository.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
                 val nutritionItem = repository.getNutritionItem(foodLog.nutritionItemId)
                 if (nutritionItem != null) {
                     repository.subtractNutritionFromTodayIntake(nutritionItem, foodLog.quantity)
@@ -176,7 +179,12 @@ class CaloriesFragment : Fragment() {
                 repository.deleteFoodLog(foodLog)
                 loadFoodLog()
                 loadDailyData()
-                Toast.makeText(requireContext(), "Food deleted", Toast.LENGTH_SHORT).show()
+                showUndo("Food deleted") {
+                    repository.insertFoodLog(foodLog)
+                    UndoFeedback.restoreIntake(repository, previousIntake)
+                    loadFoodLog()
+                    loadDailyData()
+                }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error deleting food: ${e.message}", Toast.LENGTH_SHORT).show()
             }
@@ -273,7 +281,10 @@ class CaloriesFragment : Fragment() {
         lifecycleScope.launch {
             val updated = repository.addWaterToTodayIntake(deltaMl)
             setupCaloriesUI(updated)
-            Toast.makeText(requireContext(), "+${deltaMl.toInt()} ml logged", Toast.LENGTH_SHORT).show()
+            showUndo("+${deltaMl.toInt()} ml logged") {
+                val reverted = repository.addWaterToTodayIntake(-deltaMl)
+                setupCaloriesUI(reverted)
+            }
         }
     }
 

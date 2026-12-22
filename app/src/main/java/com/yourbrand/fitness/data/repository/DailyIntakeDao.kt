@@ -18,6 +18,9 @@ interface DailyIntakeDao {
     @Update
     suspend fun updateIntake(intake: DailyIntake)
 
+    @Query("DELETE FROM daily_intakes WHERE date = :date")
+    suspend fun deleteIntakeForDate(date: Long)
+
     @Query("DELETE FROM daily_intakes")
     suspend fun deleteAllIntakes()
 }

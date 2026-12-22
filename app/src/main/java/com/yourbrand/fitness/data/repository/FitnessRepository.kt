@@ -47,6 +47,17 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
 
     suspend fun insertWorkoutLogs(logs: List<WorkoutLog>) = workoutLogDao.insertLogs(logs)
 
+    suspend fun insertWorkoutLogsReturningIds(logs: List<WorkoutLog>): List<WorkoutLog> {
+        val ids = workoutLogDao.insertLogsReturningIds(logs)
+        return logs.mapIndexed { index, log -> log.copy(id = ids[index]) }
+    }
+
+    suspend fun deleteWorkoutLog(log: WorkoutLog) = workoutLogDao.deleteLog(log)
+
+    suspend fun deleteWorkoutLogs(logs: List<WorkoutLog>) {
+        logs.forEach { workoutLogDao.deleteLog(it) }
+    }
+
     suspend fun getLogsForProgram(programId: String): List<WorkoutLog> =
         workoutLogDao.getLogsForProgram(programId)
 
@@ -114,6 +125,9 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
     suspend fun getTotalCaloriesForDay(start: Long, end: Long): Float? =
         foodLogDao.getTotalCaloriesForDay(start, end)
     suspend fun insertFoodLog(log: FoodLog) = foodLogDao.insertLog(log)
+
+    suspend fun insertFoodLogReturningId(log: FoodLog): FoodLog =
+        log.copy(id = foodLogDao.insertLogReturningId(log))
     suspend fun insertFoodLogs(logs: List<FoodLog>) = foodLogDao.insertLogs(logs)
     suspend fun deleteFoodLog(log: FoodLog) = foodLogDao.deleteLog(log)
 
@@ -146,6 +160,7 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
     }
     suspend fun getRecentIntakes(limit: Int = 7): List<DailyIntake> = dailyIntakeDao.getRecentIntakes(limit)
     suspend fun insertDailyIntake(intake: DailyIntake) = dailyIntakeDao.insertIntake(intake)
+    suspend fun deleteTodayIntake() = dailyIntakeDao.deleteIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
     suspend fun updateDailyIntake(intake: DailyIntake) = dailyIntakeDao.updateIntake(intake)
     suspend fun deleteAllDailyIntakes() = dailyIntakeDao.deleteAllIntakes()
 
@@ -196,6 +211,8 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
     suspend fun getPhotosByAngle(angle: ProgressPhoto.PhotoAngle): List<ProgressPhoto> = progressPhotoDao.getPhotosByAngle(angle)
     suspend fun getPhotosInRange(fromDate: Long, toDate: Long): List<ProgressPhoto> = progressPhotoDao.getPhotosInRange(fromDate, toDate)
     suspend fun insertPhoto(photo: ProgressPhoto) = progressPhotoDao.insertPhoto(photo)
+    suspend fun insertPhotoReturningId(photo: ProgressPhoto): ProgressPhoto =
+        photo.copy(id = progressPhotoDao.insertPhoto(photo))
     suspend fun updatePhoto(photo: ProgressPhoto) = progressPhotoDao.updatePhoto(photo)
     suspend fun deletePhoto(photo: ProgressPhoto) = progressPhotoDao.deletePhoto(photo)
     suspend fun deletePhotoForDateAndAngle(date: Long, angle: ProgressPhoto.PhotoAngle) = progressPhotoDao.deletePhotoForDateAndAngle(date, angle)

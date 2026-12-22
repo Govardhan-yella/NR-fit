@@ -306,7 +306,7 @@
                         android:id="@+id/macroFatsRing"
                         android:layout_width="@dimen/ring_size_lg"
                         android:layout_height="@dimen/ring_size_lg"
-                        app:label="Fats"
+                        app:label="Fat"
                         app:progressColor="@color/fatcolor" />
                 </LinearLayout>
 

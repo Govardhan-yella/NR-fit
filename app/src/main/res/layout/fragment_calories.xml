@@ -144,7 +144,7 @@
                             android:layout_width="@dimen/ring_size_lg"
                             android:layout_height="@dimen/ring_size_lg"
                             android:layout_gravity="center_horizontal"
-                            app:label="PROTEIN"
+                            app:label="Protein"
                             app:progressColor="@color/proteincolor"
                             app:ringColor="@color/nr_surface_variant"
                             app:unit="%" />
@@ -206,7 +206,7 @@
                             android:layout_width="@dimen/ring_size_lg"
                             android:layout_height="@dimen/ring_size_lg"
                             android:layout_gravity="center_horizontal"
-                            app:label="CARBS"
+                            app:label="Carbs"
                             app:progressColor="@color/carbscolor"
                             app:ringColor="@color/nr_surface_variant"
                             app:unit="%" />
@@ -268,7 +268,7 @@
                             android:layout_width="@dimen/ring_size_lg"
                             android:layout_height="@dimen/ring_size_lg"
                             android:layout_gravity="center_horizontal"
-                            app:label="FAT"
+                            app:label="Fat"
                             app:progressColor="@color/fatcolor"
                             app:ringColor="@color/nr_surface_variant"
                             app:unit="%" />

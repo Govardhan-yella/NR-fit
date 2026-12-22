@@ -43,8 +43,8 @@ class MacroRingView @JvmOverloads constructor(
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.nr_on_surface_variant)
-        textSize = spToPx(10f)
-        letterSpacing = 0.04f
+        textSize = spToPx(9f)
+        letterSpacing = 0.02f
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.nr_on_surface)
@@ -81,11 +81,11 @@ class MacroRingView @JvmOverloads constructor(
         progressPaint.strokeWidth = stroke
 
         // Reserve space for label inside the view so the ring + label are visually centered.
-        val labelReserve = dpToPx(14f)
-        val radius = (size / 2f) - stroke - dpToPx(4f) - (labelReserve / 2f)
+        val labelReserve = dpToPx(12f)
+        val radius = (size / 2f) - stroke - dpToPx(2f) - (labelReserve / 2f)
         if (radius <= 0f) return
 
-        val rect = RectF(centerX - radius, centerY - radius, centerX + radius, centerY + radius)
+        val rect = RectF(centerX - radius, centerY - (radius + dpToPx(2f)), centerX + radius, centerY + (radius - dpToPx(2f)))
 
         ringPaint.color = ringColorInt
         canvas.drawArc(rect, 0f, 360f, false, ringPaint)
@@ -97,13 +97,11 @@ class MacroRingView @JvmOverloads constructor(
         val percentText = "${(currentProgress * 100f).toInt()}%"
         val valueBounds = Rect()
         valuePaint.getTextBounds(percentText, 0, percentText.length, valueBounds)
-        val valueY = centerY + (valueBounds.height() / 2f) - dpToPx(2f)
+        val valueY = rect.centerY() + (valueBounds.height() / 2f) - dpToPx(1f)
         canvas.drawText(percentText, centerX - valuePaint.measureText(percentText) / 2f, valueY, valuePaint)
 
-        val labelText = label.uppercase()
-        val labelBounds = Rect()
-        labelPaint.getTextBounds(labelText, 0, labelText.length, labelBounds)
-        val labelY = (centerY + radius + dpToPx(10f)).coerceAtMost(height - dpToPx(2f))
+        val labelText = label.trim()
+        val labelY = (rect.bottom + dpToPx(10f)).coerceAtMost(height - dpToPx(1f))
         canvas.drawText(labelText, centerX - labelPaint.measureText(labelText) / 2f, labelY, labelPaint)
     }
 

@@ -42,8 +42,9 @@ class MacroRingView @JvmOverloads constructor(
         strokeCap = Paint.Cap.ROUND
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.nr_on_surface_variant)
-        textSize = spToPx(12f)
+        color = ContextCompat.getColor(context, R.color.nr_on_surface)
+        textSize = spToPx(13f)
+        isFakeBoldText = true
         letterSpacing = 0.01f
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -81,7 +82,7 @@ class MacroRingView @JvmOverloads constructor(
         progressPaint.strokeWidth = stroke
 
         // Reserve space for label inside the view so the ring + label are visually centered.
-        val labelReserve = dpToPx(20f)
+        val labelReserve = dpToPx(22f)
         val radius = (size / 2f) - stroke - dpToPx(2f) - (labelReserve / 2f)
         if (radius <= 0f) return
 

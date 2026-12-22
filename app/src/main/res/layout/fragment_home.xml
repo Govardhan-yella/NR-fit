@@ -252,6 +252,17 @@
                             android:textColor="@color/nr_on_surface"
                             android:textSize="@dimen/text_size_xl" />
 
+                        <TextView
+                            android:id="@+id/tvIntakeSummary"
+                            style="@style/TextAppearance.NRfit.BodyMedium"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:fontFeatureSettings="tnum"
+                            android:text="P 0g • C 0g • F 0g"
+                            android:textColor="@color/nr_on_surface_variant"
+                            android:textSize="@dimen/text_size_sm"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <TextView
@@ -426,12 +437,13 @@
                             android:layout_weight="1"
                             android:insetLeft="0dp"
                             android:insetRight="0dp"
+                            android:letterSpacing="0"
                             android:maxLines="1"
                             android:minHeight="@dimen/btn_height_lg"
                             android:paddingHorizontal="@dimen/spacing_xs"
-                            android:text="+250"
+                            android:text="+250 ml"
                             android:textColor="@color/watercolor"
-                            android:textSize="@dimen/text_size_sm"
+                            android:textSize="@dimen/text_size_xs"
                             android:textStyle="bold" />
 
                         <com.google.android.material.button.MaterialButton
@@ -442,12 +454,13 @@
                             android:layout_weight="1"
                             android:insetLeft="0dp"
                             android:insetRight="0dp"
+                            android:letterSpacing="0"
                             android:maxLines="1"
                             android:minHeight="@dimen/btn_height_lg"
                             android:paddingHorizontal="@dimen/spacing_xs"
-                            android:text="+500"
+                            android:text="+500 ml"
                             android:textColor="@color/watercolor"
-                            android:textSize="@dimen/text_size_sm"
+                            android:textSize="@dimen/text_size_xs"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>

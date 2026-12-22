@@ -133,44 +133,52 @@
             android:paddingHorizontal="@dimen/spacing_xs"
             android:paddingVertical="@dimen/spacing_xs">
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFlashToggle"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_md"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Flash"
                 app:icon="@drawable/ic_flash_off_24"
                 app:iconGravity="textStart"
                 app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGallery"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_md"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Gallery"
                 app:icon="@drawable/ic_photo_library_24"
                 app:iconGravity="textStart"
                 app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnManualBarcode"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_md"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Code"
                 app:icon="@drawable/ic_edit_24"
                 app:iconGravity="textStart"
                 app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSearchFood"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_md"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Search"
                 app:icon="@drawable/ic_search_24"
@@ -398,20 +406,24 @@
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:orientation="horizontal">
 
-                <com.google.android.material.button.MaterialButton
+                
+                    <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRescan"
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/btn_height_md"
+                    android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_md"
                     android:layout_weight="1"
                     android:text="Scan Again" />
 
-                <com.google.android.material.button.MaterialButton
+                
+                    <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddScanned"
                     style="@style/Widget.NRfit.Button"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/btn_height_md"
+                    android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                     android:layout_weight="1.3"
                     android:text="Log Food"
                     app:icon="@drawable/ic_check_24"

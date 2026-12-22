@@ -351,11 +351,13 @@
                                 android:textColor="@color/nr_on_surface"/>
                         </LinearLayout>
 
-                        <com.google.android.material.button.MaterialButton
+                        
+                            <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAdvancePhase"
                             style="@style/Widget.NRfit.Button.Filled"
                             android:layout_width="match_parent"
-                            android:layout_height="@dimen/button_height"
+                            android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                             android:layout_marginTop="@dimen/spacing_md"
                             android:text="@string/advance_to_next_phase"/>
                 </LinearLayout>
@@ -396,11 +398,13 @@
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Regenerate Phases Button -->
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRegenerate"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginTop="@dimen/spacing_xs"
                 android:text="Regenerate Phases"
                 android:visibility="gone"/>

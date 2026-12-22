@@ -30,11 +30,13 @@
                 android:text="@string/my_pods"
                 android:textColor="@color/nr_on_surface" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCreatePod"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:text="@string/create"
                 android:textAllCaps="false" />
 

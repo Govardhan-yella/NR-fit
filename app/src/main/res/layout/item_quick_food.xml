@@ -82,11 +82,13 @@
                 android:maxLength="6"/>
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.button.MaterialButton
+        
+            <com.google.android.material.button.MaterialButton
             android:id="@+id/btnQuickAdd"
             style="@style/Widget.NRfit.Button"
             android:layout_width="@dimen/button_height"
-            android:layout_height="@dimen/button_height"
+            android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
             android:layout_marginTop="@dimen/spacing_xxs"
             android:insetTop="0dp"
             android:insetBottom="0dp"

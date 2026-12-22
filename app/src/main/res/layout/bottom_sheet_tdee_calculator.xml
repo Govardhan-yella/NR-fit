@@ -55,7 +55,7 @@
         <Spinner
             android:id="@+id/spinnerGender"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
+            android:layout_height="@dimen/btn_height_lg"
             android:background="@drawable/bg_spinner"
             android:layout_marginBottom="@dimen/spacing_md"
             android:padding="@dimen/spacing_md"/>
@@ -134,7 +134,7 @@
         <Spinner
             android:id="@+id/spinnerActivityLevel"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
+            android:layout_height="@dimen/btn_height_lg"
             android:background="@drawable/bg_spinner"
             android:layout_marginBottom="@dimen/spacing_md"
             android:padding="@dimen/spacing_md"/>
@@ -152,7 +152,7 @@
         <Spinner
             android:id="@+id/spinnerGoal"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
+            android:layout_height="@dimen/btn_height_lg"
             android:background="@drawable/bg_spinner"
             android:layout_marginBottom="@dimen/spacing_lg"
             android:padding="@dimen/spacing_md"/>

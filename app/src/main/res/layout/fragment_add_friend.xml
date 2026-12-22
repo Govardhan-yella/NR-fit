@@ -72,11 +72,13 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.button.MaterialButton
+                
+                    <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSearch"
                     style="@style/Widget.NRfit.Button"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/button_height"
+                    android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                     android:text="@string/search" />
 
             </LinearLayout>
@@ -174,11 +176,13 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
+                
+                    <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSendRequest"
                     style="@style/Widget.NRfit.Button"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/button_height"
+                    android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                     android:text="@string/send_request" />
 
             </LinearLayout>

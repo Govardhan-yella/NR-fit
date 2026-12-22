@@ -67,11 +67,13 @@
                             android:textAppearance="?attr/textAppearanceTitleMedium"
                             android:textColor="@color/nr_on_surface"/>
 
-                        <com.google.android.material.button.MaterialButton
+                        
+                            <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnAddWeight"
                             style="@style/Widget.NRfit.Button.Outlined"
                             android:layout_width="wrap_content"
-                            android:layout_height="@dimen/button_height"
+                            android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                             android:text="@string/add"/>
                     </LinearLayout>
 
@@ -168,11 +170,13 @@
                                 android:textAppearance="?attr/textAppearanceTitleMedium"
                                 android:textColor="@color/nr_on_surface"/>
 
-                            <com.google.android.material.button.MaterialButton
+                            
+                                <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnAddBodyFat"
                                 style="@style/Widget.NRfit.Button.Outlined"
                                 android:layout_width="wrap_content"
-                                android:layout_height="@dimen/button_height"
+                                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                                 android:text="@string/add"/>
                         </LinearLayout>
 

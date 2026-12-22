@@ -69,7 +69,8 @@
                         android:textColor="@color/nr_on_surface_variant" />
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
+                
+                    <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEditProfile"
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
@@ -411,33 +412,39 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenCommunity"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginBottom="@dimen/spacing_xs"
                 android:gravity="start|center_vertical"
                 android:text="@string/btn_community"
                 app:icon="@drawable/ic_people_24"
                 app:iconSize="@dimen/icon_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenPeriodization"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginBottom="@dimen/spacing_xs"
                 android:gravity="start|center_vertical"
                 android:text="@string/btn_periodization"
                 app:icon="@drawable/ic_trending_up_24"
                 app:iconSize="@dimen/icon_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenPRDashboard"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:gravity="start|center_vertical"
                 android:text="@string/btn_personal_records"
                 app:icon="@drawable/ic_bolt_24"

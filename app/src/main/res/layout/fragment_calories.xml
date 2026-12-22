@@ -109,14 +109,16 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/spacing_md"
             android:baselineAligned="false"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardProtein"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
+                android:minHeight="168dp"
                 app:cardBackgroundColor="@color/nr_surface"
                 app:cardCornerRadius="@dimen/card_corner_md"
                 app:cardElevation="0dp"
@@ -128,46 +130,46 @@
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/card_padding">
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/card_padding_sm">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:gravity="center_horizontal">
+                        android:layout_height="match_parent"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                         <com.yourbrand.fitness.ui.components.MacroRingView
                             android:id="@+id/ringProtein"
-                            android:layout_width="@dimen/progress_ring_large"
-                            android:layout_height="@dimen/progress_ring_large"
+                            android:layout_width="@dimen/ring_size_lg"
+                            android:layout_height="@dimen/ring_size_lg"
+                            android:layout_gravity="center_horizontal"
                             app:label="PROTEIN"
                             app:progressColor="@color/proteincolor"
                             app:ringColor="@color/nr_surface_variant"
                             app:unit="%" />
 
-                    <TextView
-                        android:id="@+id/tvProteinValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_md"
-                        android:gravity="center"
-                        android:fontFeatureSettings="tnum"
-                        android:text="0 / 150 g"
-                        android:textColor="@color/proteincolor"
-                        android:textSize="@dimen/text_size_lg"
-                        android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tvProteinValue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:fontFeatureSettings="tnum"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="0 / 150 g"
+                            android:textColor="@color/proteincolor"
+                            android:textSize="@dimen/text_size_sm"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <ImageView
                         android:id="@+id/ivCheckProtein"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:layout_gravity="top|end"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginEnd="8dp"
                         android:src="@drawable/ic_check_circle_24"
-                        android:tint="@color/nr_success"
+                        app:tint="@color/nr_success"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -175,9 +177,10 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardCarbs"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginHorizontal="@dimen/spacing_xs"
                 android:layout_weight="1"
+                android:minHeight="168dp"
                 app:cardBackgroundColor="@color/nr_surface"
                 app:cardCornerRadius="@dimen/card_corner_md"
                 app:cardElevation="0dp"
@@ -189,46 +192,46 @@
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/card_padding">
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/card_padding_sm">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:gravity="center_horizontal">
+                        android:layout_height="match_parent"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                         <com.yourbrand.fitness.ui.components.MacroRingView
                             android:id="@+id/ringCarbs"
-                            android:layout_width="@dimen/progress_ring_large"
-                            android:layout_height="@dimen/progress_ring_large"
+                            android:layout_width="@dimen/ring_size_lg"
+                            android:layout_height="@dimen/ring_size_lg"
+                            android:layout_gravity="center_horizontal"
                             app:label="CARBS"
                             app:progressColor="@color/carbscolor"
                             app:ringColor="@color/nr_surface_variant"
                             app:unit="%" />
 
-                    <TextView
-                        android:id="@+id/tvCarbsValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_md"
-                        android:gravity="center"
-                        android:fontFeatureSettings="tnum"
-                        android:text="0 / 250 g"
-                        android:textColor="@color/carbscolor"
-                        android:textSize="@dimen/text_size_lg"
-                        android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tvCarbsValue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:fontFeatureSettings="tnum"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="0 / 250 g"
+                            android:textColor="@color/carbscolor"
+                            android:textSize="@dimen/text_size_sm"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <ImageView
                         android:id="@+id/ivCheckCarbs"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:layout_gravity="top|end"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginEnd="8dp"
                         android:src="@drawable/ic_check_circle_24"
-                        android:tint="@color/nr_success"
+                        app:tint="@color/nr_success"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -236,9 +239,10 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardFat"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginStart="@dimen/spacing_xs"
                 android:layout_weight="1"
+                android:minHeight="168dp"
                 app:cardBackgroundColor="@color/nr_surface"
                 app:cardCornerRadius="@dimen/card_corner_md"
                 app:cardElevation="0dp"
@@ -250,46 +254,46 @@
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/card_padding">
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/card_padding_sm">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:gravity="center_horizontal">
+                        android:layout_height="match_parent"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
 
                         <com.yourbrand.fitness.ui.components.MacroRingView
                             android:id="@+id/ringFat"
-                            android:layout_width="@dimen/progress_ring_large"
-                            android:layout_height="@dimen/progress_ring_large"
+                            android:layout_width="@dimen/ring_size_lg"
+                            android:layout_height="@dimen/ring_size_lg"
+                            android:layout_gravity="center_horizontal"
                             app:label="FAT"
                             app:progressColor="@color/fatcolor"
                             app:ringColor="@color/nr_surface_variant"
                             app:unit="%" />
 
-                    <TextView
-                        android:id="@+id/tvFatValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_md"
-                        android:gravity="center"
-                        android:fontFeatureSettings="tnum"
-                        android:text="0 / 70 g"
-                        android:textColor="@color/fatcolor"
-                        android:textSize="@dimen/text_size_lg"
-                        android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tvFatValue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:fontFeatureSettings="tnum"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="0 / 70 g"
+                            android:textColor="@color/fatcolor"
+                            android:textSize="@dimen/text_size_sm"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <ImageView
                         android:id="@+id/ivCheckFat"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:layout_gravity="top|end"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginEnd="8dp"
                         android:src="@drawable/ic_check_circle_24"
-                        android:tint="@color/nr_success"
+                        app:tint="@color/nr_success"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -351,25 +355,31 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <com.google.android.material.button.MaterialButton
+                    
+                        <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnQuickWater250"
                         style="@style/Widget.NRfit.Button.Tonal"
                         android:layout_width="wrap_content"
-                        android:layout_height="@dimen/button_height"
+                        android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:text="@string/water_250ml"
+                        android:minWidth="64dp"
+                        android:text="+250"
                         android:textColor="@color/watercolor"
-                        android:textSize="@dimen/text_size_xs"
+                        android:textSize="@dimen/text_size_sm"
                         android:textStyle="bold" />
 
-                    <com.google.android.material.button.MaterialButton
+                    
+                        <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnQuickWater500"
                         style="@style/Widget.NRfit.Button.Tonal"
                         android:layout_width="wrap_content"
-                        android:layout_height="@dimen/button_height"
-                        android:text="@string/water_500ml"
+                        android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
+                        android:minWidth="64dp"
+                        android:text="+500"
                         android:textColor="@color/watercolor"
-                        android:textSize="@dimen/text_size_xs"
+                        android:textSize="@dimen/text_size_sm"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -397,34 +407,48 @@
                 android:id="@+id/btnCameraScan"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:text="Scan Food"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="Scan"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_camera_24"
-                app:iconSize="@dimen/icon_size_md" />
+                app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAiMealSnap"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
                 android:layout_marginHorizontal="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:text="AI Meal Snap"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="AI Snap"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_ai_24"
-                app:iconSize="@dimen/icon_size_md" />
+                app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddFood"
                 style="@style/Widget.NRfit.Button"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
                 android:layout_marginStart="@dimen/spacing_xs"
                 android:layout_weight="1"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="Add Food"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_add_24"
-                app:iconSize="@dimen/icon_size_md" />
+                app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
 
         <!-- Widget Buttons -->
@@ -436,38 +460,53 @@
             android:orientation="horizontal"
             android:weightSum="3">
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickAddMeal"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="Quick Add"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_add_24"
-                app:iconSize="@dimen/icon_size_md" />
+                app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRecentScans"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:text="Recent Scans"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="Recent"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_history_24"
-                app:iconSize="@dimen/icon_size_md" />
+                app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTdeeCalculator"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
                 android:layout_marginStart="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:text="TDEE Calculator"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:text="TDEE"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_calculator_24"
-                app:iconSize="@dimen/icon_size_md" />
+                app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
 
         <!-- Food Log Header + Meal Filters -->

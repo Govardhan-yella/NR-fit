@@ -15,11 +15,13 @@
         android:textColor="@color/nr_on_surface"
         android:layout_marginBottom="@dimen/spacing_md"/>
 
-    <com.google.android.material.button.MaterialButton
+    
+        <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCamera"
         style="@style/Widget.NRfit.Button.Outlined"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
+        android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
         android:gravity="start|center_vertical"
         android:text="@string/take_photo"
         app:icon="@drawable/ic_camera_24"
@@ -27,11 +29,13 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"/>
 
-    <com.google.android.material.button.MaterialButton
+    
+        <com.google.android.material.button.MaterialButton
         android:id="@+id/btnGallery"
         style="@style/Widget.NRfit.Button.Outlined"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
+        android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
         android:gravity="start|center_vertical"
         android:text="@string/choose_from_gallery"
         app:icon="@drawable/ic_photo_library_24"

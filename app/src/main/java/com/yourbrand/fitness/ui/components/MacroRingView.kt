@@ -43,12 +43,12 @@ class MacroRingView @JvmOverloads constructor(
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.nr_on_surface_variant)
-        textSize = spToPx(11f)
-        letterSpacing = 0.06f
+        textSize = spToPx(10f)
+        letterSpacing = 0.04f
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.nr_on_surface)
-        textSize = spToPx(16f)
+        textSize = spToPx(15f)
         isFakeBoldText = true
     }
 
@@ -73,17 +73,19 @@ class MacroRingView @JvmOverloads constructor(
     }
 
     override fun onDraw(canvas: Canvas) {
+        val size = min(width, height).toFloat()
         val centerX = width / 2f
         val centerY = height / 2f
-        val radius = (min(width, height) / 2f) - dpToPx(16f)
+        val stroke = dpToPx(6f)
+        ringPaint.strokeWidth = stroke
+        progressPaint.strokeWidth = stroke
+
+        // Reserve space for label inside the view so the ring + label are visually centered.
+        val labelReserve = dpToPx(14f)
+        val radius = (size / 2f) - stroke - dpToPx(4f) - (labelReserve / 2f)
         if (radius <= 0f) return
 
-        val rect = RectF(
-            centerX - radius,
-            centerY - radius,
-            centerX + radius,
-            centerY + radius
-        )
+        val rect = RectF(centerX - radius, centerY - radius, centerX + radius, centerY + radius)
 
         ringPaint.color = ringColorInt
         canvas.drawArc(rect, 0f, 360f, false, ringPaint)
@@ -95,11 +97,13 @@ class MacroRingView @JvmOverloads constructor(
         val percentText = "${(currentProgress * 100f).toInt()}%"
         val valueBounds = Rect()
         valuePaint.getTextBounds(percentText, 0, percentText.length, valueBounds)
-        val valueY = centerY + (valueBounds.height() / 2f)
+        val valueY = centerY + (valueBounds.height() / 2f) - dpToPx(2f)
         canvas.drawText(percentText, centerX - valuePaint.measureText(percentText) / 2f, valueY, valuePaint)
 
         val labelText = label.uppercase()
-        val labelY = centerY + radius + dpToPx(14f)
+        val labelBounds = Rect()
+        labelPaint.getTextBounds(labelText, 0, labelText.length, labelBounds)
+        val labelY = (centerY + radius + dpToPx(10f)).coerceAtMost(height - dpToPx(2f))
         canvas.drawText(labelText, centerX - labelPaint.measureText(labelText) / 2f, labelY, labelPaint)
     }
 

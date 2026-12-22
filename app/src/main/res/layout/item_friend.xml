@@ -62,31 +62,37 @@
             android:gravity="center_vertical"
             android:visibility="gone">
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAccept"
                 style="@style/Widget.NRfit.Button"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_xs"
                 android:text="Accept"
                 android:textAllCaps="false" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDecline"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:text="Decline"
                 android:textAllCaps="false" />
 
         </LinearLayout>
 
         <!-- Friend Action Button -->
-        <com.google.android.material.button.MaterialButton
+        
+            <com.google.android.material.button.MaterialButton
             android:id="@+id/btnFriendAction"
             style="@style/Widget.NRfit.Button.Outlined"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/button_height"
+            android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
             android:text="Message"
             android:textAllCaps="false"
             android:visibility="gone" />

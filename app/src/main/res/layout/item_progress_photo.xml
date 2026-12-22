@@ -65,11 +65,13 @@
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="@color/nr_on_surface_variant" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDelete"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_gravity="end"
                 android:layout_marginTop="@dimen/spacing_xs"
                 android:text="@string/delete"

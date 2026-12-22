@@ -65,22 +65,26 @@
             android:gravity="center"
             android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCamera"
                 style="@style/Widget.NRfit.Button"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_md"
                 android:layout_weight="1"
                 android:text="Take Photo"
                 app:icon="@drawable/ic_camera_24"
                 app:iconSize="@dimen/icon_size_md" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGallery"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Choose Photo"
                 app:icon="@drawable/ic_photo_library_24"
@@ -117,22 +121,26 @@
             android:gravity="center"
             android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRetake"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_md"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_md"
                 android:layout_weight="1"
                 android:text="Retake"
                 app:icon="@drawable/ic_camera_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAnalyze"
                 style="@style/Widget.NRfit.Button"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_md"
+                android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Analyze Meal"
                 app:icon="@drawable/ic_bolt_24"
@@ -564,11 +572,13 @@
             android:orientation="horizontal"
             android:padding="@dimen/spacing_md">
 
-            <com.google.android.material.button.MaterialButton
+            
+                <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogMeal"
                 style="@style/Widget.NRfit.Button"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
+                android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
                 android:text="Log This Meal"
                 app:icon="@drawable/ic_check_24"

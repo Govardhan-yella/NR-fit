@@ -43,7 +43,7 @@ class MacroRingView @JvmOverloads constructor(
     }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.nr_on_surface_variant)
-        textSize = spToPx(10.5f)
+        textSize = spToPx(12f)
         letterSpacing = 0.01f
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -81,11 +81,11 @@ class MacroRingView @JvmOverloads constructor(
         progressPaint.strokeWidth = stroke
 
         // Reserve space for label inside the view so the ring + label are visually centered.
-        val labelReserve = dpToPx(15f)
+        val labelReserve = dpToPx(20f)
         val radius = (size / 2f) - stroke - dpToPx(2f) - (labelReserve / 2f)
         if (radius <= 0f) return
 
-        val rect = RectF(centerX - radius, centerY - (radius + dpToPx(3f)), centerX + radius, centerY + (radius - dpToPx(3f)))
+        val rect = RectF(centerX - radius, centerY - (radius + dpToPx(4f)), centerX + radius, centerY + (radius - dpToPx(4f)))
 
         ringPaint.color = ringColorInt
         canvas.drawArc(rect, 0f, 360f, false, ringPaint)
@@ -101,7 +101,7 @@ class MacroRingView @JvmOverloads constructor(
         canvas.drawText(percentText, centerX - valuePaint.measureText(percentText) / 2f, valueY, valuePaint)
 
         val labelText = label.trim()
-        val labelY = (rect.bottom + dpToPx(12f)).coerceAtMost(height - dpToPx(1f))
+        val labelY = (rect.bottom + dpToPx(13f)).coerceAtMost(height - dpToPx(2f))
         canvas.drawText(labelText, centerX - labelPaint.measureText(labelText) / 2f, labelY, labelPaint)
     }
 

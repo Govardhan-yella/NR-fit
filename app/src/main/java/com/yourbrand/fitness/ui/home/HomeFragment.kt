@@ -179,12 +179,6 @@ class HomeFragment : Fragment() {
             binding.tvCalories.text = String.format("%.0f / %.0f kcal", data.calories, data.goalCalories)
             val remaining = max(0f, data.goalCalories - data.calories)
             binding.tvCaloriesRemaining.text = String.format("%.0f left", remaining)
-            binding.tvIntakeSummary.text = String.format(
-                "P %.0f/%.0fg • C %.0f/%.0fg • F %.0f/%.0fg",
-                data.proteinGrams, data.goalProtein,
-                data.carbsGrams, data.goalCarbs,
-                data.fatGrams, data.goalFat
-            )
 
             binding.progressWidgetWater.max = 4000
             binding.progressWidgetWater.progress = data.waterMl.toInt().coerceAtMost(4000)

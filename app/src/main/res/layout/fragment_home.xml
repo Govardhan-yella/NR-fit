@@ -252,15 +252,6 @@
                             android:textColor="@color/nr_on_surface"
                             android:textSize="@dimen/text_size_xl" />
 
-                        <TextView
-                            android:id="@+id/tvIntakeSummary"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_xs"
-                            android:fontFeatureSettings="tnum"
-                            android:text="P 0g • C 0g • F 0g"
-                            style="@style/TextAppearance.NRfit.BodyMedium"
-                            android:textColor="@color/nr_on_surface_variant" />
                     </LinearLayout>
 
                     <TextView

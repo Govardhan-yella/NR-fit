@@ -182,7 +182,7 @@
                         style="@style/Widget.NRfit.Button"
                         android:layout_width="0dp"
                         android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                        android:minHeight="@dimen/btn_height_lg"
                         android:layout_marginEnd="@dimen/spacing_sm"
                         android:layout_weight="1"
                         android:text="Start Session"
@@ -195,7 +195,7 @@
                         style="@style/Widget.NRfit.Button.Outlined"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                        android:minHeight="@dimen/btn_height_lg"
                         android:layout_marginStart="@dimen/spacing_sm"
                         android:text="Programs" />
                 </LinearLayout>
@@ -426,31 +426,37 @@
                         android:layout_marginTop="@dimen/spacing_md"
                         android:orientation="horizontal">
 
-                        
-                            <com.google.android.material.button.MaterialButton
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnWater250"
                             style="@style/Widget.NRfit.Button.Tonal"
                             android:layout_width="0dp"
                             android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
                             android:layout_marginEnd="@dimen/spacing_xs"
                             android:layout_weight="1"
-                            android:text="+250ml"
+                            android:insetLeft="0dp"
+                            android:insetRight="0dp"
+                            android:maxLines="1"
+                            android:minHeight="@dimen/btn_height_lg"
+                            android:paddingHorizontal="@dimen/spacing_xs"
+                            android:text="+250"
                             android:textColor="@color/watercolor"
-                            android:textSize="@dimen/text_size_xs"
+                            android:textSize="@dimen/text_size_sm"
                             android:textStyle="bold" />
 
-                        
-                            <com.google.android.material.button.MaterialButton
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnWater500"
                             style="@style/Widget.NRfit.Button.Tonal"
                             android:layout_width="0dp"
                             android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
                             android:layout_weight="1"
-                            android:text="+500ml"
+                            android:insetLeft="0dp"
+                            android:insetRight="0dp"
+                            android:maxLines="1"
+                            android:minHeight="@dimen/btn_height_lg"
+                            android:paddingHorizontal="@dimen/spacing_xs"
+                            android:text="+500"
                             android:textColor="@color/watercolor"
-                            android:textSize="@dimen/text_size_xs"
+                            android:textSize="@dimen/text_size_sm"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
@@ -511,7 +517,7 @@
                         style="@style/Widget.NRfit.Button.Tonal"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                        android:minHeight="@dimen/btn_height_lg"
                         android:layout_marginTop="@dimen/spacing_md"
                         android:text="Log Weight"
                         android:textColor="@color/nr_primary"
@@ -636,7 +642,7 @@
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_sm"
                     android:text="PRs &amp; 1RM"
                     app:icon="@drawable/ic_bolt_24"
@@ -648,7 +654,7 @@
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_sm"
                     android:text="Phases"
                     app:icon="@drawable/ic_trending_up_24"
@@ -660,7 +666,7 @@
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_sm"
                     android:text="Body Stats"
                     app:icon="@drawable/ic_person_24"
@@ -672,7 +678,7 @@
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:text="Photos"
                     app:icon="@drawable/ic_photo_library_24"
                     app:iconSize="@dimen/icon_size_sm" />

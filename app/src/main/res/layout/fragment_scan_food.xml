@@ -412,7 +412,7 @@
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_md"
                     android:layout_weight="1"
                     android:text="Scan Again" />
@@ -423,7 +423,7 @@
                     style="@style/Widget.NRfit.Button"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:layout_weight="1.3"
                     android:text="Log Food"
                     app:icon="@drawable/ic_check_24"

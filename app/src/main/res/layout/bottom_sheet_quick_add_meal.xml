@@ -123,7 +123,7 @@
             style="@style/Widget.NRfit.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+            android:minHeight="@dimen/btn_height_lg"
             android:layout_marginTop="@dimen/spacing_md"
             android:text="Add Custom Food"
             app:icon="@drawable/ic_add_24"

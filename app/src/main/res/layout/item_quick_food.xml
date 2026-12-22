@@ -88,7 +88,7 @@
             style="@style/Widget.NRfit.Button"
             android:layout_width="@dimen/button_height"
             android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+            android:minHeight="@dimen/btn_height_lg"
             android:layout_marginTop="@dimen/spacing_xxs"
             android:insetTop="0dp"
             android:insetBottom="0dp"

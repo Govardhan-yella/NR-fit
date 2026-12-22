@@ -357,7 +357,7 @@
                             style="@style/Widget.NRfit.Button.Filled"
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                            android:minHeight="@dimen/btn_height_lg"
                             android:layout_marginTop="@dimen/spacing_md"
                             android:text="@string/advance_to_next_phase"/>
                 </LinearLayout>

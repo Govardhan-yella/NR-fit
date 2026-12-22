@@ -65,7 +65,7 @@
         style="@style/Widget.NRfit.Button"
         android:layout_width="match_parent"
         android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+        android:minHeight="@dimen/btn_height_lg"
         android:text="@string/save"
         android:layout_marginTop="@dimen/spacing_md"/>
 </LinearLayout>

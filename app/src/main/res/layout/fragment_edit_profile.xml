@@ -145,7 +145,7 @@
                     style="@style/Widget.NRfit.Button"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:text="@string/save_changes" />
 
                 
@@ -154,7 +154,7 @@
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                    android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginTop="@dimen/spacing_sm"
                     android:text="@string/cancel" />
             </LinearLayout>

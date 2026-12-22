@@ -87,11 +87,18 @@ class HomeViewModel(private val repository: FitnessRepository) : ViewModel() {
         }
     }
 
-    fun addWater(deltaMl: Float) {
-        viewModelScope.launch {
-            val updated = repository.addWaterToTodayIntake(deltaMl)
-            _dailyIntake.postValue(updated)
-            postMacroData(updated)
+    /** Logs water (including an individual hydration entry) and returns its exact undo. */
+    suspend fun addWater(deltaMl: Float): () -> Unit {
+        val (updated, log) = repository.logWater(deltaMl)
+        _dailyIntake.postValue(updated)
+        postMacroData(updated)
+        return {
+            viewModelScope.launch {
+                repository.deleteWaterLog(log)
+                val reverted = repository.addWaterToTodayIntake(-deltaMl)
+                _dailyIntake.postValue(reverted)
+                postMacroData(reverted)
+            }
         }
     }
 

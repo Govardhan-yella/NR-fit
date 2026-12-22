@@ -15,6 +15,7 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
     private val nutritionItemDao = database.nutritionItemDao()
     private val foodLogDao = database.foodLogDao()
     private val dailyIntakeDao = database.dailyIntakeDao()
+    private val waterLogDao = database.waterLogDao()
     private val bodyMeasurementDao = database.bodyMeasurementDao()
     private val progressPhotoDao = database.progressPhotoDao()
 
@@ -326,6 +327,28 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
         )
         dailyIntakeDao.insertIntake(dailyIntake)
         return dailyIntake
+    }
+
+    suspend fun logWater(deltaMl: Float): Pair<DailyIntake, WaterLog> {
+        val today = DateTimeUtils.getTodayStartTimestamp()
+        val updated = addWaterToTodayIntake(deltaMl)
+        val log = WaterLog(
+            date = today,
+            amountMl = deltaMl,
+            loggedAt = System.currentTimeMillis()
+        )
+        val id = waterLogDao.insertWaterLog(log)
+        return updated to log.copy(id = id)
+    }
+
+    suspend fun getWaterLogsForDay(startOfDay: Long, endOfDay: Long): List<WaterLog> =
+        waterLogDao.getWaterLogsForDay(startOfDay, endOfDay)
+
+    suspend fun deleteWaterLog(log: WaterLog) = waterLogDao.deleteWaterLog(log.id)
+
+    suspend fun restoreWaterLog(log: WaterLog) {
+        waterLogDao.insertWaterLog(log)
+        addWaterToTodayIntake(log.amountMl)
     }
 
     companion object {

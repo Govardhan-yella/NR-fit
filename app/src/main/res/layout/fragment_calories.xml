@@ -415,60 +415,48 @@
                 android:id="@+id/btnCameraScan"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:minHeight="56dp"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:paddingHorizontal="@dimen/spacing_xs"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="Scan"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_barcode_scanner_24"
-                app:iconPadding="4dp"
-                app:iconSize="18dp" />
+                app:iconSize="@dimen/icon_size_sm" />
 
             
                 <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAiMealSnap"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="@dimen/btn_height_lg"
                 android:layout_marginHorizontal="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:minHeight="56dp"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:paddingHorizontal="@dimen/spacing_xs"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="AI Snap"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_photo_camera_24"
-                app:iconPadding="4dp"
-                app:iconSize="18dp" />
+                app:iconSize="@dimen/icon_size_sm" />
 
             
                 <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddFood"
                 style="@style/Widget.NRfit.Button"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_marginStart="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:minHeight="56dp"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:paddingHorizontal="@dimen/spacing_xs"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="Add Food"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_add_24"
-                app:iconPadding="4dp"
-                app:iconSize="18dp" />
+                app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
 
         <!-- Widget Buttons -->
@@ -485,63 +473,103 @@
                 android:id="@+id/btnQuickAddMeal"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:minHeight="56dp"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:paddingHorizontal="@dimen/spacing_xs"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="Quick Add"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_add_24"
-                app:iconPadding="4dp"
-                app:iconSize="18dp" />
+                app:iconSize="@dimen/icon_size_sm" />
 
             
                 <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRecentScans"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:minHeight="56dp"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:paddingHorizontal="@dimen/spacing_xs"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="Recent"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_history_24"
-                app:iconPadding="4dp"
-                app:iconSize="18dp" />
+                app:iconSize="@dimen/icon_size_sm" />
 
             
                 <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTdeeCalculator"
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
-                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_height="@dimen/btn_height_lg"
+                android:layout_marginStart="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:letterSpacing="0"
-                android:maxLines="1"
-                android:minHeight="56dp"
-                android:insetLeft="0dp"
-                android:insetRight="0dp"
-                android:paddingHorizontal="@dimen/spacing_xs"
+                android:maxLines="2"
+                android:minHeight="@dimen/btn_height_lg"
+                android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="TDEE"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_calculator_24"
-                app:iconPadding="4dp"
-                app:iconSize="18dp" />
+                app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
 
-        <!-- Food Log Header + Meal Filters -->
+        <!-- Subsection Filter Chips (synced with macro/hydration cards) -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupSectionFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSectionAll"
+                    style="@style/Widget.NRfit.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:checked="true"
+                    android:text="All" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSectionProtein"
+                    style="@style/Widget.NRfit.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:text="Protein" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSectionCarbs"
+                    style="@style/Widget.NRfit.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:text="Carbs" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSectionFat"
+                    style="@style/Widget.NRfit.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:text="Fat" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSectionHydration"
+                    style="@style/Widget.NRfit.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/chip_height"
+                    android:text="Hydration" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <!-- Food / Hydration Log Header + Meal Filters -->
         <TextView
             android:id="@+id/tvRecentFoodHeader"
             style="@style/TextAppearance.NRfit.MicroLabel"
@@ -618,6 +646,26 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
             android:nestedScrollingEnabled="false" />
+
+        <TextView
+            android:id="@+id/tvEmptyWaterLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center"
+            android:paddingVertical="@dimen/spacing_xl"
+            android:text="No water logged today"
+            style="@style/TextAppearance.NRfit.BodyMedium"
+            android:textColor="@color/nr_on_surface_variant"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewWaterLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

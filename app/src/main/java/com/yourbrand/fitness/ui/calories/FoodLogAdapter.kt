@@ -17,6 +17,7 @@ class FoodLogAdapter(
 
     private var foodLogs: List<FoodLog> = emptyList()
     private var nutritionItems: Map<String, NutritionItem> = emptyMap()
+    private var highlight: CalorieSection = CalorieSection.ALL
 
     inner class FoodLogViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val ivFoodIcon: ImageView = itemView.findViewById(R.id.ivFoodIcon)
@@ -59,6 +60,7 @@ class FoodLogAdapter(
             holder.tvProtein.text = "${protein}g P"
             holder.tvCarbs.text = "${carbs}g C"
             holder.tvFat.text = "${fat}g F"
+            applyMacroHighlight(holder, highlight)
 
             // Set food icon based on dominant macro
             setFoodIcon(holder.ivFoodIcon, nutritionItem)
@@ -78,6 +80,27 @@ class FoodLogAdapter(
         }
     }
 
+    private fun applyMacroHighlight(holder: FoodLogViewHolder, section: CalorieSection) {
+        val macros = listOf(holder.tvProtein, holder.tvCarbs, holder.tvFat)
+        if (section == CalorieSection.ALL) {
+            macros.forEach {
+                it.alpha = 1f
+                it.typeface = android.graphics.Typeface.DEFAULT
+            }
+            return
+        }
+        val active = when (section) {
+            CalorieSection.PROTEIN -> holder.tvProtein
+            CalorieSection.CARBS -> holder.tvCarbs
+            CalorieSection.FAT -> holder.tvFat
+            else -> null
+        }
+        macros.forEach {
+            it.alpha = if (it == active) 1f else 0.45f
+            it.typeface = if (it == active) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
+        }
+    }
+
     private fun setFoodIcon(imageView: ImageView, item: NutritionItem) {
         // Determine icon based on dominant macro
         val iconRes = when {
@@ -90,9 +113,14 @@ class FoodLogAdapter(
 
     override fun getItemCount(): Int = foodLogs.size
 
-    fun submitList(foodLogs: List<FoodLog>, nutritionItems: Map<String, NutritionItem>) {
+    fun submitList(
+        foodLogs: List<FoodLog>,
+        nutritionItems: Map<String, NutritionItem>,
+        highlight: CalorieSection = CalorieSection.ALL
+    ) {
         this.foodLogs = foodLogs
         this.nutritionItems = nutritionItems
+        this.highlight = highlight
         notifyDataSetChanged()
     }
 }

@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.view.animation.PathInterpolator
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -17,6 +18,7 @@ import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.DailyIntake
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
+import com.yourbrand.fitness.data.model.WaterLog
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentCaloriesBinding
@@ -27,6 +29,7 @@ import com.yourbrand.fitness.ui.components.MacroRingView
 import com.yourbrand.fitness.util.DateTimeUtils
 import com.yourbrand.fitness.util.UndoFeedback
 import com.yourbrand.fitness.util.showUndo
+import com.google.android.material.card.MaterialCardView
 import kotlinx.coroutines.launch
 
 class CaloriesFragment : Fragment() {
@@ -35,10 +38,13 @@ class CaloriesFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var repository: FitnessRepository
     private lateinit var foodLogAdapter: FoodLogAdapter
+    private lateinit var waterLogAdapter: WaterLogAdapter
 
     private var allFoodLogs: List<FoodLog> = emptyList()
     private var cachedNutritionItems: Map<String, NutritionItem> = emptyMap()
+    private var waterLogs: List<WaterLog> = emptyList()
     private var selectedMealFilter: String? = null
+    private var selectedSection: CalorieSection = CalorieSection.ALL
     private var waterAnimator: ValueAnimator? = null
 
     override fun onCreateView(
@@ -68,7 +74,14 @@ class CaloriesFragment : Fragment() {
         binding.recyclerViewFoodLog.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerViewFoodLog.adapter = foodLogAdapter
 
+        waterLogAdapter = WaterLogAdapter { waterLog ->
+            deleteWaterLog(waterLog)
+        }
+        binding.recyclerViewWaterLog.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerViewWaterLog.adapter = waterLogAdapter
+
         setupFilterChips()
+        setupSectionFilters()
         setupActionButtons()
 
         lifecycleScope.launch {
@@ -76,6 +89,7 @@ class CaloriesFragment : Fragment() {
             repository = FitnessRepository.getInstance(database)
             loadDailyData()
             loadFoodLog()
+            loadWaterLogs()
         }
     }
 
@@ -84,7 +98,64 @@ class CaloriesFragment : Fragment() {
         if (::repository.isInitialized) {
             loadDailyData()
             loadFoodLog()
+            loadWaterLogs()
         }
+    }
+
+    private fun setupSectionFilters() {
+        binding.chipGroupSectionFilter.setOnCheckedStateChangeListener { _, checkedIds ->
+            val section = when (checkedIds.firstOrNull()) {
+                R.id.chipSectionProtein -> CalorieSection.PROTEIN
+                R.id.chipSectionCarbs -> CalorieSection.CARBS
+                R.id.chipSectionFat -> CalorieSection.FAT
+                R.id.chipSectionHydration -> CalorieSection.HYDRATION
+                else -> CalorieSection.ALL
+            }
+            selectSection(section)
+        }
+
+        binding.cardCalories.setOnClickListener { selectSection(CalorieSection.ALL) }
+        binding.cardProtein.setOnClickListener { selectSection(CalorieSection.PROTEIN) }
+        binding.cardCarbs.setOnClickListener { selectSection(CalorieSection.CARBS) }
+        binding.cardFat.setOnClickListener { selectSection(CalorieSection.FAT) }
+        binding.cardWater.setOnClickListener { selectSection(CalorieSection.HYDRATION) }
+    }
+
+    private fun selectSection(section: CalorieSection) {
+        selectedSection = section
+        val chipId = when (section) {
+            CalorieSection.PROTEIN -> R.id.chipSectionProtein
+            CalorieSection.CARBS -> R.id.chipSectionCarbs
+            CalorieSection.FAT -> R.id.chipSectionFat
+            CalorieSection.HYDRATION -> R.id.chipSectionHydration
+            CalorieSection.ALL -> R.id.chipSectionAll
+        }
+        binding.chipGroupSectionFilter.check(chipId)
+
+        val activeColor = ContextCompat.getColor(requireContext(), R.color.nr_primary)
+        val idleColor = ContextCompat.getColor(requireContext(), R.color.nr_stroke)
+        val cards = listOf(
+            binding.cardCalories to CalorieSection.ALL,
+            binding.cardProtein to CalorieSection.PROTEIN,
+            binding.cardCarbs to CalorieSection.CARBS,
+            binding.cardFat to CalorieSection.FAT,
+            binding.cardWater to CalorieSection.HYDRATION
+        )
+        cards.forEach { (card, cardSection) ->
+            card.strokeColor = if (cardSection == section) activeColor else idleColor
+        }
+
+        binding.tvRecentFoodHeader.text = section.title
+        val isHydration = section == CalorieSection.HYDRATION
+        binding.chipGroupMealFilter.visibility = if (isHydration) View.GONE else View.VISIBLE
+        binding.recyclerViewFoodLog.visibility = if (isHydration) View.GONE else View.VISIBLE
+        binding.recyclerViewWaterLog.visibility = if (isHydration) View.VISIBLE else View.GONE
+        binding.tvEmptyWaterLog.visibility = if (isHydration) {
+            if (waterLogs.isEmpty()) View.VISIBLE else View.GONE
+        } else View.GONE
+
+        applyFoodLogFilter()
+        applyWaterLogFilter()
     }
 
     private fun setupFilterChips() {
@@ -143,13 +214,54 @@ class CaloriesFragment : Fragment() {
         }
     }
 
+    private fun macroAmount(log: FoodLog, macro: String): Float {
+        val item = cachedNutritionItems[log.nutritionItemId] ?: return 0f
+        return when (macro) {
+            "protein" -> item.protein
+            "carbs" -> item.carbs
+            "fat" -> item.fat
+            else -> 0f
+        } * log.quantity
+    }
+
+    private fun loadWaterLogs() {
+        lifecycleScope.launch {
+            try {
+                val today = DateTimeUtils.getTodayStartTimestamp()
+                waterLogs = repository.getWaterLogsForDay(today, today + 86400000L)
+                applyWaterLogFilter()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error loading water logs: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun applyWaterLogFilter() {
+        waterLogAdapter.submitList(waterLogs)
+        if (selectedSection == CalorieSection.HYDRATION) {
+            binding.tvEmptyWaterLog.visibility = if (waterLogs.isEmpty()) View.VISIBLE else View.GONE
+        }
+    }
+
     private fun applyFoodLogFilter() {
-        val filtered = if (selectedMealFilter == null) {
+        val mealFiltered = if (selectedMealFilter == null) {
             allFoodLogs
         } else {
             allFoodLogs.filter { it.mealType.equals(selectedMealFilter, ignoreCase = true) }
         }
-        foodLogAdapter.submitList(filtered, cachedNutritionItems)
+        val macroKey = when (selectedSection) {
+            CalorieSection.PROTEIN -> "protein"
+            CalorieSection.CARBS -> "carbs"
+            CalorieSection.FAT -> "fat"
+            else -> null
+        }
+        val filtered = if (macroKey == null) {
+            mealFiltered
+        } else {
+            mealFiltered.filter { macroAmount(it, macroKey) > 0f }
+                .sortedByDescending { macroAmount(it, macroKey) }
+        }
+        foodLogAdapter.submitList(filtered, cachedNutritionItems, selectedSection)
         binding.recyclerViewFoodLog.post {
             val rv = binding.recyclerViewFoodLog
             for (i in 0 until rv.childCount) {
@@ -164,6 +276,16 @@ class CaloriesFragment : Fragment() {
                         .start()
                 }
             }
+        }
+        if (selectedSection == CalorieSection.HYDRATION) {
+            binding.tvEmptyFoodLog.visibility = View.GONE
+            return
+        }
+        binding.tvEmptyFoodLog.text = when (selectedSection) {
+            CalorieSection.PROTEIN -> "No protein logs yet"
+            CalorieSection.CARBS -> "No carb logs yet"
+            CalorieSection.FAT -> "No fat logs yet"
+            else -> getString(R.string.empty_food_log)
         }
         binding.tvEmptyFoodLog.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
     }
@@ -277,13 +399,36 @@ class CaloriesFragment : Fragment() {
         }
     }
 
+    private fun deleteWaterLog(waterLog: WaterLog) {
+        lifecycleScope.launch {
+            try {
+                val previousIntake = repository.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
+                repository.deleteWaterLog(waterLog)
+                val updated = repository.addWaterToTodayIntake(-waterLog.amountMl)
+                setupCaloriesUI(updated)
+                loadWaterLogs()
+                showUndo("Water entry deleted") {
+                    repository.restoreWaterLog(waterLog)
+                    UndoFeedback.restoreIntake(repository, previousIntake)
+                    setupCaloriesUI(repository.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp()) ?: updated)
+                    loadWaterLogs()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error deleting water: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     private fun logWater(deltaMl: Float) {
         lifecycleScope.launch {
-            val updated = repository.addWaterToTodayIntake(deltaMl)
+            val (updated, log) = repository.logWater(deltaMl)
             setupCaloriesUI(updated)
+            loadWaterLogs()
             showUndo("+${deltaMl.toInt()} ml logged") {
+                repository.deleteWaterLog(log)
                 val reverted = repository.addWaterToTodayIntake(-deltaMl)
                 setupCaloriesUI(reverted)
+                loadWaterLogs()
             }
         }
     }

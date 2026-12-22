@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
         NutritionItem::class,
         FoodLog::class,
         DailyIntake::class,
+        WaterLog::class,
         BodyMeasurement::class,
         ProgressPhoto::class,
         CommunityUser::class,
@@ -34,7 +35,7 @@ import kotlinx.coroutines.launch
         Pod::class,
         PodMember::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -48,6 +49,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun nutritionItemDao(): NutritionItemDao
     abstract fun foodLogDao(): FoodLogDao
     abstract fun dailyIntakeDao(): DailyIntakeDao
+    abstract fun waterLogDao(): WaterLogDao
     abstract fun bodyMeasurementDao(): BodyMeasurementDao
     abstract fun progressPhotoDao(): ProgressPhotoDao
     abstract fun communityUserDao(): CommunityUserDao
@@ -132,6 +134,25 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Migration 5 -> 6: Add individual hydration entries so the hydration
+         * subsection can show and undo each water log.
+         */
+        private val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE TABLE IF NOT EXISTS water_logs (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "date INTEGER NOT NULL, " +
+                        "amountMl REAL NOT NULL, " +
+                        "loggedAt INTEGER NOT NULL)"
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS idx_water_logs_date ON water_logs(date)"
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: buildDatabase(context).also { INSTANCE = it }
@@ -143,7 +164,7 @@ abstract class AppDatabase : RoomDatabase() {
             AppDatabase::class.java,
             "nrfit_database"
         )
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
             .addCallback(SeedDataCallback)
             .build()
 

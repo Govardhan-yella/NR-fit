@@ -81,8 +81,8 @@ class MacroRingView @JvmOverloads constructor(
         ringPaint.strokeWidth = stroke
         progressPaint.strokeWidth = stroke
 
-        // Reserve space for label inside the view so the ring + label are visually centered.
-        val labelReserve = dpToPx(22f)
+        // Reserve space for the label inside the view and keep it slightly below the ring.
+        val labelReserve = dpToPx(28f)
         val radius = (size / 2f) - stroke - dpToPx(2f) - (labelReserve / 2f)
         if (radius <= 0f) return
 
@@ -102,7 +102,7 @@ class MacroRingView @JvmOverloads constructor(
         canvas.drawText(percentText, centerX - valuePaint.measureText(percentText) / 2f, valueY, valuePaint)
 
         val labelText = label.trim()
-        val labelY = (rect.bottom + dpToPx(13f)).coerceAtMost(height - dpToPx(2f))
+        val labelY = (rect.bottom + dpToPx(20f)).coerceAtMost(height - dpToPx(2f))
         canvas.drawText(labelText, centerX - labelPaint.measureText(labelText) / 2f, labelY, labelPaint)
     }
 

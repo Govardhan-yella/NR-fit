@@ -103,13 +103,17 @@ class HomeFragment : Fragment() {
         }
 
         binding.btnWater250.setOnClickListener {
-            viewModel.addWater(250f)
-            showUndo("+250 ml logged") { viewModel.addWater(-250f) }
+            lifecycleScope.launch {
+                val undo = viewModel.addWater(250f)
+                showUndo("+250 ml logged", undo)
+            }
         }
 
         binding.btnWater500.setOnClickListener {
-            viewModel.addWater(500f)
-            showUndo("+500 ml logged") { viewModel.addWater(-500f) }
+            lifecycleScope.launch {
+                val undo = viewModel.addWater(500f)
+                showUndo("+500 ml logged", undo)
+            }
         }
 
         binding.btnQuickLogWeight.setOnClickListener {

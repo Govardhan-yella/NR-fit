@@ -42,7 +42,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xxs"
                     android:text="Ready to train"
-                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    style="@style/TextAppearance.NRfit.HeadlineMedium"
                     android:textColor="@color/nr_on_surface"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -82,8 +82,8 @@
             <!-- Community Shortcut -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnCommunityShortcut"
-                android:layout_width="@dimen/fab_size_sm"
-                android:layout_height="@dimen/fab_size_sm"
+                android:layout_width="@dimen/button_height"
+                android:layout_height="@dimen/button_height"
                 app:cardBackgroundColor="@color/nr_surface"
                 app:cardCornerRadius="@dimen/card_radius_xl"
                 app:cardElevation="@dimen/elevation_level0"
@@ -97,6 +97,7 @@
                     android:layout_width="@dimen/icon_size_md"
                     android:layout_height="@dimen/icon_size_md"
                     android:layout_gravity="center"
+                    android:contentDescription="@string/content_desc_community"
                     android:src="@drawable/ic_people_24"
                     app:tint="@color/nr_on_surface" />
             </com.google.android.material.card.MaterialCardView>
@@ -156,7 +157,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
                     android:text="StrongLifts 5x5"
-                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    style="@style/TextAppearance.NRfit.TitleLarge"
                     android:textColor="@color/nr_on_surface"
                     android:textStyle="bold" />
 
@@ -166,7 +167,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xxs"
                     android:text="45 min • Progressive overload"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    style="@style/TextAppearance.NRfit.BodyMedium"
                     android:textColor="@color/nr_on_surface_variant" />
 
                 <LinearLayout
@@ -254,7 +255,7 @@
                             android:layout_marginTop="@dimen/spacing_xs"
                             android:fontFeatureSettings="tnum"
                             android:text="P 0g • C 0g • F 0g"
-                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            style="@style/TextAppearance.NRfit.BodyMedium"
                             android:textColor="@color/nr_on_surface_variant" />
                     </LinearLayout>
 
@@ -316,7 +317,7 @@
                         android:id="@+id/btnQuickScanFood"
                         style="@style/Widget.NRfit.Button.Tonal"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/button_height_sm"
+                        android:layout_height="@dimen/button_height"
                         android:layout_marginEnd="@dimen/spacing_sm"
                         android:layout_weight="1"
                         android:text="Scan Barcode"
@@ -327,7 +328,7 @@
                         android:id="@+id/btnQuickAddFood"
                         style="@style/Widget.NRfit.Button.Outlined"
                         android:layout_width="0dp"
-                        android:layout_height="@dimen/button_height_sm"
+                        android:layout_height="@dimen/button_height"
                         android:layout_weight="1"
                         android:text="Log Meal"
                         app:icon="@drawable/ic_add_24"
@@ -393,7 +394,7 @@
                         android:layout_marginTop="@dimen/spacing_sm"
                         android:fontFeatureSettings="tnum"
                         android:text="0.0 / 4.0 L"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
 
@@ -413,38 +414,28 @@
                         android:layout_marginTop="@dimen/spacing_md"
                         android:orientation="horizontal">
 
-                        <TextView
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnWater250"
+                            style="@style/Widget.NRfit.Button.Tonal"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/button_height"
                             android:layout_marginEnd="@dimen/spacing_xs"
                             android:layout_weight="1"
-                            android:background="@drawable/chip_background"
-                            android:gravity="center"
-                            android:paddingVertical="@dimen/spacing_xs"
                             android:text="+250ml"
                             android:textColor="@color/watercolor"
                             android:textSize="@dimen/text_size_xs"
-                            android:textStyle="bold"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?attr/selectableItemBackgroundBorderless" />
+                            android:textStyle="bold" />
 
-                        <TextView
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnWater500"
+                            style="@style/Widget.NRfit.Button.Tonal"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="@dimen/button_height"
                             android:layout_weight="1"
-                            android:background="@drawable/chip_background"
-                            android:gravity="center"
-                            android:paddingVertical="@dimen/spacing_xs"
                             android:text="+500ml"
                             android:textColor="@color/watercolor"
                             android:textSize="@dimen/text_size_xs"
-                            android:textStyle="bold"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:foreground="?attr/selectableItemBackgroundBorderless" />
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -484,7 +475,7 @@
                         android:layout_marginTop="@dimen/spacing_sm"
                         android:fontFeatureSettings="tnum"
                         android:text="75.0 kg"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
 
@@ -495,24 +486,19 @@
                         android:layout_marginTop="@dimen/spacing_xs"
                         android:fontFeatureSettings="tnum"
                         android:text="Target: 70 kg"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        style="@style/TextAppearance.NRfit.BodyMedium"
                         android:textColor="@color/nr_on_surface_variant" />
 
-                    <TextView
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnQuickLogWeight"
+                        style="@style/Widget.NRfit.Button.Tonal"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="@dimen/button_height"
                         android:layout_marginTop="@dimen/spacing_md"
-                        android:background="@drawable/chip_background"
-                        android:gravity="center"
-                        android:paddingVertical="@dimen/spacing_xs"
                         android:text="Log Weight"
                         android:textColor="@color/nr_primary"
                         android:textSize="@dimen/text_size_xs"
-                        android:textStyle="bold"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:foreground="?attr/selectableItemBackgroundBorderless" />
+                        android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
@@ -559,7 +545,7 @@
                         android:layout_marginTop="@dimen/spacing_xs"
                         android:fontFeatureSettings="tnum"
                         android:text="0"
-                        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                        style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -601,7 +587,7 @@
                         android:fontFeatureSettings="tnum"
                         android:maxLines="1"
                         android:text="Tap to view"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_primary"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -630,7 +616,7 @@
                     android:id="@+id/btnTilePRs"
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/button_height_sm"
+                    android:layout_height="@dimen/button_height"
                     android:layout_marginEnd="@dimen/spacing_sm"
                     android:text="PRs &amp; 1RM"
                     app:icon="@drawable/ic_bolt_24"
@@ -640,7 +626,7 @@
                     android:id="@+id/btnTilePeriodization"
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/button_height_sm"
+                    android:layout_height="@dimen/button_height"
                     android:layout_marginEnd="@dimen/spacing_sm"
                     android:text="Phases"
                     app:icon="@drawable/ic_trending_up_24"
@@ -650,7 +636,7 @@
                     android:id="@+id/btnTileBody"
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/button_height_sm"
+                    android:layout_height="@dimen/button_height"
                     android:layout_marginEnd="@dimen/spacing_sm"
                     android:text="Body Stats"
                     app:icon="@drawable/ic_person_24"
@@ -660,7 +646,7 @@
                     android:id="@+id/btnTilePhotos"
                     style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/button_height_sm"
+                    android:layout_height="@dimen/button_height"
                     android:text="Photos"
                     app:icon="@drawable/ic_photo_library_24"
                     app:iconSize="@dimen/icon_size_sm" />

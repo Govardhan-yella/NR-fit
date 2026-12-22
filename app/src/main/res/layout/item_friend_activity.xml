@@ -67,7 +67,7 @@
             android:layout_width="@dimen/icon_md"
             android:layout_height="@dimen/icon_md"
             android:src="@drawable/ic_fire_24"
-            android:tint="@color/nr_primary"
+            app:tint="@color/nr_primary"
             android:contentDescription="Activity icon" />
 
     </LinearLayout>

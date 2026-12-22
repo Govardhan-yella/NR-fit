@@ -1,13 +1,17 @@
 package com.yourbrand.fitness.ui.calories
 
+import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.PathInterpolator
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.DailyIntake
@@ -33,6 +37,7 @@ class CaloriesFragment : Fragment() {
     private var allFoodLogs: List<FoodLog> = emptyList()
     private var cachedNutritionItems: Map<String, NutritionItem> = emptyMap()
     private var selectedMealFilter: String? = null
+    private var waterAnimator: ValueAnimator? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -45,6 +50,15 @@ class CaloriesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Fragment entrance animation: fade in + slide up
+        binding.root.alpha = 0f
+        binding.root.translationY = 24f
+        binding.root.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(requireContext().resources.getInteger(R.integer.duration_medium).toLong())
+            .start()
 
         foodLogAdapter = FoodLogAdapter { foodLog ->
             deleteFoodLog(foodLog)
@@ -134,6 +148,21 @@ class CaloriesFragment : Fragment() {
             allFoodLogs.filter { it.mealType.equals(selectedMealFilter, ignoreCase = true) }
         }
         foodLogAdapter.submitList(filtered, cachedNutritionItems)
+        binding.recyclerViewFoodLog.post {
+            val rv = binding.recyclerViewFoodLog
+            for (i in 0 until rv.childCount) {
+                rv.getChildAt(i)?.apply {
+                    alpha = 0f
+                    translationY = 24f
+                    animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setDuration(requireContext().resources.getInteger(R.integer.duration_medium).toLong())
+                        .setStartDelay((i * 60).toLong())
+                        .start()
+                }
+            }
+        }
         binding.tvEmptyFoodLog.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
     }
 
@@ -164,23 +193,53 @@ class CaloriesFragment : Fragment() {
 
         val goalP = dailyIntake.goalProtein.toInt().coerceAtLeast(1)
         val proteinPct = (dailyIntake.totalProtein / goalP).coerceIn(0f, 1f)
-        binding.ringProtein.setProgress(proteinPct)
+        bindMacroRing(binding.ringProtein, binding.ivCheckProtein, proteinPct)
         binding.tvProteinValue.text = "${dailyIntake.totalProtein.toInt()} / $goalP g"
 
         val goalC = dailyIntake.goalCarbs.toInt().coerceAtLeast(1)
         val carbsPct = (dailyIntake.totalCarbs / goalC).coerceIn(0f, 1f)
-        binding.ringCarbs.setProgress(carbsPct)
+        bindMacroRing(binding.ringCarbs, binding.ivCheckCarbs, carbsPct)
         binding.tvCarbsValue.text = "${dailyIntake.totalCarbs.toInt()} / $goalC g"
 
         val goalF = dailyIntake.goalFat.toInt().coerceAtLeast(1)
         val fatPct = (dailyIntake.totalFat / goalF).coerceIn(0f, 1f)
-        binding.ringFat.setProgress(fatPct)
+        bindMacroRing(binding.ringFat, binding.ivCheckFat, fatPct)
         binding.tvFatValue.text = "${dailyIntake.totalFat.toInt()} / $goalF g"
 
         val waterGoalMl = 4000
         binding.progressWater.max = waterGoalMl
-        binding.progressWater.progress = dailyIntake.waterIntakeMl.toInt().coerceAtMost(waterGoalMl)
+        bindWaterProgress(dailyIntake.waterIntakeMl)
         binding.tvWaterIntake.text = String.format("%.1f L / 4.0 L", dailyIntake.waterIntakeMl / 1000f)
+    }
+
+    /**
+     * Binds a macro ring + its goal-met checkmark overlay.
+     * When progress reaches 100% the checkmark is shown and the ring celebrates
+     * via [MacroRingView.setProgressWithCelebration].
+     */
+    private fun bindMacroRing(ring: MacroRingView, checkView: ImageView, progress: Float) {
+        val met = progress >= 1f
+        checkView.visibility = if (met) View.VISIBLE else View.GONE
+        ring.setProgressWithCelebration(progress) {
+            checkView.visibility = if (progress >= 1f) View.VISIBLE else View.GONE
+        }
+    }
+
+    /**
+     * Smoothly fills the water progress bar to [waterIntakeMl] using an expressive
+     * easing curve, cancelling any in-flight water animation first.
+     */
+    private fun bindWaterProgress(waterIntakeMl: Float) {
+        val target = waterIntakeMl.toInt().coerceIn(0, binding.progressWater.max)
+        waterAnimator?.cancel()
+        waterAnimator = ValueAnimator.ofInt(binding.progressWater.progress, target).apply {
+            duration = 700
+            interpolator = PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f)
+            addUpdateListener { anim ->
+                binding.progressWater.progress = anim.animatedValue as Int
+            }
+            start()
+        }
     }
 
     private fun setupActionButtons() {
@@ -219,6 +278,7 @@ class CaloriesFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        waterAnimator?.cancel()
         super.onDestroyView()
         _binding = null
     }

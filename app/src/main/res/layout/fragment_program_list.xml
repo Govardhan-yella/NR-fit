@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xxs"
             android:text="@string/programs"
-            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+            style="@style/TextAppearance.NRfit.HeadlineMedium"
             android:textColor="@color/nr_on_surface"
             android:textStyle="bold" />
 
@@ -60,6 +60,7 @@
                 <ImageView
                     android:layout_width="@dimen/icon_md"
                     android:layout_height="@dimen/icon_md"
+                    android:contentDescription="@string/content_desc_trending_up"
                     android:src="@drawable/ic_trending_up_24"
                     app:tint="@color/nr_primary" />
 
@@ -74,7 +75,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/training_phases_deloads"
-                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        style="@style/TextAppearance.NRfit.BodyMedium"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
 
@@ -83,13 +84,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xxs"
                         android:text="@string/view_current_mesocycle"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        style="@style/TextAppearance.NRfit.BodyMedium"
                         android:textColor="@color/nr_primary" />
                 </LinearLayout>
 
                 <ImageView
                     android:layout_width="@dimen/icon_sm"
                     android:layout_height="@dimen/icon_sm"
+                    android:contentDescription="@string/content_desc_chevron_right"
                     android:src="@drawable/ic_chevron_right_24"
                     app:tint="@color/nr_on_surface_variant" />
             </LinearLayout>
@@ -167,6 +169,47 @@
             android:nestedScrollingEnabled="false"
             android:paddingHorizontal="0dp"
             android:paddingBottom="@dimen/spacing_md" />
+
+        <!-- Empty State -->
+        <LinearLayout
+            android:id="@+id/emptyProgramsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/spacing_xxl"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:contentDescription="@string/content_desc_empty_state"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_dumbbell_24"
+                app:tint="@color/nr_on_surface_variant" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvEmptyProgramsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center"
+                android:text="@string/no_programs_yet"
+                style="@style/TextAppearance.NRfit.TitleLarge"
+                android:textColor="@color/nr_on_surface"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvEmptyProgramsSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:gravity="center"
+                android:text="@string/add_your_first_program"
+                style="@style/TextAppearance.NRfit.BodyMedium"
+                android:textColor="@color/nr_on_surface_variant" />
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

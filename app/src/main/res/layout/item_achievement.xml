@@ -29,7 +29,7 @@
                 android:layout_width="@dimen/icon_lg"
                 android:layout_height="@dimen/icon_lg"
                 android:src="@drawable/ic_trophy_24"
-                android:tint="@color/nr_primary"
+                app:tint="@color/nr_primary"
                 android:contentDescription="Achievement icon" />
 
             <!-- Locked overlay -->
@@ -40,7 +40,7 @@
                 android:background="#80000000"
                 android:src="@drawable/ic_lock_24"
                 android:padding="@dimen/spacing_md"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:visibility="gone"
                 android:contentDescription="Locked" />
 
@@ -114,7 +114,7 @@
                     android:indeterminate="false"
                     app:indicatorColor="@color/nr_primary"
                     app:trackColor="@color/nr_stroke"
-                    app:trackCornerRadius="3dp"
+                    app:trackCornerRadius="@dimen/card_corner_xs"
                     app:trackThickness="@dimen/progress_md" />
 
             </LinearLayout>

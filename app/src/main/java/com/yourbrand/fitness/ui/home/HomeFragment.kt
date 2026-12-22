@@ -52,6 +52,16 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Fragment entrance animation: fade in + slide up
+        binding.root.alpha = 0f
+        binding.root.translationY = 24f
+        binding.root.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(requireContext().resources.getInteger(R.integer.duration_medium).toLong())
+            .start()
+
         setupClickListeners()
         observeViewModelData()
         viewModel.loadUserData()

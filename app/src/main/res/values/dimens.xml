@@ -102,7 +102,7 @@
     <dimen name="stroke_thin">1dp</dimen>
     <dimen name="stroke_width">1dp</dimen>
     <dimen name="stroke_md">2dp</dimen>
-    <dimen name="stroke_thick">3dp</dimen>>
+    <dimen name="stroke_thick">3dp</dimen>
 
     <!-- Elevation Shadows (Material 3) -->
     <dimen name="elevation_level0">0dp</dimen>
@@ -142,6 +142,9 @@
     <dimen name="chip_padding_horizontal">12dp</dimen>
     <dimen name="chip_padding_vertical">6dp</dimen>
     <dimen name="chip_spacing">8dp</dimen>
+
+    <!-- Recent Activity Item -->
+    <dimen name="recent_activity_item_width">140dp</dimen>
 
     <!-- Progress Photo Dimensions -->
     <dimen name="photo_width">160dp</dimen>

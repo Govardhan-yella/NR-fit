@@ -7,4 +7,9 @@
         <attr name="label" format="string" />
         <attr name="unit" format="string" />
     </declare-styleable>
+
+    <!-- Motion duration tokens (milliseconds) -->
+    <attr name="duration_short" format="reference" />
+    <attr name="duration_medium" format="reference" />
+    <attr name="duration_long" format="reference" />
 </resources>

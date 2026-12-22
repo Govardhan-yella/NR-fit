@@ -20,7 +20,7 @@
             style="@style/TextAppearance.NRfit.MicroLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="NUTRITION &amp; HYDRATION" />
+            android:text="@string/nutrition_hydration" />
 
         <TextView
             android:id="@+id/tvMacrosTitle"
@@ -28,8 +28,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xs"
             android:layout_marginBottom="@dimen/spacing_md"
-            android:text="Daily Fuel"
-            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+            android:text="@string/daily_fuel"
+            style="@style/TextAppearance.NRfit.HeadlineMedium"
             android:textColor="@color/nr_on_surface"
             android:textStyle="bold" />
 
@@ -43,7 +43,7 @@
             app:cardCornerRadius="@dimen/card_corner_lg"
             app:cardElevation="0dp"
             app:strokeColor="@color/nr_stroke"
-            app:strokeWidth="1dp"
+            app:strokeWidth="@dimen/stroke_thin"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackgroundBorderless">
@@ -66,10 +66,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="18sp"
-                        android:autoSizeMaxTextSize="32sp"
-                        android:autoSizeStepGranularity="1sp"
+                        android:gravity="center_vertical"
                         android:text="0 / 2000 kcal"
                         android:textColor="@color/nr_on_surface" />
 
@@ -79,6 +76,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/chip_background"
                         android:fontFeatureSettings="tnum"
+                        android:gravity="center_vertical"
                         android:paddingHorizontal="@dimen/spacing_md"
                         android:paddingVertical="@dimen/spacing_xs"
                         android:text="0% of goal"
@@ -87,12 +85,18 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/stroke_hairline"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:background="@color/nr_stroke" />
+
                 <ProgressBar
                     android:id="@+id/progressCalories"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="@dimen/spacing_md"
+                    android:layout_height="@dimen/progress_thick"
+                    android:layout_marginTop="@dimen/spacing_sm"
                     android:max="2000"
                     android:progress="0"
                     android:progressDrawable="@drawable/progress_calories" />
@@ -117,41 +121,55 @@
                 app:cardCornerRadius="@dimen/card_corner_md"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/nr_stroke"
-                app:strokeWidth="1dp"
+                app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/card_padding"
-                    android:gravity="center_horizontal">
+                    android:padding="@dimen/card_padding">
 
-                    <com.yourbrand.fitness.ui.components.MacroRingView
-                        android:id="@+id/ringProtein"
-                        android:layout_width="@dimen/progress_ring_large"
-                        android:layout_height="@dimen/progress_ring_large"
-                        app:label="PROTEIN"
-                        app:progressColor="@color/proteincolor"
-                        app:ringColor="@color/nr_surface_variant"
-                        app:unit="%" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+
+                        <com.yourbrand.fitness.ui.components.MacroRingView
+                            android:id="@+id/ringProtein"
+                            android:layout_width="@dimen/progress_ring_large"
+                            android:layout_height="@dimen/progress_ring_large"
+                            app:label="PROTEIN"
+                            app:progressColor="@color/proteincolor"
+                            app:ringColor="@color/nr_surface_variant"
+                            app:unit="%" />
 
                     <TextView
                         android:id="@+id/tvProteinValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_sm"
-                        android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="14sp"
-                        android:autoSizeMaxTextSize="20sp"
-                        android:autoSizeStepGranularity="1sp"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:gravity="center"
                         android:fontFeatureSettings="tnum"
                         android:text="0 / 150 g"
                         android:textColor="@color/proteincolor"
+                        android:textSize="@dimen/text_size_lg"
                         android:textStyle="bold" />
-                </LinearLayout>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivCheckProtein"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/ic_check_circle_24"
+                        android:tint="@color/nr_success"
+                        android:visibility="gone" />
+                </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
@@ -164,41 +182,55 @@
                 app:cardCornerRadius="@dimen/card_corner_md"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/nr_stroke"
-                app:strokeWidth="1dp"
+                app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/card_padding"
-                    android:gravity="center_horizontal">
+                    android:padding="@dimen/card_padding">
 
-                    <com.yourbrand.fitness.ui.components.MacroRingView
-                        android:id="@+id/ringCarbs"
-                        android:layout_width="@dimen/progress_ring_large"
-                        android:layout_height="@dimen/progress_ring_large"
-                        app:label="CARBS"
-                        app:progressColor="@color/carbscolor"
-                        app:ringColor="@color/nr_surface_variant"
-                        app:unit="%" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+
+                        <com.yourbrand.fitness.ui.components.MacroRingView
+                            android:id="@+id/ringCarbs"
+                            android:layout_width="@dimen/progress_ring_large"
+                            android:layout_height="@dimen/progress_ring_large"
+                            app:label="CARBS"
+                            app:progressColor="@color/carbscolor"
+                            app:ringColor="@color/nr_surface_variant"
+                            app:unit="%" />
 
                     <TextView
                         android:id="@+id/tvCarbsValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_sm"
-                        android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="14sp"
-                        android:autoSizeMaxTextSize="20sp"
-                        android:autoSizeStepGranularity="1sp"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:gravity="center"
                         android:fontFeatureSettings="tnum"
                         android:text="0 / 250 g"
                         android:textColor="@color/carbscolor"
+                        android:textSize="@dimen/text_size_lg"
                         android:textStyle="bold" />
-                </LinearLayout>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivCheckCarbs"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/ic_check_circle_24"
+                        android:tint="@color/nr_success"
+                        android:visibility="gone" />
+                </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
@@ -211,41 +243,55 @@
                 app:cardCornerRadius="@dimen/card_corner_md"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/nr_stroke"
-                app:strokeWidth="1dp"
+                app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/card_padding"
-                    android:gravity="center_horizontal">
+                    android:padding="@dimen/card_padding">
 
-                    <com.yourbrand.fitness.ui.components.MacroRingView
-                        android:id="@+id/ringFat"
-                        android:layout_width="@dimen/progress_ring_large"
-                        android:layout_height="@dimen/progress_ring_large"
-                        app:label="FAT"
-                        app:progressColor="@color/fatcolor"
-                        app:ringColor="@color/nr_surface_variant"
-                        app:unit="%" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+
+                        <com.yourbrand.fitness.ui.components.MacroRingView
+                            android:id="@+id/ringFat"
+                            android:layout_width="@dimen/progress_ring_large"
+                            android:layout_height="@dimen/progress_ring_large"
+                            app:label="FAT"
+                            app:progressColor="@color/fatcolor"
+                            app:ringColor="@color/nr_surface_variant"
+                            app:unit="%" />
 
                     <TextView
                         android:id="@+id/tvFatValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/spacing_sm"
-                        android:autoSizeTextType="uniform"
-                        android:autoSizeMinTextSize="14sp"
-                        android:autoSizeMaxTextSize="20sp"
-                        android:autoSizeStepGranularity="1sp"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:gravity="center"
                         android:fontFeatureSettings="tnum"
                         android:text="0 / 70 g"
                         android:textColor="@color/fatcolor"
+                        android:textSize="@dimen/text_size_lg"
                         android:textStyle="bold" />
-                </LinearLayout>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivCheckFat"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/ic_check_circle_24"
+                        android:tint="@color/nr_success"
+                        android:visibility="gone" />
+                </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
@@ -259,7 +305,7 @@
             app:cardCornerRadius="@dimen/card_corner_md"
             app:cardElevation="0dp"
             app:strokeColor="@color/nr_stroke"
-            app:strokeWidth="1dp"
+            app:strokeWidth="@dimen/stroke_thin"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackgroundBorderless">
@@ -287,7 +333,7 @@
                             style="@style/TextAppearance.NRfit.MicroLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="HYDRATION" />
+                            android:text="@string/hydration" />
 
                         <TextView
                             android:id="@+id/tvWaterIntake"
@@ -300,48 +346,38 @@
                             android:autoSizeStepGranularity="1sp"
                             android:fontFeatureSettings="tnum"
                             android:text="0.0 L / 4.0 L"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            style="@style/TextAppearance.NRfit.TitleLarge"
                             android:textColor="@color/watercolor"
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <TextView
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnQuickWater250"
+                        style="@style/Widget.NRfit.Button.Tonal"
                         android:layout_width="wrap_content"
-                        android:layout_height="@dimen/chip_height"
+                        android:layout_height="@dimen/button_height"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:background="@drawable/chip_background"
-                        android:gravity="center"
-                        android:paddingHorizontal="@dimen/spacing_md"
-                        android:text="+250ml"
+                        android:text="@string/water_250ml"
                         android:textColor="@color/watercolor"
                         android:textSize="@dimen/text_size_xs"
-                        android:textStyle="bold"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:foreground="?attr/selectableItemBackgroundBorderless" />
+                        android:textStyle="bold" />
 
-                    <TextView
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnQuickWater500"
+                        style="@style/Widget.NRfit.Button.Tonal"
                         android:layout_width="wrap_content"
-                        android:layout_height="@dimen/chip_height"
-                        android:background="@drawable/chip_background"
-                        android:gravity="center"
-                        android:paddingHorizontal="@dimen/spacing_md"
-                        android:text="+500ml"
+                        android:layout_height="@dimen/button_height"
+                        android:text="@string/water_500ml"
                         android:textColor="@color/watercolor"
                         android:textSize="@dimen/text_size_xs"
-                        android:textStyle="bold"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:foreground="?attr/selectableItemBackgroundBorderless" />
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <ProgressBar
                     android:id="@+id/progressWater"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="6dp"
+                    android:layout_height="@dimen/progress_md"
                     android:layout_marginTop="@dimen/spacing_md"
                     android:max="4000"
                     android:progress="0"
@@ -440,7 +476,7 @@
             style="@style/TextAppearance.NRfit.MicroLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="TODAY'S LOG" />
+            android:text="@string/todays_log" />
 
         <HorizontalScrollView
             android:layout_width="match_parent"
@@ -500,8 +536,8 @@
             android:layout_marginTop="@dimen/spacing_md"
             android:gravity="center"
             android:paddingVertical="@dimen/spacing_xl"
-            android:text="No foods logged yet. Tap Scan Food or Add Food above."
-            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:text="@string/empty_food_log"
+            style="@style/TextAppearance.NRfit.BodyMedium"
             android:textColor="@color/nr_on_surface_variant"
             android:visibility="gone" />
 

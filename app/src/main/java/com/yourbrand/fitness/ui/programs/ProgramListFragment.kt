@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.WorkoutProgram
@@ -37,6 +38,15 @@ class ProgramListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Fragment entrance animation: fade in + slide up
+        binding.root.alpha = 0f
+        binding.root.translationY = 24f
+        binding.root.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(requireContext().resources.getInteger(R.integer.duration_medium).toLong())
+            .start()
 
         setupRecyclerView()
         setupFilters()
@@ -79,6 +89,24 @@ class ProgramListFragment : Fragment() {
             else -> allPrograms
         }
         adapter.submitList(filtered)
+        binding.recyclerView.post {
+            val rv = binding.recyclerView
+            for (i in 0 until rv.childCount) {
+                rv.getChildAt(i)?.apply {
+                    alpha = 0f
+                    translationY = 24f
+                    animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setDuration(requireContext().resources.getInteger(R.integer.duration_medium).toLong())
+                        .setStartDelay((i * 60).toLong())
+                        .start()
+                }
+            }
+        }
+        val empty = filtered.isEmpty()
+        binding.recyclerView.visibility = if (empty) View.GONE else View.VISIBLE
+        binding.emptyProgramsContainer.visibility = if (empty) View.VISIBLE else View.GONE
     }
 
     private fun setupRecyclerView() {

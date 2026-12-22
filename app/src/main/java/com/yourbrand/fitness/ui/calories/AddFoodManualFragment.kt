@@ -69,12 +69,11 @@ class AddFoodManualFragment : Fragment() {
     }
 
     private fun saveFoodItem() {
-        val foodItem = createFoodItem()
-
-        if (foodItem.name.isBlank()) {
-            Toast.makeText(requireContext(), "Please enter food name", Toast.LENGTH_SHORT).show()
+        if (!validate()) {
             return
         }
+
+        val foodItem = createFoodItem()
 
         lifecycleScope.launch {
             try {
@@ -110,6 +109,79 @@ class AddFoodManualFragment : Fragment() {
                 android.util.Log.e("AddFoodManualFragment", "saveFoodItem failed", e)
             }
         }
+    }
+
+    /**
+     * Inline validation for the manual food entry form.
+     * Clears any previous TextInputLayout errors, then reports invalid fields
+     * directly on their layout using the error state.
+     *
+     * @return true when all required fields are present and no numeric value is negative.
+     */
+    private fun validate(): Boolean {
+        // Clear previous inline errors before re-validating
+        listOf(
+            binding.layoutFoodName,
+            binding.layoutServingSize,
+            binding.layoutCalories,
+            binding.layoutProtein,
+            binding.layoutCarbs,
+            binding.layoutFat,
+            binding.layoutFiber,
+            binding.layoutSugar,
+            binding.layoutSodium,
+            binding.layoutCholesterol,
+            binding.layoutCalcium,
+            binding.layoutIron,
+            binding.layoutVitaminA,
+            binding.layoutVitaminC,
+            binding.layoutPotassium,
+            binding.layoutSaturatedFat,
+            binding.layoutTransFat,
+            binding.layoutAddedSugar
+        ).forEach { it.error = null }
+
+        var valid = true
+
+        // Food name is required
+        if (binding.etFoodName.text.toString().trim().isBlank()) {
+            binding.layoutFoodName.error = getString(R.string.error_food_name_required)
+            binding.etFoodName.requestFocus()
+            valid = false
+        }
+
+        // Numeric values must not be negative
+        val numericFields = mapOf(
+            binding.layoutServingSize to binding.etServingSize.text.toString().toFloatOrNull(),
+            binding.layoutCalories to binding.etCalories.text.toString().toFloatOrNull(),
+            binding.layoutProtein to binding.etProtein.text.toString().toFloatOrNull(),
+            binding.layoutCarbs to binding.etCarbs.text.toString().toFloatOrNull(),
+            binding.layoutFat to binding.etFat.text.toString().toFloatOrNull(),
+            binding.layoutFiber to binding.etFiber.text.toString().toFloatOrNull(),
+            binding.layoutSugar to binding.etSugar.text.toString().toFloatOrNull(),
+            binding.layoutSodium to binding.etSodium.text.toString().toFloatOrNull(),
+            binding.layoutCholesterol to binding.etCholesterol.text.toString().toFloatOrNull(),
+            binding.layoutCalcium to binding.etCalcium.text.toString().toFloatOrNull(),
+            binding.layoutIron to binding.etIron.text.toString().toFloatOrNull(),
+            binding.layoutVitaminA to binding.etVitaminA.text.toString().toFloatOrNull(),
+            binding.layoutVitaminC to binding.etVitaminC.text.toString().toFloatOrNull(),
+            binding.layoutPotassium to binding.etPotassium.text.toString().toFloatOrNull(),
+            binding.layoutSaturatedFat to binding.etSaturatedFat.text.toString().toFloatOrNull(),
+            binding.layoutTransFat to binding.etTransFat.text.toString().toFloatOrNull(),
+            binding.layoutAddedSugar to binding.etAddedSugar.text.toString().toFloatOrNull()
+        )
+
+        numericFields.forEach { (layout, value) ->
+            if (value != null && value < 0f) {
+                layout.error = getString(R.string.error_value_negative)
+                if (valid) {
+                    layout.editText?.requestFocus()
+                    valid = false
+                }
+            }
+        }
+
+        return valid
     }
 
     private fun createFoodItem(): NutritionItem {

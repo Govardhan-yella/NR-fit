@@ -78,7 +78,7 @@
 
                     <View
                         android:layout_width="@dimen/stroke_hairline"
-                        android:layout_height="40dp"
+                        android:layout_height="@dimen/icon_3xl"
                         android:layout_marginHorizontal="@dimen/spacing_md"
                         android:background="@color/nr_stroke" />
 
@@ -111,7 +111,7 @@
 
                     <View
                         android:layout_width="@dimen/stroke_hairline"
-                        android:layout_height="40dp"
+                        android:layout_height="@dimen/icon_3xl"
                         android:layout_marginHorizontal="@dimen/spacing_md"
                         android:background="@color/nr_stroke" />
 
@@ -236,7 +236,7 @@
                 android:layout_width="@dimen/icon_3xl"
                 android:layout_height="@dimen/icon_3xl"
                 android:src="@drawable/ic_trophy_24"
-                android:tint="@color/nr_on_surface_variant"
+                app:tint="@color/nr_on_surface_variant"
                 android:contentDescription="No achievements" />
 
             <TextView

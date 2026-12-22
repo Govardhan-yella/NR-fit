@@ -193,7 +193,7 @@
         app:cardCornerRadius="@dimen/card_corner_md"
         app:cardElevation="0dp"
         app:strokeColor="@color/nr_stroke"
-        app:strokeWidth="1dp"
+        app:strokeWidth="@dimen/stroke_thin"
         app:layout_constraintBottom_toTopOf="@id/scanControlsPill"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

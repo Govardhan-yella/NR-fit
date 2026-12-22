@@ -4,10 +4,14 @@
         <item name="colorPrimary">@color/nr_primary</item>
         <item name="colorPrimaryVariant">@color/nr_primary_variant</item>
         <item name="colorOnPrimary">@color/nr_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nr_primary_soft</item>
+        <item name="colorOnPrimaryContainer">@color/nr_primary</item>
 
         <item name="colorSecondary">@color/nr_secondary</item>
         <item name="colorSecondaryVariant">@color/nr_secondary_variant</item>
         <item name="colorOnSecondary">@color/nr_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nr_primary_soft</item>
+        <item name="colorOnSecondaryContainer">@color/nr_primary</item>
 
         <item name="colorSurface">@color/nr_surface</item>
         <item name="colorSurfaceVariant">@color/nr_surface_variant</item>
@@ -16,10 +20,16 @@
         <item name="colorOutline">@color/nr_stroke</item>
 
         <item name="android:colorBackground">@color/nr_background</item>
-        <item name="colorOnBackground">@color/nr_on_surface</item>
+        <item name="colorOnBackground">@color/nr_on_background</item>
 
         <item name="colorError">@color/nr_error</item>
         <item name="colorOnError">@color/nr_on_error</item>
+        <item name="colorErrorContainer">@color/nr_error_container</item>
+
+        <!-- Motion duration tokens -->
+        <item name="duration_short">@integer/duration_short</item>
+        <item name="duration_medium">@integer/duration_medium</item>
+        <item name="duration_long">@integer/duration_long</item>
 
         <item name="android:statusBarColor">@color/nr_background</item>
         <item name="android:windowLightStatusBar">true</item>
@@ -102,6 +112,10 @@
         <item name="tint">?attr/colorPrimary</item>
     </style>
 
+    <style name="Widget.NRfit.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nr_primary_10</item>
+    </style>
+
     <style name="TextAppearance.NRfit.Metric" parent="TextAppearance.Material3.HeadlineLarge">
         <item name="android:fontFeatureSettings">tnum</item>
         <item name="android:textStyle">bold</item>
@@ -111,6 +125,36 @@
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:textColor">@color/nr_on_surface_variant</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
     </style>
 
     <style name="ShapeAppearanceOverlay.Circle" parent="">
@@ -145,4 +189,9 @@
         <item name="hintTextColor">@color/nr_on_surface_variant</item>
         <item name="android:textColorHint">@color/nr_on_surface_variant</item>
     </style>
+
+    <!-- Motion duration token values (milliseconds) -->
+    <integer name="duration_short">250</integer>
+    <integer name="duration_medium">375</integer>
+    <integer name="duration_long">500</integer>
 </resources>

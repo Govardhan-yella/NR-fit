@@ -27,7 +27,7 @@
                 android:layout_width="@dimen/icon_xl"
                 android:layout_height="@dimen/icon_xl"
                 android:src="@drawable/ic_group_24"
-                android:tint="@color/nr_primary"
+                app:tint="@color/nr_primary"
                 android:contentDescription="Pod icon" />
 
             <!-- Private badge -->
@@ -38,7 +38,7 @@
                 android:layout_gravity="end|bottom"
                 android:src="@drawable/ic_lock_24"
                 android:padding="@dimen/spacing_xxs"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:visibility="gone"
                 android:contentDescription="Private" />
 

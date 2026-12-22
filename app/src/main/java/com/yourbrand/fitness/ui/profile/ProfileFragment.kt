@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.yourbrand.fitness.MainActivity
+import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.User
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
@@ -38,6 +39,15 @@ class ProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Fragment entrance animation: fade in + slide up
+        binding.root.alpha = 0f
+        binding.root.translationY = 24f
+        binding.root.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(requireContext().resources.getInteger(R.integer.duration_medium).toLong())
+            .start()
 
         lifecycleScope.launch {
             val database = AppDatabase.getInstance(requireContext())
@@ -104,10 +114,11 @@ class ProfileFragment : Fragment() {
         val displayName = user.name.ifBlank { "NRfit Athlete" }
         binding.tvUserName.text = displayName
         binding.tvInitial.text = displayName.first().uppercase()
-        binding.tvAge.text = "Age: ${user.age}"
-        binding.tvHeight.text = "Height: ${if (user.heightCm % 1f == 0f) user.heightCm.toInt() else user.heightCm} cm"
-        binding.tvWeight.text = "Weight: ${if (user.weightKg % 1f == 0f) user.weightKg.toInt() else user.weightKg} kg"
-        binding.tvTargetWeight.text = "Target: ${if (user.targetWeightKg % 1f == 0f) user.targetWeightKg.toInt() else user.targetWeightKg} kg"
+        binding.tvMemberSince.text = getString(R.string.member_since, "2024")
+        binding.tvAge.text = user.age.toString()
+        binding.tvHeight.text = "${if (user.heightCm % 1f == 0f) user.heightCm.toInt() else user.heightCm} cm"
+        binding.tvWeight.text = "${if (user.weightKg % 1f == 0f) user.weightKg.toInt() else user.weightKg} kg"
+        binding.tvTargetWeight.text = "${if (user.targetWeightKg % 1f == 0f) user.targetWeightKg.toInt() else user.targetWeightKg} kg"
     }
 
     override fun onDestroyView() {

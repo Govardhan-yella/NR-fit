@@ -23,31 +23,28 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/spacing_md"
             app:navigationIcon="@drawable/ic_arrow_back_24"
-            app:title="Add Food" />
+            app:navigationContentDescription="@string/content_desc_back"
+            app:title="@string/add_food" />
 
-        <!-- Food Name Card -->
+        <!-- Food Name -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_sm"
+            android:layout_marginBottom="@dimen/spacing_md"
             app:cardCornerRadius="@dimen/card_corner_xl"
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutFoodName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Food Name"
-                app:boxBackgroundMode="outline"
-                style="@style/Widget.NRfit.TextInputLayout.Outlined"
                 android:layout_margin="@dimen/card_padding"
-                android:layout_marginBottom="@dimen/card_padding">
+                android:hint="@string/food_name"
+                style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                app:errorEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etFoodName"
@@ -60,7 +57,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Serving Size Card -->
+        <!-- Serving Size -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -69,10 +66,7 @@
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -83,8 +77,9 @@
                     android:id="@+id/layoutServingSize"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:hint="Serving Size"
-                    app:boxBackgroundMode="outline"
+                    android:hint="@string/serving_size"
+                    style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                    app:errorEnabled="true"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/spinnerUnit"
@@ -104,15 +99,15 @@
                     android:layout_width="@dimen/icon_3xl"
                     android:layout_height="@dimen/button_height"
                     android:layout_marginStart="@dimen/spacing_md"
+                    android:background="@drawable/bg_spinner"
                     app:layout_constraintTop_toTopOf="@id/layoutServingSize"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:background="@drawable/unit_spinner_background" />
+                    app:layout_constraintEnd_toEndOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Macros Card -->
+        <!-- Macronutrients Section -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -121,10 +116,7 @@
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -135,18 +127,16 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Macronutrients"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/nr_on_surface"
-                    android:textStyle="bold" />
+                    android:text="@string/macronutrients"
+                    android:textAppearance="@style/TextAppearance.NRfit.TitleLarge"
+                    android:textColor="@color/nr_on_surface" />
 
                 <!-- Row 1: Calories + Protein -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_lg"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutCalories"
@@ -154,9 +144,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:hint="Calories (kcal)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/calories_kcal"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etCalories"
@@ -174,9 +164,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_xs"
-                        android:hint="Protein (g)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/protein_g"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etProtein"
@@ -195,8 +185,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutCarbs"
@@ -204,9 +193,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:hint="Carbs (g)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/carbs_g"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etCarbs"
@@ -224,9 +213,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_xs"
-                        android:hint="Fat (g)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/fat_g"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etFat"
@@ -244,7 +233,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Micronutrients Card -->
+        <!-- Micronutrients Section -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -253,10 +242,7 @@
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -267,18 +253,16 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Micronutrients"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/nr_on_surface"
-                    android:textStyle="bold" />
+                    android:text="@string/micronutrients"
+                    android:textAppearance="@style/TextAppearance.NRfit.TitleLarge"
+                    android:textColor="@color/nr_on_surface" />
 
                 <!-- Row 1: Fiber + Sugar -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_lg"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutFiber"
@@ -286,9 +270,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:hint="Fiber (g)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/fiber_g"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etFiber"
@@ -306,9 +290,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_xs"
-                        android:hint="Sugar (g)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/sugar_g"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etSugar"
@@ -327,8 +311,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutSodium"
@@ -336,9 +319,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:hint="Sodium (mg)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/sodium_mg"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etSodium"
@@ -356,9 +339,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_xs"
-                        android:hint="Cholesterol (mg)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/cholesterol_mg"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etCholesterol"
@@ -376,7 +359,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Vital Minerals Card -->
+        <!-- Vital Minerals Section -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -385,10 +368,7 @@
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -399,18 +379,16 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Vital Minerals"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/nr_on_surface"
-                    android:textStyle="bold" />
+                    android:text="@string/vital_minerals"
+                    android:textAppearance="@style/TextAppearance.NRfit.TitleLarge"
+                    android:textColor="@color/nr_on_surface" />
 
                 <!-- Row 1: Calcium + Iron -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_lg"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutCalcium"
@@ -418,9 +396,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:hint="Calcium (mg)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/calcium_mg"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etCalcium"
@@ -438,9 +416,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_xs"
-                        android:hint="Iron (mg)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/iron_mg"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etIron"
@@ -459,8 +437,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutPotassium"
@@ -468,9 +445,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:hint="Potassium (mg)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/potassium_mg"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etPotassium"
@@ -488,9 +465,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_xs"
-                        android:hint="Vitamin A (IU)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/vitamin_a_iu"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etVitaminA"
@@ -510,9 +487,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
-                    android:hint="Vitamin C (mg)"
-                    app:boxBackgroundMode="outline"
-                    style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                    android:hint="@string/vitamin_c_mg"
+                    style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                    app:errorEnabled="true">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etVitaminC"
@@ -528,7 +505,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Fats Card -->
+        <!-- Fats Section -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -537,10 +514,7 @@
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -551,18 +525,16 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Fats"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/nr_on_surface"
-                    android:textStyle="bold" />
+                    android:text="@string/fats"
+                    android:textAppearance="@style/TextAppearance.NRfit.TitleLarge"
+                    android:textColor="@color/nr_on_surface" />
 
                 <!-- Row 1: Saturated Fat + Trans Fat -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_lg"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layoutSaturatedFat"
@@ -570,9 +542,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="@dimen/spacing_xs"
-                        android:hint="Saturated Fat (g)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/saturated_fat_g"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etSaturatedFat"
@@ -590,9 +562,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_xs"
-                        android:hint="Trans Fat (g)"
-                        app:boxBackgroundMode="outline"
-                        style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                        android:hint="@string/trans_fat_g"
+                        style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                        app:errorEnabled="true">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etTransFat"
@@ -610,7 +582,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Added Sugar Card -->
+        <!-- Added Sugar -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -619,20 +591,16 @@
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/layoutAddedSugar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/card_padding"
-                android:layout_marginBottom="@dimen/card_padding"
-                android:hint="Added Sugar (g)"
-                app:boxBackgroundMode="outline"
-                style="@style/Widget.NRfit.TextInputLayout.Outlined">
+                android:hint="@string/added_sugar_g"
+                style="@style/Widget.NRfit.TextInputLayout.Outlined"
+                app:errorEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAddedSugar"
@@ -646,7 +614,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Meal Card -->
+        <!-- Meal Section -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -655,10 +623,7 @@
             app:cardElevation="@dimen/elevation_level0"
             app:strokeWidth="@dimen/stroke_thin"
             app:strokeColor="@color/nr_stroke"
-            app:cardBackgroundColor="@color/nr_surface"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            app:cardBackgroundColor="@color/nr_surface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -670,30 +635,30 @@
                     android:id="@+id/tvMealHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Meal"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/nr_on_surface"
-                    android:textStyle="bold" />
+                    android:text="@string/meal"
+                    android:textAppearance="@style/TextAppearance.NRfit.TitleLarge"
+                    android:textColor="@color/nr_on_surface" />
 
                 <Spinner
                     android:id="@+id/spinnerMeal"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/button_height"
-                    android:layout_marginTop="@dimen/spacing_md" />
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:background="@drawable/bg_spinner" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Save Button -->
+        <!-- Save Button (primary, full width, 48dp) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveFood"
             style="@style/Widget.NRfit.Button"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/button_height"
+            android:layout_height="@dimen/button_height_lg"
             android:layout_marginTop="@dimen/spacing_sm"
             android:icon="@drawable/ic_add_24"
-            android:text="Save Food"
+            android:text="@string/save_food"
             android:textAllCaps="false"
             app:iconSize="@dimen/icon_size_md"
             app:iconTint="@android:color/white" />

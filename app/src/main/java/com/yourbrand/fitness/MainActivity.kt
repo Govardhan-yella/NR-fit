@@ -1,10 +1,12 @@
 package com.yourbrand.fitness
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.yourbrand.fitness.databinding.ActivityMainBinding
 import com.yourbrand.fitness.ui.calories.CaloriesFragment
@@ -19,6 +21,10 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
+    // Persists the last selected tab so each tab remembers its screen across restarts
+    private val navPrefs: SharedPreferences
+        get() = getSharedPreferences(PREFS_NAV, Context.MODE_PRIVATE)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         applySavedTheme(this)
         super.onCreate(savedInstanceState)
@@ -26,15 +32,25 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Ensure nav tint is applied consistently (light + dark) using our explicit selector.
+        binding.bottomNav.itemIconTintList = ContextCompat.getColorStateList(this, R.color.bottom_nav_item_icon_tint)
+        binding.bottomNav.itemTextColor = ContextCompat.getColorStateList(this, R.color.bottom_nav_item_icon_tint)
+
+        val lastTabId = navPrefs.getInt(KEY_LAST_TAB, R.id.home)
+
         if (savedInstanceState == null) {
-            replaceFragment(HomeFragment(), addToBackStack = false)
-            binding.bottomNav.selectedItemId = R.id.home
+            replaceFragment(fragmentForTab(lastTabId), addToBackStack = false)
+            binding.bottomNav.selectedItemId = lastTabId
         }
 
         binding.bottomNav.setOnItemSelectedListener { item ->
+            val tabId = item.itemId
+            // Remember the chosen tab so the last screen per tab is restored
+            navPrefs.edit().putInt(KEY_LAST_TAB, tabId).apply()
+
             // Clear nested backstack when switching top-level tabs
             supportFragmentManager.popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
-            when (item.itemId) {
+            when (tabId) {
                 R.id.home -> replaceFragment(HomeFragment(), addToBackStack = false)
                 R.id.programs -> replaceFragment(ProgramListFragment(), addToBackStack = false)
                 R.id.calories -> replaceFragment(CaloriesFragment(), addToBackStack = false)
@@ -90,7 +106,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun replaceFragment(fragment: Fragment, addToBackStack: Boolean) {
         val tx = supportFragmentManager.beginTransaction()
-            .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+            .setCustomAnimations(R.anim.slide_in_up, R.anim.fade_out, R.anim.fade_in, R.anim.slide_out_down)
             .replace(R.id.frame_container, fragment)
         if (addToBackStack) {
             tx.addToBackStack(null)
@@ -98,9 +114,19 @@ class MainActivity : AppCompatActivity() {
         tx.commit()
     }
 
+    private fun fragmentForTab(tabId: Int): Fragment = when (tabId) {
+        R.id.programs -> ProgramListFragment()
+        R.id.calories -> CaloriesFragment()
+        R.id.progress -> ProgressFragment()
+        R.id.profile -> ProfileFragment()
+        else -> HomeFragment()
+    }
+
     companion object {
         private const val PREFS_THEME = "nrfit_theme_prefs"
         private const val KEY_DARK_MODE = "dark_mode_enabled"
+        private const val PREFS_NAV = "nrfit_nav_prefs"
+        private const val KEY_LAST_TAB = "last_selected_tab_id"
 
         fun isDarkModeEnabled(context: Context): Boolean {
             return context.getSharedPreferences(PREFS_THEME, Context.MODE_PRIVATE)

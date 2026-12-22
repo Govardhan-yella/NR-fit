@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none"
-            android:paddingBottom="4dp">
+            android:paddingBottom="@dimen/spacing_xs">
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupProgressTabs"
@@ -87,7 +87,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="12dp">
+            android:paddingTop="@dimen/spacing_sm">
 
             <!-- Weight Chart Card -->
             <com.google.android.material.card.MaterialCardView
@@ -173,7 +173,7 @@
                             style="@style/TextAppearance.NRfit.MicroLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/spacing_xxs"
                             android:text="HIGH" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -217,7 +217,7 @@
                             style="@style/TextAppearance.NRfit.MicroLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/spacing_xxs"
                             android:text="LOW" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -261,7 +261,7 @@
                             style="@style/TextAppearance.NRfit.MicroLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="@dimen/spacing_xxs"
                             android:text="AVERAGE" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

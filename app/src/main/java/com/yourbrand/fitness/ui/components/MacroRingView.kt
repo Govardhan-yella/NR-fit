@@ -1,5 +1,8 @@
 package com.yourbrand.fitness.ui.components
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.*
@@ -71,8 +74,8 @@ class MacroRingView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         val centerX = width / 2f
-        val centerY = height / 2f - dpToPx(6f)
-        val radius = (min(width, height) / 2f) - dpToPx(14f)
+        val centerY = height / 2f
+        val radius = (min(width, height) / 2f) - dpToPx(16f)
         if (radius <= 0f) return
 
         val rect = RectF(
@@ -96,11 +99,11 @@ class MacroRingView @JvmOverloads constructor(
         canvas.drawText(percentText, centerX - valuePaint.measureText(percentText) / 2f, valueY, valuePaint)
 
         val labelText = label.uppercase()
-        val labelY = height - dpToPx(2f)
+        val labelY = centerY + radius + dpToPx(14f)
         canvas.drawText(labelText, centerX - labelPaint.measureText(labelText) / 2f, labelY, labelPaint)
     }
 
-    fun setProgress(target: Float, withAnimation: Boolean = true) {
+    fun setProgress(target: Float, withAnimation: Boolean = true, onComplete: () -> Unit = {}) {
         val clamped = target.coerceIn(0f, 1f)
         animator?.cancel()
 
@@ -118,11 +121,53 @@ class MacroRingView @JvmOverloads constructor(
                     currentProgress = anim.animatedValue as Float
                     invalidate()
                 }
+                addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        onComplete()
+                    }
+                })
                 start()
             }
         } else {
             currentProgress = clamped
             invalidate()
+            onComplete()
+        }
+    }
+
+    /**
+     * Animates progress to [target] with the existing expressive easing.
+     * When progress crosses 100% (1.0) for the first time, plays a brief
+     * scale-up celebration (1.0 -> 1.1 -> 1.0) on the ring before finishing
+     * the progress animation. [onComplete] is invoked once the whole sequence
+     * finishes.
+     */
+    fun setProgressWithCelebration(target: Float, onComplete: () -> Unit = {}) {
+        val clamped = target.coerceIn(0f, 1f)
+        val crossesHundred = currentProgress < 1f && clamped >= 1f
+        animator?.cancel()
+
+        if (crossesHundred) {
+            // Celebration pop: scale 1.0 -> 1.1 -> 1.0 over 400ms
+            val celebration = ObjectAnimator.ofFloat(1f, 1.1f, 1f).apply {
+                duration = 400
+                interpolator = emphasizedEasing
+                addUpdateListener { anim ->
+                    val scale = anim.animatedValue as Float
+                    scaleX = scale
+                    scaleY = scale
+                }
+                addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        scaleX = 1f
+                        scaleY = 1f
+                        setProgress(clamped, withAnimation = true, onComplete = onComplete)
+                    }
+                })
+                start()
+            }
+        } else {
+            setProgress(clamped, withAnimation = true, onComplete = onComplete)
         }
     }
 

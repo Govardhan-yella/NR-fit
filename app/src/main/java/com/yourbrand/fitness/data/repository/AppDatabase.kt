@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.*
 import kotlinx.coroutines.CoroutineScope
@@ -32,7 +34,7 @@ import kotlinx.coroutines.launch
         Pod::class,
         PodMember::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -61,6 +63,75 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
+        /**
+         * Migration 1 -> 2: Add indexes for food log and daily intake lookups.
+         * Uses CREATE INDEX IF NOT EXISTS so the migration is safe to re-run.
+         */
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS idx_food_logs_loggedAt ON food_logs(loggedAt)"
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS idx_daily_intakes_date ON daily_intakes(date)"
+                )
+            }
+        }
+
+        /**
+         * Migration 2 -> 3: Add indexes for workout log queries filtered by date,
+         * program, and exercise — the most common query predicates in WorkoutLogDao.
+         */
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS idx_workout_logs_workoutDate ON workout_logs(workoutDate)"
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS idx_workout_logs_programId ON workout_logs(programId)"
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS idx_workout_logs_exerciseId ON workout_logs(exerciseId)"
+                )
+            }
+        }
+
+        /**
+         * Migration 3 -> 4: Add index for nutrition item name search used by
+         * NutritionItemDao.searchItems().
+         */
+        private val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS idx_nutrition_items_name ON nutrition_items(name)"
+                )
+            }
+        }
+
+        /**
+         * Migration 4 -> 5: Add missing columns to workout_programs that were
+         * added to the entity but not present in databases created at version 4.
+         */
+        private val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "ALTER TABLE workout_programs ADD COLUMN periodizationType TEXT NOT NULL DEFAULT 'LINEAR'"
+                )
+                database.execSQL(
+                    "ALTER TABLE workout_programs ADD COLUMN deloadEveryNWeeks INTEGER NOT NULL DEFAULT 4"
+                )
+                database.execSQL(
+                    "ALTER TABLE workout_programs ADD COLUMN progressionScheme TEXT NOT NULL DEFAULT 'LINEAR'"
+                )
+                database.execSQL(
+                    "ALTER TABLE workout_programs ADD COLUMN currentPhase TEXT NOT NULL DEFAULT 'ACCUMULATION'"
+                )
+                database.execSQL(
+                    "ALTER TABLE workout_programs ADD COLUMN currentWeek INTEGER NOT NULL DEFAULT 1"
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: buildDatabase(context).also { INSTANCE = it }
@@ -72,7 +143,7 @@ abstract class AppDatabase : RoomDatabase() {
             AppDatabase::class.java,
             "nrfit_database"
         )
-            .fallbackToDestructiveMigration()
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
             .addCallback(SeedDataCallback)
             .build()
 
@@ -196,11 +267,11 @@ object SeedData {
                     program.description,
                     if (program.isPremium) 1 else 0,
                     program.estimatedDurationMinutes,
-                    program.periodizationType.ordinal,
-                    program.currentPhase.ordinal,
+                    program.periodizationType.name,
+                    program.currentPhase.name,
                     program.currentWeek,
                     program.deloadEveryNWeeks,
-                    program.progressionScheme.ordinal
+                    program.progressionScheme.name
                 )
             )
         }

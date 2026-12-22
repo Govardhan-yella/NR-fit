@@ -16,26 +16,89 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:navigationIcon="@drawable/ic_arrow_back_24"
-        app:title="Active Session" />
+        app:title="@string/active_session" />
 
-    <!-- Session & Rest Timer Strip -->
+    <!-- Active Session Header: program name, elapsed timer, sets logged -->
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardRestTimer"
+        android:id="@+id/cardSessionHeader"
+        style="@style/Widget.NRfit.Card.Flat"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/screen_margin_horizontal"
         android:layout_marginTop="@dimen/spacing_md"
-        app:cardBackgroundColor="@color/nr_surface"
-        app:cardCornerRadius="@dimen/card_corner_xl"
-        app:cardElevation="@dimen/elevation_level0"
-        app:strokeColor="@color/nr_stroke"
-        app:strokeWidth="@dimen/stroke_hairline"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackgroundBorderless"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/card_padding">
+
+            <TextView
+                android:id="@+id/tvProgramName"
+                style="@style/TextAppearance.NRfit.TitleLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="StrongLifts 5×5"
+                android:textColor="@color/nr_on_surface" />
+
+            <TextView
+                android:id="@+id/tvSessionMeta"
+                style="@style/TextAppearance.NRfit.BodyMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:fontFeatureSettings="tnum"
+                android:text="00:00 elapsed • 0 sets"
+                android:textColor="@color/nr_on_surface_variant" />
+
+            <!-- Session Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonPause"
+                    style="@style/Widget.NRfit.Button.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginEnd="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/pause"
+                    android:textColor="@color/nr_on_surface_variant"
+                    android:textSize="@dimen/text_size_xs"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonSkip"
+                    style="@style/Widget.NRfit.Button.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/skip"
+                    android:textColor="@color/nr_on_surface_variant"
+                    android:textSize="@dimen/text_size_xs"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Rest Timer: full-width card with circular countdown, skip/rest+15s buttons -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardRestTimer"
+        style="@style/Widget.NRfit.Card.Flat"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_margin_horizontal"
+        android:layout_marginTop="@dimen/spacing_md"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardSessionHeader">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -45,70 +108,51 @@
             android:paddingHorizontal="@dimen/card_padding"
             android:paddingVertical="@dimen/spacing_md">
 
-            <ImageView
-                android:layout_width="@dimen/icon_md"
-                android:layout_height="@dimen/icon_md"
-                android:src="@drawable/ic_timer_24"
-                app:tint="@color/nr_primary" />
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressRest"
+                style="@style/Widget.NRfit.CircularProgressIndicator"
+                android:layout_width="@dimen/progress_ring_sm"
+                android:layout_height="@dimen/progress_ring_sm"
+                android:layout_marginEnd="@dimen/spacing_lg"
+                android:indeterminate="false"
+                app:trackThickness="@dimen/progress_thin" />
+
+            <TextView
+                android:id="@+id/tvRestCountdown"
+                style="@style/TextAppearance.NRfit.Metric"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:text="01:30"
+                android:textColor="@color/nr_primary" />
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/spacing_md"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tvSessionMeta"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRestSkip"
+                    style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFeatureSettings="tnum"
-                    android:text="00:00 elapsed • 0 sets"
-                    android:textAppearance="?attr/textAppearanceBodySmall"
-                    android:textColor="@color/nr_on_surface_variant" />
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginEnd="@dimen/spacing_xxs"
+                    android:text="@string/skip"
+                    android:textColor="@color/nr_on_surface_variant"
+                    android:textSize="@dimen/text_size_xs"
+                    android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvRestCountdown"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRestPlus15"
+                    style="@style/Widget.NRfit.Button.Outlined"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_xxs"
-                    android:fontFeatureSettings="tnum"
-                    android:text="Rest Timer Ready (90s)"
-                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                    android:textColor="@color/nr_primary"
+                    android:layout_height="@dimen/button_height"
+                    android:text="@string/rest_plus_15s"
+                    android:textColor="@color/nr_on_surface"
+                    android:textSize="@dimen/text_size_xs"
                     android:textStyle="bold" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/btnRestPlus15"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height_sm"
-                android:layout_marginEnd="@dimen/spacing_xxs"
-                android:background="@drawable/chip_background"
-                android:gravity="center"
-                android:paddingHorizontal="@dimen/spacing_md"
-                android:text="+15s"
-                android:textColor="@color/nr_on_surface"
-                android:textSize="@dimen/text_size_xs"
-                android:textStyle="bold"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackgroundBorderless" />
-
-            <TextView
-                android:id="@+id/btnRestSkip"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height_sm"
-                android:background="@drawable/chip_background"
-                android:gravity="center"
-                android:paddingHorizontal="@dimen/spacing_md"
-                android:text="Skip"
-                android:textColor="@color/nr_on_surface_variant"
-                android:textSize="@dimen/text_size_xs"
-                android:textStyle="bold"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackgroundBorderless" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -121,42 +165,57 @@
         android:clipToPadding="false"
         android:paddingHorizontal="@dimen/screen_margin_horizontal"
         android:paddingBottom="@dimen/spacing_md"
-        app:layout_constraintBottom_toTopOf="@id/buttonContainer"
+        app:layout_constraintBottom_toTopOf="@id/buttonFinishSession"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cardRestTimer" />
 
-    <!-- Bottom Controls -->
+    <!-- Empty State -->
     <LinearLayout
-        android:id="@+id/buttonContainer"
+        android:id="@+id/emptyExercisesContainer"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/nr_surface"
-        android:orientation="horizontal"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="vertical"
         android:paddingHorizontal="@dimen/screen_margin_horizontal"
-        android:paddingVertical="@dimen/spacing_md"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/buttonFinishSession"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardRestTimer">
+
+        <ImageView
+            android:layout_width="@dimen/icon_lg"
+            android:layout_height="@dimen/icon_lg"
+            android:contentDescription="@string/content_desc_empty_state"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_dumbbell_24"
+            app:tint="@color/nr_on_surface_variant" />
+
+        <TextView
+            android:id="@+id/tvEmptyExercises"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:gravity="center"
+            android:text="@string/no_exercises_found"
+            style="@style/TextAppearance.NRfit.BodyMedium"
+            android:textColor="@color/nr_on_surface_variant" />
+    </LinearLayout>
+
+    <!-- Bottom: Finish session button (primary color, full width) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonFinishSession"
+        style="@style/Widget.NRfit.Button"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginHorizontal="@dimen/screen_margin_horizontal"
+        android:layout_marginBottom="@dimen/screen_margin_bottom"
+        android:text="@string/finish_session"
+        app:icon="@drawable/ic_check_24"
+        app:iconSize="@dimen/icon_md"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonPause"
-            style="@style/Widget.NRfit.Button.Outlined"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/button_height"
-            android:layout_marginEnd="@dimen/spacing_sm"
-            android:layout_weight="1"
-            android:text="Pause" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonSkip"
-            style="@style/Widget.NRfit.Button"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/button_height"
-            android:layout_weight="1.4"
-            android:text="Finish Session"
-            app:icon="@drawable/ic_check_24"
-            app:iconSize="@dimen/icon_md" />
-    </LinearLayout>
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

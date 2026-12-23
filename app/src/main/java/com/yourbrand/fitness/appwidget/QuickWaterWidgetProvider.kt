@@ -1,16 +1,17 @@
 package com.yourbrand.fitness.appwidget
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.widget.RemoteViews
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
-import com.yourbrand.fitness.data.repository.AppDatabase
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.util.DateTimeUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,11 +27,12 @@ class QuickWaterWidgetProvider : AppWidgetProvider() {
         super.onReceive(context, intent)
         when (intent.action) {
             ACTION_ADD_250, ACTION_ADD_500 -> {
+                Log.d("QuickWaterWidget", "action=${intent.action}")
                 val delta = if (intent.action == ACTION_ADD_500) 500f else 250f
                 val pending = goAsync()
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
-                        val repo = FitnessRepository.getInstance(AppDatabase.getInstance(context))
+                        val repo = FitnessApplication.repository(context)
                         repo.logWater(delta)
                         refreshAll(context)
                         NutritionOverviewWidgetProvider.refreshAll(context)
@@ -69,7 +71,7 @@ class QuickWaterWidgetProvider : AppWidgetProvider() {
 
             CoroutineScope(Dispatchers.IO).launch {
                 try {
-                    val repo = FitnessRepository.getInstance(AppDatabase.getInstance(context))
+                    val repo = FitnessApplication.repository(context)
                     val intake = repo.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
                     val waterL = ((intake?.waterIntakeMl ?: 0f) / 1000f)
                     val goalL = 4.0f

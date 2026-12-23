@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,8 +14,6 @@ import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.DailyIntake
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
-import com.yourbrand.fitness.data.repository.AppDatabase
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentAddFoodManualBinding
 import com.yourbrand.fitness.util.DateTimeUtils
 import com.yourbrand.fitness.util.UndoActions
@@ -79,8 +79,8 @@ class AddFoodManualFragment : Fragment() {
 
         lifecycleScope.launch {
             try {
-                val database = AppDatabase.getInstance(requireContext())
-                val repository = FitnessRepository.getInstance(database)
+                val database = FitnessApplication.container(requireContext()).database
+                val repository = FitnessApplication.repository(requireContext())
 
                 val existingItem = repository.searchNutritionItems(foodItem.name).firstOrNull { it.name.equals(foodItem.name, ignoreCase = true) }
                 val itemToUse = existingItem ?: foodItem

@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.workout
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.VibrationEffect
@@ -14,7 +16,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.Exercise
 import com.yourbrand.fitness.data.model.WorkoutLog
-import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentWorkoutBinding
 import com.yourbrand.fitness.appwidget.WidgetRefresh
@@ -73,8 +74,7 @@ class WorkoutFragment : Fragment() {
         startElapsedTimer()
 
         lifecycleScope.launch {
-            val database = AppDatabase.getInstance(requireContext())
-            repository = FitnessRepository.getInstance(database)
+            repository = FitnessApplication.repository(requireContext())
             loadExercises()
         }
     }

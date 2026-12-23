@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -48,8 +50,6 @@ import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
 import com.yourbrand.fitness.data.model.ScannedFood
 import com.yourbrand.fitness.data.model.ScannedFoodResult
-import com.yourbrand.fitness.data.repository.AppDatabase
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentScanFoodBinding
 import com.yourbrand.fitness.util.UndoActions
 import com.yourbrand.fitness.util.showUndo
@@ -475,8 +475,8 @@ class ScanFoodFragment : Fragment() {
         val result = currentResult ?: return
         lifecycleScope.launch {
             try {
-                val database = AppDatabase.getInstance(requireContext())
-                val repository = FitnessRepository.getInstance(database)
+                val database = FitnessApplication.container(requireContext()).database
+                val repository = FitnessApplication.repository(requireContext())
 
                 val nutritionItem = NutritionItem(
                     id = UUID.randomUUID().toString(),

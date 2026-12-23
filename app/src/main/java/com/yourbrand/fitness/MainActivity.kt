@@ -40,7 +40,7 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        private fun applySavedTheme(context: Context) {
+        fun applySavedTheme(context: Context) {
             val enabled = isDarkModeEnabled(context)
             AppCompatDelegate.setDefaultNightMode(
                 if (enabled) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO

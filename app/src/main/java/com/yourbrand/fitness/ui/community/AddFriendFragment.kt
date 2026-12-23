@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.community
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,7 +11,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.TextInputLayout
 import com.yourbrand.fitness.R
-import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.CommunityUserDao
 import com.yourbrand.fitness.data.repository.FriendshipDao
 import com.yourbrand.fitness.databinding.FragmentAddFriendBinding
@@ -39,7 +40,7 @@ class AddFriendFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val database = AppDatabase.getInstance(requireContext())
+        val database = FitnessApplication.container(requireContext()).database
         communityUserDao = database.communityUserDao()
         friendshipDao = database.friendshipDao()
 

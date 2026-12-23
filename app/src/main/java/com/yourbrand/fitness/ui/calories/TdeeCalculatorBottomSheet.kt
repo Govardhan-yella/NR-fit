@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -14,7 +16,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
 import com.yourbrand.fitness.R
-import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.util.UndoFeedback
 import com.yourbrand.fitness.util.showUndo
@@ -47,7 +48,7 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
         binding.btnSaveTargets.setOnClickListener { saveTargets() }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            repository = FitnessRepository.getInstance(AppDatabase.getInstance(requireContext()))
+            repository = FitnessApplication.repository(requireContext())
             loadUserProfile()
         }
     }
@@ -127,30 +128,23 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
             return
         }
 
-        // Mifflin-St Jeor Equation
-        val bmr = if (selectedGender == "male") {
-            (10 * weight) + (6.25f * height) - (5 * age) + 5f
-        } else {
-            (10 * weight) + (6.25f * height) - (5 * age) - 161f
-        }
+        val result = com.yourbrand.fitness.util.TdeeCalculator.calculate(
+            com.yourbrand.fitness.util.TdeeCalculator.Input(
+                age = age,
+                heightCm = height,
+                weightKg = weight,
+                gender = selectedGender,
+                activityMultiplier = selectedActivityLevel,
+                goal = selectedGoal
+            )
+        ) ?: return
 
-        val tdee = bmr * selectedActivityLevel
-
-        val targetCalories = when (selectedGoal) {
-            "lose" -> tdee - 500f
-            "gain" -> tdee + 500f
-            else -> tdee
-        }.coerceAtLeast(1200f)
-
-        val (proteinRatio, carbRatio, fatRatio) = when (selectedGoal) {
-            "lose" -> Triple(0.35f, 0.35f, 0.30f)
-            "gain" -> Triple(0.30f, 0.45f, 0.25f)
-            else -> Triple(0.30f, 0.40f, 0.30f)
-        }
-
-        val targetProtein = (targetCalories * proteinRatio / 4f).toInt()
-        val targetCarbs = (targetCalories * carbRatio / 4f).toInt()
-        val targetFat = (targetCalories * fatRatio / 9f).toInt()
+        val bmr = result.bmr
+        val tdee = result.tdee
+        val targetCalories = result.targetCalories
+        val targetProtein = result.proteinGrams
+        val targetCarbs = result.carbsGrams
+        val targetFat = result.fatGrams
 
         binding.tvBmrValue.text = "${bmr.toInt()} kcal"
         binding.tvTdeeValue.text = "${tdee.toInt()} kcal"

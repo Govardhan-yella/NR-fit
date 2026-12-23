@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,7 +15,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.FoodLog
-import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.util.UndoActions
 import com.yourbrand.fitness.util.showUndo
@@ -49,7 +50,7 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
         binding.recyclerRecentScans.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {
-            repository = FitnessRepository.getInstance(AppDatabase.getInstance(requireContext()))
+            repository = FitnessApplication.repository(requireContext())
             loadRecentItems()
         }
     }

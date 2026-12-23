@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,25 +12,24 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.appwidget.WidgetRefresh
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.data.model.DailyIntake
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
 import com.yourbrand.fitness.data.model.WaterLog
-import com.yourbrand.fitness.data.repository.AppDatabase
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentCaloriesBinding
 import com.yourbrand.fitness.ui.calories.QuickAddMealBottomSheet
 import com.yourbrand.fitness.ui.calories.RecentScansBottomSheet
 import com.yourbrand.fitness.ui.calories.TdeeCalculatorBottomSheet
 import com.yourbrand.fitness.ui.components.MacroRingView
 import com.yourbrand.fitness.util.DateTimeUtils
-import com.yourbrand.fitness.util.UndoFeedback
 import com.yourbrand.fitness.util.showUndo
 import com.google.android.material.card.MaterialCardView
 import kotlinx.coroutines.launch
@@ -37,7 +38,9 @@ class CaloriesFragment : Fragment() {
 
     private var _binding: FragmentCaloriesBinding? = null
     private val binding get() = _binding!!
-    private lateinit var repository: FitnessRepository
+    private val viewModel: CaloriesViewModel by viewModels {
+        ViewModelFactory { CaloriesViewModel(FitnessApplication.repository(requireContext())) }
+    }
     private lateinit var foodLogAdapter: FoodLogAdapter
     private lateinit var waterLogAdapter: WaterLogAdapter
 
@@ -85,22 +88,32 @@ class CaloriesFragment : Fragment() {
         setupSectionFilters()
         setupActionButtons()
 
-        lifecycleScope.launch {
-            val database = AppDatabase.getInstance(requireContext())
-            repository = FitnessRepository.getInstance(database)
-            loadDailyData()
-            loadFoodLog()
-            loadWaterLogs()
+        viewModel.dailyIntake.observe(viewLifecycleOwner) { intake ->
+            setupCaloriesUI(intake)
         }
+        viewModel.foodLogs.observe(viewLifecycleOwner) { logs ->
+            allFoodLogs = logs
+            applyFoodLogFilter()
+        }
+        viewModel.nutritionItems.observe(viewLifecycleOwner) { items ->
+            cachedNutritionItems = items
+            applyFoodLogFilter()
+        }
+        viewModel.waterLogs.observe(viewLifecycleOwner) { logs ->
+            waterLogs = logs
+            applyWaterLogFilter()
+        }
+        viewModel.error.observe(viewLifecycleOwner) { message ->
+            if (!message.isNullOrBlank()) {
+                Toast.makeText(requireContext(), "Error loading data: $message", Toast.LENGTH_SHORT).show()
+            }
+        }
+        viewModel.refresh()
     }
 
     override fun onResume() {
         super.onResume()
-        if (::repository.isInitialized) {
-            loadDailyData()
-            loadFoodLog()
-            loadWaterLogs()
-        }
+        viewModel.refresh()
     }
 
     private fun setupSectionFilters() {
@@ -172,49 +185,6 @@ class CaloriesFragment : Fragment() {
         }
     }
 
-    private fun loadDailyData() {
-        lifecycleScope.launch {
-            try {
-                val today = DateTimeUtils.getTodayStartTimestamp()
-                val intake = repository.getIntakeForDate(today) ?: DailyIntake(
-                    date = today,
-                    goalCalories = 2000f,
-                    goalProtein = 150f,
-                    goalCarbs = 250f,
-                    goalFat = 70f,
-                    waterIntakeMl = 0f
-                )
-                setupCaloriesUI(intake)
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error loading data: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
-    private fun loadFoodLog() {
-        lifecycleScope.launch {
-            try {
-                val today = DateTimeUtils.getTodayStartTimestamp()
-                val endOfDay = today + 86400000L
-                val foodLogs = repository.getFoodsForDay(today, endOfDay)
-
-                val nutritionItems = mutableMapOf<String, NutritionItem>()
-                for (log in foodLogs) {
-                    if (!nutritionItems.containsKey(log.nutritionItemId)) {
-                        repository.getNutritionItem(log.nutritionItemId)?.let {
-                            nutritionItems[log.nutritionItemId] = it
-                        }
-                    }
-                }
-                allFoodLogs = foodLogs
-                cachedNutritionItems = nutritionItems
-                applyFoodLogFilter()
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error loading food log: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
     private fun macroAmount(log: FoodLog, macro: String): Float {
         val item = cachedNutritionItems[log.nutritionItemId] ?: return 0f
         return when (macro) {
@@ -223,18 +193,6 @@ class CaloriesFragment : Fragment() {
             "fat" -> item.fat
             else -> 0f
         } * log.quantity
-    }
-
-    private fun loadWaterLogs() {
-        lifecycleScope.launch {
-            try {
-                val today = DateTimeUtils.getTodayStartTimestamp()
-                waterLogs = repository.getWaterLogsForDay(today, today + 86400000L)
-                applyWaterLogFilter()
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error loading water logs: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
     }
 
     private fun applyWaterLogFilter() {
@@ -294,20 +252,13 @@ class CaloriesFragment : Fragment() {
     private fun deleteFoodLog(foodLog: FoodLog) {
         lifecycleScope.launch {
             try {
-                val previousIntake = repository.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
-                val nutritionItem = repository.getNutritionItem(foodLog.nutritionItemId)
-                if (nutritionItem != null) {
-                    repository.subtractNutritionFromTodayIntake(nutritionItem, foodLog.quantity)
-                }
-                repository.deleteFoodLog(foodLog)
-                loadFoodLog()
-                loadDailyData()
+                val (updated, undo) = viewModel.deleteFoodLog(foodLog)
+                setupCaloriesUI(updated)
+                viewModel.refresh()
                 refreshWidgets()
                 showUndo("Food deleted") {
-                    repository.insertFoodLog(foodLog)
-                    UndoFeedback.restoreIntake(repository, previousIntake)
-                    loadFoodLog()
-                    loadDailyData()
+                    undo()
+                    viewModel.refresh()
                     refreshWidgets()
                 }
             } catch (e: Exception) {
@@ -405,17 +356,13 @@ class CaloriesFragment : Fragment() {
     private fun deleteWaterLog(waterLog: WaterLog) {
         lifecycleScope.launch {
             try {
-                val previousIntake = repository.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
-                repository.deleteWaterLog(waterLog)
-                val updated = repository.addWaterToTodayIntake(-waterLog.amountMl)
+                val (updated, undo) = viewModel.deleteWaterLog(waterLog)
                 setupCaloriesUI(updated)
-                loadWaterLogs()
+                viewModel.refresh()
                 refreshWidgets()
                 showUndo("Water entry deleted") {
-                    repository.restoreWaterLog(waterLog)
-                    UndoFeedback.restoreIntake(repository, previousIntake)
-                    setupCaloriesUI(repository.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp()) ?: updated)
-                    loadWaterLogs()
+                    undo()
+                    viewModel.refresh()
                     refreshWidgets()
                 }
             } catch (e: Exception) {
@@ -426,15 +373,13 @@ class CaloriesFragment : Fragment() {
 
     private fun logWater(deltaMl: Float) {
         lifecycleScope.launch {
-            val (updated, log) = repository.logWater(deltaMl)
+            val (updated, undo) = viewModel.logWater(deltaMl)
             setupCaloriesUI(updated)
-            loadWaterLogs()
+            viewModel.refresh()
             refreshWidgets()
             showUndo("+${deltaMl.toInt()} ml logged") {
-                repository.deleteWaterLog(log)
-                val reverted = repository.addWaterToTodayIntake(-deltaMl)
-                setupCaloriesUI(reverted)
-                loadWaterLogs()
+                undo()
+                viewModel.refresh()
                 refreshWidgets()
             }
         }

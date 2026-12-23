@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.community
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.tabs.TabLayoutMediator
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.CommunityUser
-import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.CommunityUserDao
 import com.yourbrand.fitness.data.repository.FriendshipDao
 import com.yourbrand.fitness.data.repository.AchievementDao
@@ -100,7 +101,7 @@ class CommunityFeedFragment : Fragment() {
     private val feedAdapter = FeedAdapter(emptyList())
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val database = AppDatabase.getInstance(requireContext())
+        val database = FitnessApplication.container(requireContext()).database
         friendActivityDao = database.friendActivityDao()
 
         return inflater.inflate(R.layout.fragment_community_feed, container, false)
@@ -134,7 +135,7 @@ class FriendsFragment : Fragment() {
     private lateinit var friendsAdapter: FriendsAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val database = AppDatabase.getInstance(requireContext())
+        val database = FitnessApplication.container(requireContext()).database
         communityUserDao = database.communityUserDao()
         friendshipDao = database.friendshipDao()
 
@@ -207,7 +208,7 @@ class LeaderboardFragment : Fragment() {
     private val leaderboardAdapter = LeaderboardAdapter(emptyList())
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val database = AppDatabase.getInstance(requireContext())
+        val database = FitnessApplication.container(requireContext()).database
         leaderboardDao = database.leaderboardDao()
 
         return inflater.inflate(R.layout.fragment_leaderboard, container, false)
@@ -242,7 +243,7 @@ class AchievementsFragment : Fragment() {
     private val achievementsAdapter = AchievementsAdapter(emptyList())
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val database = AppDatabase.getInstance(requireContext())
+        val database = FitnessApplication.container(requireContext()).database
         userAchievementDao = database.userAchievementDao()
 
         return inflater.inflate(R.layout.fragment_achievements, container, false)
@@ -277,7 +278,7 @@ class PodsFragment : Fragment() {
     private val podsAdapter = PodsAdapter(emptyList(), emptyList()) { }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val database = AppDatabase.getInstance(requireContext())
+        val database = FitnessApplication.container(requireContext()).database
         podDao = database.podDao()
 
         return inflater.inflate(R.layout.fragment_pods, container, false)

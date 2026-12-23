@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -21,7 +23,6 @@ import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
-import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentAiMealSnapBinding
 import com.yourbrand.fitness.util.UndoActions
@@ -77,8 +78,7 @@ class AiMealSnapFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         lifecycleScope.launch {
-            val database = AppDatabase.getInstance(requireContext())
-            repository = FitnessRepository.getInstance(database)
+            repository = FitnessApplication.repository(requireContext())
         }
 
         setupClickListeners()

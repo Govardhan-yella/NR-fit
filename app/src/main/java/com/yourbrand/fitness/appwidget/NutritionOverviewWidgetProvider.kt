@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.appwidget
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -9,8 +11,6 @@ import android.content.Intent
 import android.widget.RemoteViews
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
-import com.yourbrand.fitness.data.repository.AppDatabase
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.util.DateTimeUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,7 +44,7 @@ class NutritionOverviewWidgetProvider : AppWidgetProvider() {
 
             CoroutineScope(Dispatchers.IO).launch {
                 try {
-                    val repo = FitnessRepository.getInstance(AppDatabase.getInstance(context))
+                    val repo = FitnessApplication.repository(context)
                     val intake = repo.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
                     val calories = intake?.totalCalories?.toInt() ?: 0
                     val goal = intake?.goalCalories?.toInt() ?: 2000

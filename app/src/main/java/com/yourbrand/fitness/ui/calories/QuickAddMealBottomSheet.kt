@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,7 +12,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
-import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.BottomSheetQuickAddMealBinding
 import com.yourbrand.fitness.util.UndoActions
@@ -64,8 +65,7 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
         setupCustomEntry()
 
         viewLifecycleOwner.lifecycleScope.launch {
-            val database = AppDatabase.getInstance(requireContext())
-            repository = FitnessRepository.getInstance(database)
+            repository = FitnessApplication.repository(requireContext())
         }
     }
 

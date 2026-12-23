@@ -6,24 +6,24 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.WorkoutProgram
-import com.yourbrand.fitness.data.repository.AppDatabase
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentProgramListBinding
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.ui.periodization.PeriodizationFragment
 import com.yourbrand.fitness.ui.workout.WorkoutFragment
-import kotlinx.coroutines.launch
 
 class ProgramListFragment : Fragment() {
 
     private var _binding: FragmentProgramListBinding? = null
     private val binding get() = _binding!!
-    private lateinit var repository: FitnessRepository
+    private val viewModel: ProgramListViewModel by viewModels {
+        ViewModelFactory { ProgramListViewModel(FitnessApplication.repository(requireContext())) }
+    }
     private lateinit var adapter: ProgramAdapter
     private var allPrograms: List<WorkoutProgram> = emptyList()
 
@@ -56,28 +56,16 @@ class ProgramListFragment : Fragment() {
             (activity as? MainActivity)?.openFragment(PeriodizationFragment())
         }
 
-        lifecycleScope.launch {
-            val database = AppDatabase.getInstance(requireContext())
-            repository = FitnessRepository.getInstance(database)
-            loadPrograms()
+        viewModel.programs.observe(viewLifecycleOwner) { programs ->
+            allPrograms = programs
+            applyFilter(binding.chipGroupProgramFilter.checkedChipId)
         }
-    }
-
-    private fun loadPrograms() {
-        lifecycleScope.launch {
-            try {
-                allPrograms = repository.getAllPrograms()
-                applyFilter(binding.chipGroupProgramFilter.checkedChipId)
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error loading programs: ${e.message}", Toast.LENGTH_SHORT).show()
+        viewModel.error.observe(viewLifecycleOwner) { message ->
+            if (!message.isNullOrBlank()) {
+                Toast.makeText(requireContext(), "Error loading programs: $message", Toast.LENGTH_SHORT).show()
             }
         }
-    }
-
-    private fun setupFilters() {
-        binding.chipGroupProgramFilter.setOnCheckedStateChangeListener { _, checkedIds ->
-            applyFilter(checkedIds.firstOrNull() ?: R.id.chipProgAll)
-        }
+        viewModel.loadPrograms()
     }
 
     private fun applyFilter(checkedId: Int) {
@@ -109,6 +97,12 @@ class ProgramListFragment : Fragment() {
         binding.emptyProgramsContainer.visibility = if (empty) View.VISIBLE else View.GONE
     }
 
+    private fun setupFilters() {
+        binding.chipGroupProgramFilter.setOnCheckedStateChangeListener { _, checkedIds ->
+            applyFilter(checkedIds.firstOrNull() ?: R.id.chipProgAll)
+        }
+    }
+
     private fun setupRecyclerView() {
         adapter = ProgramAdapter { program ->
             (activity as? MainActivity)?.openFragment(
@@ -121,7 +115,7 @@ class ProgramListFragment : Fragment() {
 
     private fun setupSwipeToRefresh() {
         binding.swipeRefresh.setOnRefreshListener {
-            loadPrograms()
+            viewModel.loadPrograms()
             binding.swipeRefresh.isRefreshing = false
         }
     }

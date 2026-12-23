@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.home
 
+import com.yourbrand.fitness.FitnessApplication
+
 import android.os.Bundle
 import android.text.InputType
 import android.view.LayoutInflater
@@ -15,8 +17,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.appwidget.WidgetRefresh
-import com.yourbrand.fitness.data.repository.AppDatabase
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentHomeBinding
 import com.yourbrand.fitness.ui.bodymeasurement.BodyMeasurementFragment
 import com.yourbrand.fitness.ui.calories.AddFoodManualFragment
@@ -40,8 +40,8 @@ class HomeFragment : Fragment() {
 
     private val viewModel: HomeViewModel by viewModels {
         HomeViewModelFactory {
-            val database = AppDatabase.getInstance(requireContext())
-            FitnessRepository.getInstance(database) // getInstance is suspend, but viewModels factory runs in coroutine context
+            val database = FitnessApplication.container(requireContext()).database
+            FitnessApplication.repository(requireContext()) // getInstance is suspend, but viewModels factory runs in coroutine context
         }
     }
 

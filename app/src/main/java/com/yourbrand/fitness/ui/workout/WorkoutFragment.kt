@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.workout
 
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.os.Bundle
@@ -113,7 +114,7 @@ class WorkoutFragment : Fragment() {
 
     private fun setupWorkoutUI() {
         binding.toolbar.setNavigationOnClickListener {
-            parentFragmentManager.popBackStack()
+            findNavController().popBackStack()
         }
 
         binding.buttonPause.setOnClickListener {
@@ -240,7 +241,7 @@ class WorkoutFragment : Fragment() {
             "Session saved ($setsLoggedInSession sets logged)",
             Toast.LENGTH_SHORT
         ).show()
-        parentFragmentManager.popBackStack()
+        findNavController().popBackStack()
     }
 
     override fun onDestroyView() {

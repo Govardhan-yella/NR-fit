@@ -130,6 +130,9 @@
     <string name="content_desc_periodization">Periodization icon</string>
     <string name="content_desc_personal_records">Personal records icon</string>
     <string name="content_desc_empty_state">Empty state</string>
+    <string name="content_desc_camera">Camera icon</string>
+    <string name="content_desc_fire">Calories icon</string>
+    <string name="content_desc_water">Hydration icon</string>
 
     <!-- Periodization -->
     <string name="periodization">Periodization</string>

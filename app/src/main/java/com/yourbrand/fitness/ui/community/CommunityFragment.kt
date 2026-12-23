@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.community
 
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.os.Bundle
@@ -67,12 +68,7 @@ class CommunityFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.fabAddFriend.setOnClickListener {
-            // Use fragment transaction since app doesn't use Navigation Component
-            val fragment = AddFriendFragment()
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.frame_container, fragment)
-                .addToBackStack("add_friend")
-                .commit()
+            findNavController().navigate(R.id.action_open_add_friend)
         }
     }
 

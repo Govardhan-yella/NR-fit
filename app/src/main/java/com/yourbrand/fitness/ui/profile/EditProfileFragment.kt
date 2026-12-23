@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.profile
 
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.os.Bundle
@@ -90,7 +91,7 @@ class EditProfileFragment : Fragment() {
 
     private fun setupButtons() {
         binding.btnSaveProfile.setOnClickListener { saveProfile() }
-        binding.btnCancel.setOnClickListener { parentFragmentManager.popBackStack() }
+        binding.btnCancel.setOnClickListener { findNavController().popBackStack() }
     }
 
     private fun saveProfile() {
@@ -156,7 +157,7 @@ class EditProfileFragment : Fragment() {
                 repository.updateUser(updated)
                 activity?.runOnUiThread {
                     showUndo("Profile updated!") { repository.updateUser(user) }
-                    parentFragmentManager.popBackStack()
+                    findNavController().popBackStack()
                 }
             } catch (e: Exception) {
                 activity?.runOnUiThread {

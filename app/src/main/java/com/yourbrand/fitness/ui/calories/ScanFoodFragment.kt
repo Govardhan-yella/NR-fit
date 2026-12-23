@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.calories
 
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.Manifest
@@ -95,7 +96,7 @@ class ScanFoodFragment : Fragment() {
                 startCamera()
             } else {
                 Toast.makeText(requireContext(), "Camera permission is required to scan barcodes", Toast.LENGTH_LONG).show()
-                parentFragmentManager.popBackStack()
+                findNavController().popBackStack()
             }
         }
 
@@ -161,7 +162,7 @@ class ScanFoodFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.toolbarScan.setNavigationOnClickListener {
-            parentFragmentManager.popBackStack()
+            findNavController().popBackStack()
         }
         binding.btnFlashToggle.setOnClickListener { toggleFlash() }
         binding.btnGallery.setOnClickListener { pickImageLauncher.launch("image/*") }
@@ -366,7 +367,7 @@ class ScanFoodFragment : Fragment() {
             .setMessage("Barcode $barcode wasn't found in OpenFoodFacts. Search by product name or log it manually?")
             .setPositiveButton("Search Name") { _, _ -> showSearchFoodDialog() }
             .setNeutralButton("Add Manually") { _, _ ->
-                (activity as? MainActivity)?.openFragment(AddFoodManualFragment())
+                findNavController().navigate(R.id.action_open_add_food_manual)
             }
             .setNegativeButton("Scan Again") { _, _ -> resumeScanning() }
             .show()
@@ -512,7 +513,7 @@ class ScanFoodFragment : Fragment() {
                 )
 
                 showUndo("${result.name} added to $selectedMealType") { added.undo() }
-                parentFragmentManager.popBackStack()
+                findNavController().popBackStack()
             } catch (e: Exception) {
                 Log.e("ScanFoodFragment", "Failed to add food", e)
                 Toast.makeText(requireContext(), "Error adding food: ${e.message}", Toast.LENGTH_SHORT).show()

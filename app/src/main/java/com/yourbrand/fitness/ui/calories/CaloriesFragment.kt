@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.calories
 
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.animation.ValueAnimator
@@ -332,11 +333,11 @@ class CaloriesFragment : Fragment() {
         }
         binding.btnCameraScan.setOnClickListener {
             val nav = activity as? MainActivity
-            nav?.openFragment(ScanFoodFragment())
+            findNavController().navigate(R.id.action_open_scan_food)
         }
         binding.btnAiMealSnap.setOnClickListener {
             val nav = activity as? MainActivity
-            nav?.openFragment(AiMealSnapFragment())
+            findNavController().navigate(R.id.action_open_ai_meal_snap)
         }
         binding.btnQuickWater250.setOnClickListener { logWater(250f) }
         binding.btnQuickWater500.setOnClickListener { logWater(500f) }

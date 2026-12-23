@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.home
 
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.os.Bundle
@@ -18,14 +20,6 @@ import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.appwidget.WidgetRefresh
 import com.yourbrand.fitness.databinding.FragmentHomeBinding
-import com.yourbrand.fitness.ui.bodymeasurement.BodyMeasurementFragment
-import com.yourbrand.fitness.ui.calories.AddFoodManualFragment
-import com.yourbrand.fitness.ui.calories.ScanFoodFragment
-import com.yourbrand.fitness.ui.community.CommunityFragment
-import com.yourbrand.fitness.ui.periodization.PeriodizationFragment
-import com.yourbrand.fitness.ui.prdashboard.PRDashboardFragment
-import com.yourbrand.fitness.ui.progressphoto.ProgressPhotoFragment
-import com.yourbrand.fitness.ui.workout.WorkoutFragment
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import kotlin.math.max
@@ -80,11 +74,14 @@ class HomeFragment : Fragment() {
         val nav = activity as? MainActivity
 
         binding.btnCommunityShortcut.setOnClickListener {
-            nav?.openFragment(CommunityFragment())
+            findNavController().navigate(R.id.action_open_community)
         }
 
         binding.btnStartTodayWorkout.setOnClickListener {
-            nav?.openFragment(WorkoutFragment.newInstance(currentProgramId, currentProgramName))
+            findNavController().navigate(
+                R.id.action_open_workout,
+                bundleOf("programId" to currentProgramId, "programName" to currentProgramName)
+            )
         }
 
         binding.btnOpenPrograms.setOnClickListener {
@@ -96,11 +93,11 @@ class HomeFragment : Fragment() {
         }
 
         binding.btnQuickScanFood.setOnClickListener {
-            nav?.openFragment(ScanFoodFragment())
+            findNavController().navigate(R.id.action_open_scan_food)
         }
 
         binding.btnQuickAddFood.setOnClickListener {
-            nav?.openFragment(AddFoodManualFragment())
+            findNavController().navigate(R.id.action_open_add_food_manual)
         }
 
         binding.btnWater250.setOnClickListener {
@@ -124,17 +121,17 @@ class HomeFragment : Fragment() {
         }
 
         binding.prPulseCard.setOnClickListener {
-            nav?.openFragment(PRDashboardFragment())
+            findNavController().navigate(R.id.action_open_pr_dashboard)
         }
 
         binding.totalWorkoutsCard.setOnClickListener {
             nav?.selectTab(R.id.progress)
         }
 
-        binding.btnTilePRs.setOnClickListener { nav?.openFragment(PRDashboardFragment()) }
-        binding.btnTilePeriodization.setOnClickListener { nav?.openFragment(PeriodizationFragment()) }
-        binding.btnTileBody.setOnClickListener { nav?.openFragment(BodyMeasurementFragment()) }
-        binding.btnTilePhotos.setOnClickListener { nav?.openFragment(ProgressPhotoFragment()) }
+        binding.btnTilePRs.setOnClickListener { findNavController().navigate(R.id.action_open_pr_dashboard) }
+        binding.btnTilePeriodization.setOnClickListener { findNavController().navigate(R.id.action_open_periodization) }
+        binding.btnTileBody.setOnClickListener { findNavController().navigate(R.id.action_open_body_measurement) }
+        binding.btnTilePhotos.setOnClickListener { findNavController().navigate(R.id.action_open_progress_photo) }
     }
 
     private fun observeViewModelData() {

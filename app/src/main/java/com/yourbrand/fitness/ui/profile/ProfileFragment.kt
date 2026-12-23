@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.profile
 
+import androidx.navigation.fragment.findNavController
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,9 +14,6 @@ import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.User
 import com.yourbrand.fitness.databinding.FragmentProfileBinding
 import com.yourbrand.fitness.di.ViewModelFactory
-import com.yourbrand.fitness.ui.community.CommunityFragment
-import com.yourbrand.fitness.ui.periodization.PeriodizationFragment
-import com.yourbrand.fitness.ui.prdashboard.PRDashboardFragment
 
 class ProfileFragment : Fragment() {
 
@@ -63,19 +61,19 @@ class ProfileFragment : Fragment() {
         val nav = activity as? MainActivity
 
         binding.btnEditProfile.setOnClickListener {
-            nav?.openFragment(EditProfileFragment())
+            findNavController().navigate(R.id.action_open_edit_profile)
         }
 
         binding.btnOpenCommunity.setOnClickListener {
-            nav?.openFragment(CommunityFragment())
+            findNavController().navigate(R.id.action_open_community)
         }
 
         binding.btnOpenPeriodization.setOnClickListener {
-            nav?.openFragment(PeriodizationFragment())
+            findNavController().navigate(R.id.action_open_periodization)
         }
 
         binding.btnOpenPRDashboard.setOnClickListener {
-            nav?.openFragment(PRDashboardFragment())
+            findNavController().navigate(R.id.action_open_pr_dashboard)
         }
 
         binding.switchDarkMode.isChecked = MainActivity.isDarkModeEnabled(requireContext())

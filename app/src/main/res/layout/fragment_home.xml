@@ -64,7 +64,7 @@
                 <ImageView
                     android:layout_width="@dimen/icon_size_sm"
                     android:layout_height="@dimen/icon_size_sm"
-                    android:src="@drawable/ic_fire_24"
+                    android:contentDescription="@string/content_desc_fire" android:src="@drawable/ic_fire_24"
                     app:tint="@color/warning" />
 
                 <TextView
@@ -390,7 +390,7 @@
                         <ImageView
                             android:layout_width="@dimen/icon_size_sm"
                             android:layout_height="@dimen/icon_size_sm"
-                            android:src="@drawable/ic_water_drop_24"
+                            android:contentDescription="@string/content_desc_water" android:src="@drawable/ic_water_drop_24"
                             app:tint="@color/watercolor" />
 
                         <TextView

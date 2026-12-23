@@ -89,7 +89,7 @@
                     android:layout_width="@dimen/icon_3xl"
                     android:layout_height="@dimen/icon_3xl"
                     android:src="@drawable/ic_group_24"
-                    android:tint="@color/nr_on_surface_variant"
+                    app:tint="@color/nr_on_surface_variant"
                     android:contentDescription="@string/no_pods" />
 
                 <com.google.android.material.textview.MaterialTextView

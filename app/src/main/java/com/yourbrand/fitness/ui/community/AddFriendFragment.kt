@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.community
 
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.os.Bundle
@@ -50,7 +51,7 @@ class AddFriendFragment : Fragment() {
     private fun setupClickListeners() {
         // Close button
         binding.toolbarAddFriend.setNavigationOnClickListener {
-            parentFragmentManager.popBackStack()
+            findNavController().popBackStack()
         }
 
         // Search button

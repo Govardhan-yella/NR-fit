@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.programs
 
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,13 +11,10 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.yourbrand.fitness.FitnessApplication
-import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.WorkoutProgram
 import com.yourbrand.fitness.databinding.FragmentProgramListBinding
 import com.yourbrand.fitness.di.ViewModelFactory
-import com.yourbrand.fitness.ui.periodization.PeriodizationFragment
-import com.yourbrand.fitness.ui.workout.WorkoutFragment
 
 class ProgramListFragment : Fragment() {
 
@@ -53,7 +52,7 @@ class ProgramListFragment : Fragment() {
         setupSwipeToRefresh()
 
         binding.cardPeriodizationBanner.setOnClickListener {
-            (activity as? MainActivity)?.openFragment(PeriodizationFragment())
+            findNavController().navigate(R.id.action_open_periodization)
         }
 
         viewModel.programs.observe(viewLifecycleOwner) { programs ->
@@ -105,8 +104,9 @@ class ProgramListFragment : Fragment() {
 
     private fun setupRecyclerView() {
         adapter = ProgramAdapter { program ->
-            (activity as? MainActivity)?.openFragment(
-                WorkoutFragment.newInstance(program.id, program.name)
+            findNavController().navigate(
+                R.id.action_open_workout,
+                bundleOf("programId" to program.id, "programName" to program.name)
             )
         }
         binding.recyclerView.layoutManager = LinearLayoutManager(context)

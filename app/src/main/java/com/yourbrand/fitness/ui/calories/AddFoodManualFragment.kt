@@ -1,5 +1,6 @@
 package com.yourbrand.fitness.ui.calories
 
+import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
 import android.os.Bundle
@@ -102,7 +103,7 @@ class AddFoodManualFragment : Fragment() {
                 )
 
                 showUndo("${itemToUse.name} logged") { result.undo() }
-                parentFragmentManager.popBackStack()
+                findNavController().popBackStack()
             } catch (e: java.sql.SQLException) {
                 Toast.makeText(requireContext(), "Database error: ${e.message}", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {

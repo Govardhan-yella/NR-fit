@@ -47,3 +47,7 @@ yarn-error.log*
 .Trashes
 ehthumbs.db
 Thumbs.db
+# Local scratch helper files
+GIT_COMMANDS_TO_RUN.sh
+commit_message.txt
+git_commit.py

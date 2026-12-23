@@ -128,62 +128,91 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingHorizontal="@dimen/spacing_xs"
             android:paddingVertical="@dimen/spacing_xs">
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFlashToggle"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                android:layout_marginEnd="4dp"
                 android:layout_weight="1"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:maxLines="1"
+                android:minHeight="@dimen/btn_height_lg"
+                android:minWidth="0dp"
+                android:paddingHorizontal="6dp"
                 android:text="Flash"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_flash_off_24"
                 app:iconGravity="textStart"
-                app:iconSize="@dimen/icon_size_sm" />
+                app:iconPadding="4dp"
+                app:iconSize="16dp" />
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGallery"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:maxLines="1"
+                android:minHeight="@dimen/btn_height_lg"
+                android:minWidth="0dp"
+                android:paddingHorizontal="6dp"
                 android:text="Gallery"
+                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_photo_library_24"
                 app:iconGravity="textStart"
-                app:iconSize="@dimen/icon_size_sm" />
+                app:iconPadding="4dp"
+                app:iconSize="16dp" />
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnManualBarcode"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:maxLines="1"
+                android:minHeight="@dimen/btn_height_lg"
+                android:minWidth="0dp"
+                android:paddingHorizontal="6dp"
                 android:text="Code"
-                app:icon="@drawable/ic_edit_24"
+                android:textSize="@dimen/text_size_xs"
+                app:icon="@drawable/ic_keyboard_24"
                 app:iconGravity="textStart"
-                app:iconSize="@dimen/icon_size_sm" />
+                app:iconPadding="4dp"
+                app:iconSize="16dp" />
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSearchFood"
                 style="@style/Widget.NRfit.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
+                android:layout_marginStart="4dp"
                 android:layout_weight="1"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:maxLines="1"
+                android:minHeight="@dimen/btn_height_lg"
+                android:minWidth="0dp"
+                android:paddingHorizontal="6dp"
                 android:text="Search"
-                app:icon="@drawable/ic_manage_search_24"
+                android:textSize="@dimen/text_size_xs"
+                app:icon="@drawable/ic_search_24"
                 app:iconGravity="textStart"
-                app:iconSize="@dimen/icon_size_sm" />
+                app:iconPadding="4dp"
+                app:iconSize="16dp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

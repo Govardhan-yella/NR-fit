@@ -22,6 +22,7 @@ import com.yourbrand.fitness.data.repository.FriendActivityDao
 import com.yourbrand.fitness.data.repository.PodDao
 import com.yourbrand.fitness.databinding.FragmentCommunityBinding
 import com.yourbrand.fitness.util.formatDate
+import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
 class CommunityFragment : Fragment() {
@@ -130,7 +131,7 @@ class CommunityFeedFragment : Fragment() {
 class FriendsFragment : Fragment() {
     private lateinit var communityUserDao: CommunityUserDao
     private lateinit var friendshipDao: FriendshipDao
-    private val friendsAdapter = FriendsAdapter(emptyList(), emptyList()) { }
+    private lateinit var friendsAdapter: FriendsAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val database = AppDatabase.getInstance(requireContext())
@@ -142,6 +143,13 @@ class FriendsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        friendsAdapter = FriendsAdapter(
+            friends = emptyList(),
+            pending = emptyList(),
+            onClick = { },
+            onAccept = { request -> respondToRequest(request, accept = true) },
+            onDecline = { request -> respondToRequest(request, accept = false) }
+        )
         view.findViewById<RecyclerView>(R.id.friendsRecycler).apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = friendsAdapter
@@ -159,6 +167,35 @@ class FriendsFragment : Fragment() {
                     if (friends.isEmpty() && pending.isEmpty()) View.VISIBLE else View.GONE
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error loading friends: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun respondToRequest(request: com.yourbrand.fitness.data.model.Friendship, accept: Boolean) {
+        lifecycleScope.launch {
+            try {
+                val reverse = friendshipDao.getFriendship(request.friendId, request.userId)
+                if (accept) {
+                    val accepted = request.copy(status = "accepted")
+                    friendshipDao.updateFriendship(accepted)
+                    reverse?.let { friendshipDao.updateFriendship(it.copy(status = "accepted")) }
+                    showUndo("Friend request accepted") {
+                        friendshipDao.updateFriendship(request)
+                        reverse?.let { friendshipDao.updateFriendship(it) }
+                        loadFriends()
+                    }
+                } else {
+                    friendshipDao.deleteFriendship(request)
+                    reverse?.let { friendshipDao.deleteFriendship(it) }
+                    showUndo("Friend request declined") {
+                        friendshipDao.insertFriendship(request)
+                        reverse?.let { friendshipDao.insertFriendship(it) }
+                        loadFriends()
+                    }
+                }
+                loadFriends()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Could not update request: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -306,7 +343,9 @@ class FeedAdapter(private var items: List<com.yourbrand.fitness.data.model.Frien
 class FriendsAdapter(
     private var friends: List<CommunityUser>,
     private var pending: List<com.yourbrand.fitness.data.model.Friendship>,
-    private val onClick: (CommunityUser) -> Unit
+    private val onClick: (CommunityUser) -> Unit,
+    private val onAccept: (com.yourbrand.fitness.data.model.Friendship) -> Unit,
+    private val onDecline: (com.yourbrand.fitness.data.model.Friendship) -> Unit
 ) : androidx.recyclerview.widget.RecyclerView.Adapter<FriendsAdapter.ViewHolder>() {
 
     fun updateData(newFriends: List<CommunityUser>, newPending: List<com.yourbrand.fitness.data.model.Friendship>) {
@@ -329,8 +368,8 @@ class FriendsAdapter(
                 tvFriendName.text = request.friendId
                 tvFriendStats.text = "Wants to be your friend"
                 pendingActions.visibility = View.VISIBLE
-                btnAccept.setOnClickListener { /* TODO: accept request */ }
-                btnDecline.setOnClickListener { /* TODO: decline request */ }
+                btnAccept.setOnClickListener { onAccept(request) }
+                btnDecline.setOnClickListener { onDecline(request) }
             } else {
                 val friend = friends[position - pending.size]
                 tvFriendName.text = friend.name

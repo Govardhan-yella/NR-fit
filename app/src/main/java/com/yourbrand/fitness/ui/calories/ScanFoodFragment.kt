@@ -521,13 +521,20 @@ class ScanFoodFragment : Fragment() {
     }
 
     private fun toggleFlash() {
+        val camera = boundCamera ?: return
+        if (!camera.cameraInfo.hasFlashUnit()) {
+            Toast.makeText(requireContext(), "Flash not available on this device", Toast.LENGTH_SHORT).show()
+            return
+        }
         isFlashOn = !isFlashOn
+        binding.btnFlashToggle.text = "Flash"
         binding.btnFlashToggle.icon = ContextCompat.getDrawable(
             requireContext(),
             if (isFlashOn) R.drawable.ic_flash_on_24 else R.drawable.ic_flash_off_24
         )
+        binding.btnFlashToggle.alpha = if (isFlashOn) 1f else 0.9f
         cameraExecutor.execute {
-            boundCamera?.cameraControl?.enableTorch(isFlashOn)
+            camera.cameraControl.enableTorch(isFlashOn)
         }
     }
 

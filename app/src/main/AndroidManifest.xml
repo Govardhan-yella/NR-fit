@@ -41,6 +41,56 @@
             </intent-filter>
         </activity>
 
+        <receiver
+            android:name=".appwidget.QuickWaterWidgetProvider"
+            android:exported="false"
+            android:label="NRfit Hydration">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.yourbrand.fitness.widget.ADD_WATER_250" />
+                <action android:name="com.yourbrand.fitness.widget.ADD_WATER_500" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_water_info" />
+        </receiver>
+
+        <receiver
+            android:name=".appwidget.NutritionOverviewWidgetProvider"
+            android:exported="false"
+            android:label="NRfit Nutrition">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_nutrition_overview_info" />
+        </receiver>
+
+        <receiver
+            android:name=".appwidget.ActiveWorkoutWidgetProvider"
+            android:exported="false"
+            android:label="NRfit Active Workout">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_active_workout_info" />
+        </receiver>
+
+        <receiver
+            android:name=".appwidget.WorkoutStarterWidgetProvider"
+            android:exported="false"
+            android:label="NRfit Start Workout">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_workout_starter_info" />
+        </receiver>
+
     </application>
 
 </manifest>

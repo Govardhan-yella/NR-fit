@@ -75,7 +75,7 @@ class ProfileFragment : Fragment() {
 
         binding.switchDarkMode.isChecked = MainActivity.isDarkModeEnabled(requireContext())
         binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
-            MainActivity.setDarkMode(requireContext(), isChecked)
+            MainActivity.setDarkModeEnabled(requireContext(), isChecked)
         }
     }
 

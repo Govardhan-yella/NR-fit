@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.snackbar.BaseTransientBottomBar
 import com.google.android.material.snackbar.Snackbar
 import com.yourbrand.fitness.R
+import com.yourbrand.fitness.appwidget.WidgetRefresh
 import com.yourbrand.fitness.data.model.DailyIntake
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
@@ -30,8 +31,12 @@ object UndoFeedback {
         @BaseTransientBottomBar.Duration duration: Int = Snackbar.LENGTH_LONG
     ) {
         val context = view.context
+        WidgetRefresh.refreshAll(context.applicationContext)
         val snackbar = Snackbar.make(view, message, duration)
-        snackbar.setAction("UNDO") { onUndo() }
+        snackbar.setAction("UNDO") {
+            onUndo()
+            WidgetRefresh.refreshAll(context.applicationContext)
+        }
         snackbar.setActionTextColor(ContextCompat.getColor(context, R.color.nr_primary))
         snackbar.setBackgroundTint(ContextCompat.getColor(context, R.color.nr_on_surface))
         snackbar.setTextColor(ContextCompat.getColor(context, R.color.nr_surface))

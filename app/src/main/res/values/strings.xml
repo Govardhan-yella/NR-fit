@@ -409,4 +409,8 @@
     <string name="finish_session">Finish Session</string>
     <string name="no_exercises_found">No exercises found</string>
     <string name="no_workout_history">No workout history</string>
+    <string name="widget_quick_water_description">Log water quickly from your home screen.</string>
+    <string name="widget_nutrition_overview_description">See today\'s calories and macros at a glance.</string>
+    <string name="widget_active_workout_description">Track your active workout session.</string>
+    <string name="widget_workout_starter_description">Start a workout from your home screen.</string>
 </resources>

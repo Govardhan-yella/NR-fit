@@ -1,6 +1,7 @@
 package com.yourbrand.fitness
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
@@ -18,6 +19,34 @@ import com.yourbrand.fitness.ui.workout.WorkoutFragment
 import com.yourbrand.fitness.ui.workout.WorkoutSessionState
 
 class MainActivity : AppCompatActivity() {
+
+    companion object {
+        const val EXTRA_OPEN_TAB = "extra_open_tab"
+        private const val PREFS_THEME = "nrfit_theme_prefs"
+        private const val KEY_DARK_MODE = "dark_mode"
+        private const val PREFS_NAV = "nrfit_nav_prefs"
+        private const val KEY_LAST_TAB = "last_tab_id"
+
+        fun isDarkModeEnabled(context: Context): Boolean {
+            return context.getSharedPreferences(PREFS_THEME, Context.MODE_PRIVATE)
+                .getBoolean(KEY_DARK_MODE, true)
+        }
+
+        fun setDarkModeEnabled(context: Context, enabled: Boolean) {
+            context.getSharedPreferences(PREFS_THEME, Context.MODE_PRIVATE)
+                .edit().putBoolean(KEY_DARK_MODE, enabled).apply()
+            AppCompatDelegate.setDefaultNightMode(
+                if (enabled) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+            )
+        }
+
+        private fun applySavedTheme(context: Context) {
+            val enabled = isDarkModeEnabled(context)
+            AppCompatDelegate.setDefaultNightMode(
+                if (enabled) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+            )
+        }
+    }
 
     private lateinit var binding: ActivityMainBinding
 
@@ -60,6 +89,8 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
+        handleOpenTabIntent(intent)
+
         binding.liveWorkoutPill.setOnClickListener {
             val active = WorkoutSessionState.status.value ?: return@setOnClickListener
             if (active.isActive) {
@@ -100,6 +131,19 @@ class MainActivity : AppCompatActivity() {
         replaceFragment(fragment, addToBackStack)
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleOpenTabIntent(intent)
+    }
+
+    private fun handleOpenTabIntent(intent: Intent?) {
+        val tabId = intent?.getIntExtra(EXTRA_OPEN_TAB, 0) ?: 0
+        if (tabId != 0) {
+            binding.bottomNav.selectedItemId = tabId
+        }
+    }
+
     fun selectTab(menuItemId: Int) {
         binding.bottomNav.selectedItemId = menuItemId
     }
@@ -122,32 +166,4 @@ class MainActivity : AppCompatActivity() {
         else -> HomeFragment()
     }
 
-    companion object {
-        private const val PREFS_THEME = "nrfit_theme_prefs"
-        private const val KEY_DARK_MODE = "dark_mode_enabled"
-        private const val PREFS_NAV = "nrfit_nav_prefs"
-        private const val KEY_LAST_TAB = "last_selected_tab_id"
-
-        fun isDarkModeEnabled(context: Context): Boolean {
-            return context.getSharedPreferences(PREFS_THEME, Context.MODE_PRIVATE)
-                .getBoolean(KEY_DARK_MODE, true) // Default to STNDRD-inspired Obsidian Dark
-        }
-
-        fun setDarkMode(context: Context, enabled: Boolean) {
-            context.getSharedPreferences(PREFS_THEME, Context.MODE_PRIVATE)
-                .edit()
-                .putBoolean(KEY_DARK_MODE, enabled)
-                .apply()
-            AppCompatDelegate.setDefaultNightMode(
-                if (enabled) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
-            )
-        }
-
-        fun applySavedTheme(context: Context) {
-            val enabled = isDarkModeEnabled(context)
-            AppCompatDelegate.setDefaultNightMode(
-                if (enabled) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
-            )
-        }
-    }
 }

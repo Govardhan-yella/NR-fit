@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
+import com.yourbrand.fitness.appwidget.WidgetRefresh
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentHomeBinding
@@ -105,14 +106,16 @@ class HomeFragment : Fragment() {
         binding.btnWater250.setOnClickListener {
             lifecycleScope.launch {
                 val undo = viewModel.addWater(250f)
-                showUndo("+250 ml logged", undo)
+                showUndo("+250 ml logged") { undo(); refreshWidgets() }
+                refreshWidgets()
             }
         }
 
         binding.btnWater500.setOnClickListener {
             lifecycleScope.launch {
                 val undo = viewModel.addWater(500f)
-                showUndo("+500 ml logged", undo)
+                showUndo("+500 ml logged") { undo(); refreshWidgets() }
+                refreshWidgets()
             }
         }
 
@@ -227,6 +230,10 @@ class HomeFragment : Fragment() {
             }
             .setNegativeButton("Cancel", null)
             .show()
+    }
+
+    private fun refreshWidgets() {
+        context?.applicationContext?.let { WidgetRefresh.refreshAll(it) }
     }
 
     override fun onDestroyView() {

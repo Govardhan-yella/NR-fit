@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
+import com.yourbrand.fitness.appwidget.WidgetRefresh
 import com.yourbrand.fitness.data.model.DailyIntake
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
@@ -301,11 +302,13 @@ class CaloriesFragment : Fragment() {
                 repository.deleteFoodLog(foodLog)
                 loadFoodLog()
                 loadDailyData()
+                refreshWidgets()
                 showUndo("Food deleted") {
                     repository.insertFoodLog(foodLog)
                     UndoFeedback.restoreIntake(repository, previousIntake)
                     loadFoodLog()
                     loadDailyData()
+                    refreshWidgets()
                 }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error deleting food: ${e.message}", Toast.LENGTH_SHORT).show()
@@ -407,11 +410,13 @@ class CaloriesFragment : Fragment() {
                 val updated = repository.addWaterToTodayIntake(-waterLog.amountMl)
                 setupCaloriesUI(updated)
                 loadWaterLogs()
+                refreshWidgets()
                 showUndo("Water entry deleted") {
                     repository.restoreWaterLog(waterLog)
                     UndoFeedback.restoreIntake(repository, previousIntake)
                     setupCaloriesUI(repository.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp()) ?: updated)
                     loadWaterLogs()
+                    refreshWidgets()
                 }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error deleting water: ${e.message}", Toast.LENGTH_SHORT).show()
@@ -424,13 +429,19 @@ class CaloriesFragment : Fragment() {
             val (updated, log) = repository.logWater(deltaMl)
             setupCaloriesUI(updated)
             loadWaterLogs()
+            refreshWidgets()
             showUndo("+${deltaMl.toInt()} ml logged") {
                 repository.deleteWaterLog(log)
                 val reverted = repository.addWaterToTodayIntake(-deltaMl)
                 setupCaloriesUI(reverted)
                 loadWaterLogs()
+                refreshWidgets()
             }
         }
+    }
+
+    private fun refreshWidgets() {
+        context?.applicationContext?.let { WidgetRefresh.refreshAll(it) }
     }
 
     override fun onDestroyView() {

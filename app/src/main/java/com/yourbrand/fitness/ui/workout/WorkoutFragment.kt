@@ -17,6 +17,7 @@ import com.yourbrand.fitness.data.model.WorkoutLog
 import com.yourbrand.fitness.data.repository.AppDatabase
 import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentWorkoutBinding
+import com.yourbrand.fitness.appwidget.WidgetRefresh
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -118,6 +119,7 @@ class WorkoutFragment : Fragment() {
         binding.buttonPause.setOnClickListener {
             isPaused = !isPaused
             WorkoutSessionState.setPaused(isPaused)
+            context?.applicationContext?.let { WidgetRefresh.refreshAll(it) }
             binding.buttonPause.text = if (isPaused) "Resume" else "Pause"
         }
 
@@ -128,6 +130,7 @@ class WorkoutFragment : Fragment() {
         binding.btnRestPlus15.setOnClickListener {
             val newTime = (if (restRemainingSeconds > 0) restRemainingSeconds else 90) + 15
             startRestTimer(newTime)
+            context?.applicationContext?.let { WidgetRefresh.refreshAll(it) }
         }
 
         binding.btnRestSkip.setOnClickListener {
@@ -231,6 +234,7 @@ class WorkoutFragment : Fragment() {
     private fun finishSession() {
         restTimer?.cancel()
         WorkoutSessionState.finish()
+        context?.applicationContext?.let { WidgetRefresh.refreshAll(it) }
         Toast.makeText(
             requireContext(),
             "Session saved ($setsLoggedInSession sets logged)",

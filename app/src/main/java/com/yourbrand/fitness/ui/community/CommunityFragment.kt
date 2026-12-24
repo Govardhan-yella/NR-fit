@@ -64,6 +64,42 @@ class CommunityFragment : Fragment() {
         binding.fabAddFriend.setOnClickListener {
             findNavController().navigate(R.id.action_open_add_friend)
         }
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.action_search -> {
+                    findNavController().navigate(R.id.action_open_add_friend)
+                    true
+                }
+                R.id.action_notifications -> {
+                    showNotifications()
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun showNotifications() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val repo = FitnessApplication.repository(requireContext())
+                val requests = repo.getIncomingFriendRequests(DEFAULT_USER_ID)
+                val messages = requests.map { request ->
+                    val name = repo.getUser(request.userId)?.name ?: request.userId
+                    "$name sent you a friend request"
+                }
+                com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Notifications")
+                    .setItems(
+                        if (messages.isEmpty()) arrayOf("You're all caught up") else messages.toTypedArray(),
+                        null
+                    )
+                    .setPositiveButton("OK", null)
+                    .show()
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Could not load notifications", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     override fun onDestroyView() {

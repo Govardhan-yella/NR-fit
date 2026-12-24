@@ -9,11 +9,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import androidx.navigation.ui.NavigationUiSaveStateControl
 import androidx.navigation.ui.NavigationUI
 import androidx.navigation.fragment.NavHostFragment
 import com.yourbrand.fitness.databinding.ActivityMainBinding
 import com.yourbrand.fitness.ui.workout.WorkoutSessionState
 
+@OptIn(NavigationUiSaveStateControl::class)
 class MainActivity : AppCompatActivity() {
 
     companion object {
@@ -62,7 +64,8 @@ class MainActivity : AppCompatActivity() {
 
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.frame_container) as NavHostFragment
         navController = navHostFragment.navController
-        NavigationUI.setupWithNavController(binding.bottomNav, navController)
+        // Tab switches land on the tab root instead of restoring a saved sub-screen stack.
+        NavigationUI.setupWithNavController(binding.bottomNav, navController, false)
 
         // Re-assert explicit NRfit tint selector after NavigationUI wires the listener.
         binding.bottomNav.itemIconTintList = ContextCompat.getColorStateList(this, R.color.bottom_nav_item_icon_tint)
@@ -116,11 +119,8 @@ class MainActivity : AppCompatActivity() {
 
     fun selectTab(menuItemId: Int) {
         val item = binding.bottomNav.menu.findItem(menuItemId) ?: return
-        if (binding.bottomNav.selectedItemId == menuItemId) {
-            NavigationUI.onNavDestinationSelected(item, navController)
-        } else {
-            binding.bottomNav.selectedItemId = menuItemId
-        }
+        NavigationUI.onNavDestinationSelected(item, navController, false)
+        binding.bottomNav.selectedItemId = menuItemId
     }
 
     private fun updateLiveWorkoutPill() {

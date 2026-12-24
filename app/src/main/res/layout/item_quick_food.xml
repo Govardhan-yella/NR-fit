@@ -55,9 +55,10 @@
             android:autoSizeMaxTextSize="@dimen/text_sm"
             android:autoSizeStepGranularity="1sp"
             android:layout_marginTop="@dimen/spacing_xxs"
+            android:layout_marginEnd="@dimen/spacing_sm"
             app:layout_constraintTop_toBottomOf="@id/tvQuickFoodName"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/btnQuickAdd"/>
+            app:layout_constraintEnd_toStartOf="@id/tilQuickQuantity" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilQuickQuantity"

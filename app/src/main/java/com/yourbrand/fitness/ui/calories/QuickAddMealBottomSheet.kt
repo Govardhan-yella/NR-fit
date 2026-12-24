@@ -79,6 +79,7 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun setupQuickFoodList() {
+        binding.recyclerQuickFoods.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext())
         binding.recyclerQuickFoods.adapter = QuickFoodAdapter(quickFoods) { food, quantity ->
             addQuickFood(food, quantity)
         }

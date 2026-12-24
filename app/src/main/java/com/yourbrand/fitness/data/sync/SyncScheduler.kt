@@ -38,7 +38,9 @@ object SyncScheduler {
         val request = OneTimeWorkRequestBuilder<SyncWorker>()
             .setConstraints(constraints)
             .build()
+        // REPLACE ensures changes made while a previous sync is running still get drained;
+        // syncOnce() is idempotent because it snapshots the full current database.
         WorkManager.getInstance(context)
-            .enqueueUniqueWork(IMMEDIATE_SYNC, ExistingWorkPolicy.KEEP, request)
+            .enqueueUniqueWork(IMMEDIATE_SYNC, ExistingWorkPolicy.REPLACE, request)
     }
 }

@@ -8,9 +8,6 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 @Database(
     entities = [
@@ -175,27 +172,32 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATIONS: Array<Migration> = arrayOf(
+            MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4,
+            MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7
+        )
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                INSTANCE ?: buildDatabase(context).also { INSTANCE = it }
+                INSTANCE ?: openDatabase(context, "nrfit_database").also { INSTANCE = it }
             }
         }
 
-        private fun buildDatabase(context: Context) = Room.databaseBuilder(
+        /** Opens a named database with all app migrations; used by instrumented migration tests. */
+        fun openDatabase(context: Context, name: String): AppDatabase = Room.databaseBuilder(
             context.applicationContext,
             AppDatabase::class.java,
-            "nrfit_database"
+            name
         )
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+            .addMigrations(*MIGRATIONS)
             .addCallback(SeedDataCallback)
             .build()
 
         private object SeedDataCallback : RoomDatabase.Callback() {
-            override fun onCreate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+            override fun onCreate(db: SupportSQLiteDatabase) {
                 super.onCreate(db)
-                CoroutineScope(Dispatchers.IO).launch {
-                    SeedData.populateDatabase(db)
-                }
+                // Seed inside Room's creation transaction so no work outlives the DB handle.
+                SeedData.populateDatabase(db)
             }
         }
     }

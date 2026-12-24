@@ -17,8 +17,10 @@ import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.PeriodizationType
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.data.model.ProgramPhaseEntity
 import com.yourbrand.fitness.data.model.WorkoutProgram
 import com.yourbrand.fitness.databinding.FragmentPeriodizationBinding
@@ -28,7 +30,9 @@ class PeriodizationFragment : Fragment() {
 
     private var _binding: FragmentPeriodizationBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: PeriodizationViewModel by viewModels()
+    private val viewModel: PeriodizationViewModel by viewModels {
+        ViewModelFactory { PeriodizationViewModel(FitnessApplication.repository(requireContext())) }
+    }
 
     private var currentProgram: WorkoutProgram? = null
     private var currentPhase: ProgramPhaseEntity? = null

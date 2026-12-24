@@ -58,8 +58,6 @@ class ProfileFragment : Fragment() {
         }
         viewModel.loadUser()
 
-        val nav = activity as? MainActivity
-
         binding.btnEditProfile.setOnClickListener {
             findNavController().navigate(R.id.action_open_edit_profile)
         }

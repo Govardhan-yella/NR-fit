@@ -14,7 +14,7 @@ class FitnessApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         MainActivity.applySavedTheme(this)
-        LocalChangeObserver(this, container.database).register(container.database)
+        LocalChangeObserver(this, container.database).register()
         SyncScheduler.ensurePeriodic(this)
     }
 

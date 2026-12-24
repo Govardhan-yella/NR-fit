@@ -24,8 +24,10 @@ import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.databinding.FragmentPrDashboardBinding
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.formatDate
 import kotlinx.coroutines.launch
 
@@ -33,7 +35,9 @@ class PRDashboardFragment : Fragment() {
 
     private var _binding: FragmentPrDashboardBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: PRDashboardViewModel by viewModels()
+    private val viewModel: PRDashboardViewModel by viewModels {
+        ViewModelFactory { PRDashboardViewModel(FitnessApplication.repository(requireContext())) }
+    }
 
     private val prAdapter = PRAdapter()
     private var selectedMuscleGroup: String? = null

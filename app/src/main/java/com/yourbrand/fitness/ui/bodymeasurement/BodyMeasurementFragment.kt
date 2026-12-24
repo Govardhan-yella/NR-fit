@@ -29,8 +29,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
 import com.google.android.material.button.MaterialButton
+import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.BodyMeasurement
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.databinding.FragmentBodyMeasurementBinding
 import com.yourbrand.fitness.util.formatDate
 import com.yourbrand.fitness.util.showUndo
@@ -40,7 +42,9 @@ class BodyMeasurementFragment : Fragment() {
 
     private var _binding: FragmentBodyMeasurementBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: BodyMeasurementViewModel by viewModels()
+    private val viewModel: BodyMeasurementViewModel by viewModels {
+        ViewModelFactory { BodyMeasurementViewModel(FitnessApplication.repository(requireContext())) }
+    }
 
     private val circumferenceAdapter = CircumferenceAdapter { measurement ->
         viewModel.deleteMeasurement(measurement.id)

@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
  */
 class LocalChangeObserver(
     context: Context,
-    database: RoomDatabase
+    private val database: RoomDatabase
 ) : InvalidationTracker.Observer(SyncManager.OBSERVED_TABLES) {
 
     private val appContext = context.applicationContext
@@ -31,7 +31,7 @@ class LocalChangeObserver(
         }
     }
 
-    fun register(database: RoomDatabase) {
+    fun register() {
         database.invalidationTracker.addObserver(this)
     }
 }

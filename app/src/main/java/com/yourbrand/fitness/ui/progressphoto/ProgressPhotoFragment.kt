@@ -25,9 +25,11 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textview.MaterialTextView
+import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.ProgressPhoto
 import com.yourbrand.fitness.databinding.FragmentProgressPhotoBinding
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.formatDate
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
@@ -36,7 +38,9 @@ class ProgressPhotoFragment : Fragment() {
 
     private var _binding: FragmentProgressPhotoBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: ProgressPhotoViewModel by viewModels()
+    private val viewModel: ProgressPhotoViewModel by viewModels {
+        ViewModelFactory { ProgressPhotoViewModel(FitnessApplication.repository(requireContext())) }
+    }
 
     private val photoAdapter = ProgressPhotoAdapter { photo ->
         viewModel.deletePhoto(photo.id)

@@ -332,11 +332,9 @@ class CaloriesFragment : Fragment() {
             QuickAddMealBottomSheet().show(childFragmentManager, "quick_add_meal")
         }
         binding.btnCameraScan.setOnClickListener {
-            val nav = activity as? MainActivity
             findNavController().navigate(R.id.action_open_scan_food)
         }
         binding.btnAiMealSnap.setOnClickListener {
-            val nav = activity as? MainActivity
             findNavController().navigate(R.id.action_open_ai_meal_snap)
         }
         binding.btnQuickWater250.setOnClickListener { logWater(250f) }

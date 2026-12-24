@@ -304,13 +304,13 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-        <!-- Child Hub Container for PRs, Body Measurements, and Progress Photos -->
-            <FrameLayout
-                android:id="@+id/progressChildContainer"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:visibility="gone" />
         </LinearLayout>
+
+        <!-- Child Hub Container for PRs, Body Measurements, and Progress Photos -->
+        <FrameLayout
+            android:id="@+id/progressChildContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

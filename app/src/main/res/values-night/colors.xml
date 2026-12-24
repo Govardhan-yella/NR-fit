@@ -37,14 +37,14 @@
     <!-- Macro & Hydration indicators — muted, earthy -->
     <color name="proteincolor">#FFFBBF24</color>
     <color name="proteincolor_dark">#FFF59E0B</color>
-    <color name="carbscolor">#FFF472B6</color>
-    <color name="carbscolor_dark">#FFE879F9</color>
-    <color name="fatcolor">#FFA78BFA</color>
-    <color name="fatcolor_dark">#FF8B5CF6</color>
+    <color name="carbscolor">#FFD18A6B</color>
+    <color name="carbscolor_dark">#FFBE7354</color>
+    <color name="fatcolor">#FF96A07A</color>
+    <color name="fatcolor_dark">#FF7C8464</color>
     <color name="caloriescolor">#FFFAFAFA</color>
     <color name="caloriescolor_dark">#FFF5F5F4</color>
-    <color name="watercolor">#FF67E8F9</color>
-    <color name="watercolor_dark">#FF22D3EE</color>
+    <color name="watercolor">#FF76A8BB</color>
+    <color name="watercolor_dark">#FF5B8FA3</color>
 
     <!-- Difficulty & Accent chips -->
     <color name="green_200">#FFBBF7D0</color>

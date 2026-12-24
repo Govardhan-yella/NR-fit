@@ -8,14 +8,6 @@
     android:paddingBottom="@dimen/spacing_md"
     android:background="@color/nr_surface">
 
-    <com.google.android.material.textview.MaterialTextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/add_custom_food"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall"
-        android:textColor="@color/nr_on_surface"
-        android:layout_marginBottom="@dimen/spacing_md"/>
-
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

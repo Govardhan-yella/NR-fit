@@ -26,6 +26,7 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
         ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
     }
     private var selectedMealType = FoodLog.MEAL_SNACK
+    private var customFoodDialog: androidx.appcompat.app.AlertDialog? = null
     private val quickFoods = listOf(
         QuickFood("Banana", 105f, 1.3f, 27f, 0.4f, 1f, "medium"),
         QuickFood("Apple", 95f, 0.5f, 25f, 0.3f, 1f, "medium"),
@@ -146,24 +147,25 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
         etQuantity.setText("100")
         etUnit.setText("g")
 
-        com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+        view.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnSave).setOnClickListener {
+            val name = etName.text.toString().trim()
+            val calories = etCalories.text.toString().toFloatOrNull() ?: 0f
+            val protein = etProtein.text.toString().toFloatOrNull() ?: 0f
+            val carbs = etCarbs.text.toString().toFloatOrNull() ?: 0f
+            val fat = etFat.text.toString().toFloatOrNull() ?: 0f
+            val quantity = etQuantity.text.toString().toFloatOrNull() ?: 100f
+            val unit = etUnit.text.toString().trim().takeIf { it.isNotBlank() } ?: "g"
+
+            if (name.isNotEmpty() && calories > 0) {
+                addCustomFood(name, calories, protein, carbs, fat, quantity, unit)
+            } else {
+                Toast.makeText(requireContext(), "Name and calories required", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        customFoodDialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
             .setTitle("Custom Food Entry")
             .setView(view)
-            .setPositiveButton("Add") { _, _ ->
-                val name = etName.text.toString().trim()
-                val calories = etCalories.text.toString().toFloatOrNull() ?: 0f
-                val protein = etProtein.text.toString().toFloatOrNull() ?: 0f
-                val carbs = etCarbs.text.toString().toFloatOrNull() ?: 0f
-                val fat = etFat.text.toString().toFloatOrNull() ?: 0f
-                val quantity = etQuantity.text.toString().toFloatOrNull() ?: 100f
-                val unit = etUnit.text.toString().trim().takeIf { it.isNotBlank() } ?: "g"
-
-                if (name.isNotEmpty() && calories > 0) {
-                    addCustomFood(name, calories, protein, carbs, fat, quantity, unit)
-                } else {
-                    Toast.makeText(requireContext(), "Name and calories required", Toast.LENGTH_SHORT).show()
-                }
-            }
             .setNegativeButton("Cancel", null)
             .show()
     }
@@ -197,6 +199,8 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
                 )
 
                 showUndo("$name added to $selectedMealType") { added.undo() }
+                customFoodDialog?.dismiss()
+                customFoodDialog = null
                 dismiss()
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()

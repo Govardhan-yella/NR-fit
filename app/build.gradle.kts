@@ -59,6 +59,7 @@ dependencies {
     implementation("com.google.code.gson:gson:2.10.1")
     implementation("androidx.cardview:cardview:1.0.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
 
     // MPAndroidChart for visualization
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")

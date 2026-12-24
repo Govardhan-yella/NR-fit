@@ -12,6 +12,9 @@ interface WaterLogDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertWaterLog(log: WaterLog): Long
 
+    @Query("SELECT * FROM water_logs ORDER BY loggedAt")
+    suspend fun getAllWaterLogs(): List<WaterLog>
+
     @Query("SELECT * FROM water_logs WHERE date >= :startOfDay AND date < :endOfDay ORDER BY loggedAt DESC")
     suspend fun getWaterLogsForDay(startOfDay: Long, endOfDay: Long): List<WaterLog>
 

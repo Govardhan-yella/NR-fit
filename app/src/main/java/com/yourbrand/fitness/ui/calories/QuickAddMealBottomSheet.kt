@@ -7,14 +7,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.BottomSheetQuickAddMealBinding
-import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
@@ -22,7 +22,9 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
 
     private var _binding: BottomSheetQuickAddMealBinding? = null
     private val binding get() = _binding!!
-    private lateinit var repository: FitnessRepository
+    private val viewModel: FoodEntryViewModel by viewModels {
+        ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
+    }
     private var selectedMealType = FoodLog.MEAL_SNACK
     private val quickFoods = listOf(
         QuickFood("Banana", 105f, 1.3f, 27f, 0.4f, 1f, "medium"),
@@ -63,10 +65,6 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
         setupMealTypeChips()
         setupQuickFoodList()
         setupCustomEntry()
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            repository = FitnessApplication.repository(requireContext())
-        }
     }
 
     private fun setupMealTypeChips() {
@@ -98,7 +96,7 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
             try {
                 // Item stores macros per one base serving; FoodLog carries the multiplier
                 val itemId = "QUICK_${food.name.replace(" ", "_").uppercase()}_${food.baseAmount.toInt()}"
-                val existing = repository.getNutritionItem(itemId)
+                val existing = viewModel.getNutritionItem(itemId)
                 val newCatalogItem: NutritionItem? = if (existing == null) {
                     NutritionItem(
                         id = itemId,
@@ -119,8 +117,7 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
                     mealType = selectedMealType,
                     quantity = multiplier
                 )
-                val added = UndoActions.logFood(
-                    repository = repository,
+                val added = viewModel.logFood(
                     item = item,
                     foodLog = foodLog,
                     quantity = multiplier,
@@ -191,8 +188,7 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
                     mealType = selectedMealType,
                     quantity = 1f
                 )
-                val added = UndoActions.logFood(
-                    repository = repository,
+                val added = viewModel.logFood(
                     item = nutritionItem,
                     foodLog = foodLog,
                     quantity = 1f,

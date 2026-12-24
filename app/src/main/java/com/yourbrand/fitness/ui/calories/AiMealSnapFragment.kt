@@ -3,12 +3,9 @@ package com.yourbrand.fitness.ui.calories
 import com.yourbrand.fitness.FitnessApplication
 
 import android.Manifest
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,16 +13,14 @@ import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentAiMealSnapBinding
-import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
@@ -34,7 +29,9 @@ class AiMealSnapFragment : Fragment() {
 
     private var _binding: FragmentAiMealSnapBinding? = null
     private val binding get() = _binding!!
-    private lateinit var repository: FitnessRepository
+    private val viewModel: FoodEntryViewModel by viewModels {
+        ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
+    }
     private var capturedImageUri: Uri? = null
     private var selectedMealType = FoodLog.MEAL_SNACK
 
@@ -76,10 +73,6 @@ class AiMealSnapFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        lifecycleScope.launch {
-            repository = FitnessApplication.repository(requireContext())
-        }
 
         setupClickListeners()
         setupMealTypeChips()
@@ -340,8 +333,7 @@ class AiMealSnapFragment : Fragment() {
                     quantity = 1.0f
                 )
 
-                val added = UndoActions.logFood(
-                    repository = repository,
+                val added = viewModel.logFood(
                     item = nutritionItem,
                     foodLog = foodLog,
                     quantity = 1.0f,

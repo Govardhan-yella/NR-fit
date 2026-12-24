@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -15,8 +16,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.FoodLog
-import com.yourbrand.fitness.data.repository.FitnessRepository
-import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.data.model.NutritionItem
+import com.yourbrand.fitness.databinding.BottomSheetRecentScansBinding
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -25,9 +27,11 @@ import java.util.Locale
 
 class RecentScansBottomSheet : BottomSheetDialogFragment() {
 
-    private var _binding: com.yourbrand.fitness.databinding.BottomSheetRecentScansBinding? = null
+    private var _binding: BottomSheetRecentScansBinding? = null
     private val binding get() = _binding!!
-    private var repository: FitnessRepository? = null
+    private val viewModel: FoodEntryViewModel by viewModels {
+        ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
+    }
     private val recentItems = mutableListOf<RecentItem>()
     private var adapter: RecentAdapter? = null
 
@@ -36,7 +40,7 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = com.yourbrand.fitness.databinding.BottomSheetRecentScansBinding.inflate(inflater, container, false)
+        _binding = BottomSheetRecentScansBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -50,34 +54,24 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
         binding.recyclerRecentScans.adapter = adapter
 
         viewLifecycleOwner.lifecycleScope.launch {
-            repository = FitnessApplication.repository(requireContext())
             loadRecentItems()
         }
     }
 
     private suspend fun loadRecentItems() {
         try {
-            val repo = repository ?: return
-            val today = com.yourbrand.fitness.util.DateTimeUtils.getTodayStartTimestamp()
-            val endOfDay = today + 86_400_000L
-            val foodLogs = repo.getFoodsForDay(today, endOfDay)
-
-            val items = mutableListOf<RecentItem>()
-            for (log in foodLogs.sortedByDescending { it.loggedAt }.take(30)) {
-                val nutritionItem = repo.getNutritionItem(log.nutritionItemId) ?: continue
-                items.add(
-                    RecentItem(
-                        name = nutritionItem.name,
-                        calories = (nutritionItem.calories * log.quantity).toInt(),
-                        protein = nutritionItem.protein * log.quantity,
-                        carbs = nutritionItem.carbs * log.quantity,
-                        fat = nutritionItem.fat * log.quantity,
-                        mealType = log.mealType,
-                        quantity = log.quantity,
-                        servingSize = nutritionItem.servingSize,
-                        servingUnit = nutritionItem.servingUnit,
-                        loggedAt = log.loggedAt
-                    )
+            val items = viewModel.getRecentFoodEntries().map {
+                RecentItem(
+                    name = it.name,
+                    calories = it.calories,
+                    protein = it.protein,
+                    carbs = it.carbs,
+                    fat = it.fat,
+                    mealType = it.mealType,
+                    quantity = it.quantity,
+                    servingSize = it.servingSize,
+                    servingUnit = it.servingUnit,
+                    loggedAt = it.loggedAt
                 )
             }
 
@@ -95,11 +89,10 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
 
     private fun reAddItem(item: RecentItem) {
         viewLifecycleOwner.lifecycleScope.launch {
-            val repo = repository ?: return@launch
             try {
                 // Store macros per quantity==1 serving; the log's quantity scales intake
                 val itemId = "RECENT_${item.name.replace(" ", "_").uppercase()}_${item.loggedAt}"
-                val nutritionItem = com.yourbrand.fitness.data.model.NutritionItem(
+                val nutritionItem = NutritionItem(
                     id = itemId,
                     name = item.name,
                     servingSize = item.servingSize,
@@ -114,8 +107,7 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
                     mealType = item.mealType,
                     quantity = 1f
                 )
-                val added = UndoActions.logFood(
-                    repository = repo,
+                val added = viewModel.logFood(
                     item = nutritionItem,
                     foodLog = foodLog,
                     quantity = 1f,

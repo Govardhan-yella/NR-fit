@@ -1,18 +1,18 @@
 package com.yourbrand.fitness.ui.profile
 
-import androidx.navigation.fragment.findNavController
-import com.yourbrand.fitness.FitnessApplication
-
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.data.model.User
-import com.yourbrand.fitness.data.repository.FitnessRepository
 import com.yourbrand.fitness.databinding.FragmentEditProfileBinding
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 
@@ -20,7 +20,11 @@ class EditProfileFragment : Fragment() {
 
     private var _binding: FragmentEditProfileBinding? = null
     private val binding get() = _binding!!
-    private lateinit var repository: FitnessRepository
+
+    private val viewModel: EditProfileViewModel by viewModels {
+        ViewModelFactory { EditProfileViewModel(FitnessApplication.repository(requireContext())) }
+    }
+
     private var currentUser: User? = null
 
     companion object {
@@ -39,40 +43,22 @@ class EditProfileFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        lifecycleScope.launch {
-            repository = FitnessApplication.repository(requireContext())
-            loadUser()
-        }
-
+        observeViewModel()
         setupButtons()
+        viewModel.loadUser()
     }
 
-    private fun loadUser() {
-        lifecycleScope.launch {
-            try {
-                val user = repository.getUser(DEFAULT_USER_ID)
-                    ?: createDefaultUser()
-                currentUser = user
-                activity?.runOnUiThread { populateFields(user) }
-            } catch (e: Exception) {
-                activity?.runOnUiThread {
-                    Toast.makeText(requireContext(), "Error loading profile: ${e.message}", Toast.LENGTH_SHORT).show()
-                }
+    private fun observeViewModel() {
+        viewModel.user.observe(viewLifecycleOwner) { user ->
+            if (user == null) return@observe
+            currentUser = user
+            populateFields(user)
+        }
+        viewModel.error.observe(viewLifecycleOwner) { msg ->
+            if (!msg.isNullOrBlank()) {
+                Toast.makeText(requireContext(), "Error loading profile: $msg", Toast.LENGTH_SHORT).show()
             }
         }
-    }
-
-    private suspend fun createDefaultUser(): User {
-        val user = User(
-            id = DEFAULT_USER_ID,
-            name = "NR fit",
-            age = 30,
-            heightCm = 175f,
-            weightKg = 75f,
-            targetWeightKg = 70f
-        )
-        repository.insertUser(user)
-        return user
     }
 
     private fun populateFields(user: User) {
@@ -144,25 +130,31 @@ class EditProfileFragment : Fragment() {
 
         if (!valid) return
 
+        val previous = currentUser
+        if (previous == null) {
+            Toast.makeText(requireContext(), "Profile not loaded yet", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val updated = previous.copy(
+            name = name,
+            age = age ?: previous.age,
+            heightCm = height ?: previous.heightCm,
+            weightKg = weight ?: previous.weightKg,
+            targetWeightKg = targetWeight ?: previous.targetWeightKg
+        )
+
         lifecycleScope.launch {
             try {
-                val user = currentUser ?: repository.getUser(DEFAULT_USER_ID) ?: createDefaultUser()
-                val updated = user.copy(
-                    name = name,
-                    age = age ?: user.age,
-                    heightCm = height ?: user.heightCm,
-                    weightKg = weight ?: user.weightKg,
-                    targetWeightKg = targetWeight ?: user.targetWeightKg
-                )
-                repository.updateUser(updated)
-                activity?.runOnUiThread {
-                    showUndo("Profile updated!") { repository.updateUser(user) }
-                    findNavController().popBackStack()
+                viewModel.saveUser(updated)
+                currentUser = updated
+                showUndo("Profile updated!") {
+                    viewModel.restoreUser(previous)
+                    currentUser = previous
                 }
+                findNavController().popBackStack()
             } catch (e: Exception) {
-                activity?.runOnUiThread {
-                    Toast.makeText(requireContext(), "Error saving profile: ${e.message}", Toast.LENGTH_SHORT).show()
-                }
+                Toast.makeText(requireContext(), "Error saving profile: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }

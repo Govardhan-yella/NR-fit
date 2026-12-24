@@ -18,6 +18,9 @@ interface CommunityUserDao {
     @Query("SELECT * FROM users_community WHERE name LIKE :query AND id != :currentUserId LIMIT 20")
     suspend fun searchUsers(query: String, currentUserId: String): List<CommunityUser>
 
+    @Query("SELECT * FROM users_community ORDER BY id")
+    suspend fun getAllUsers(): List<CommunityUser>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUser(user: CommunityUser)
 
@@ -51,6 +54,9 @@ interface FriendshipDao {
 
     @Query("SELECT * FROM friendships WHERE userId = :userId AND friendId = :friendId")
     suspend fun getFriendship(userId: String, friendId: String): Friendship?
+
+    @Query("SELECT * FROM friendships ORDER BY createdAt")
+    suspend fun getAllFriendships(): List<Friendship>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFriendship(friendship: Friendship)

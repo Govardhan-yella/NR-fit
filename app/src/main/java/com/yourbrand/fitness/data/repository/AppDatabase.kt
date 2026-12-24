@@ -33,9 +33,10 @@ import kotlinx.coroutines.launch
         LeaderboardEntry::class,
         FriendActivity::class,
         Pod::class,
-        PodMember::class
+        PodMember::class,
+        SyncOperation::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -60,6 +61,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun friendActivityDao(): FriendActivityDao
     abstract fun podDao(): PodDao
     abstract fun podMemberDao(): PodMemberDao
+    abstract fun syncOperationDao(): SyncOperationDao
 
     companion object {
         @Volatile
@@ -153,6 +155,26 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Migration 6 -> 7: Durable outbox table for offline-first background sync.
+         */
+        private val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "CREATE TABLE IF NOT EXISTS sync_operations (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "tableName TEXT NOT NULL, " +
+                        "operation TEXT NOT NULL, " +
+                        "createdAt INTEGER NOT NULL, " +
+                        "retryCount INTEGER NOT NULL, " +
+                        "lastError TEXT)"
+                )
+                database.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_sync_operations_tableName ON sync_operations(tableName)"
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: buildDatabase(context).also { INSTANCE = it }
@@ -164,7 +186,7 @@ abstract class AppDatabase : RoomDatabase() {
             AppDatabase::class.java,
             "nrfit_database"
         )
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
             .addCallback(SeedDataCallback)
             .build()
 

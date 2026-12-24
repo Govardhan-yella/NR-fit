@@ -1,8 +1,5 @@
 package com.yourbrand.fitness.ui.workout
 
-import androidx.navigation.fragment.findNavController
-import com.yourbrand.fitness.FitnessApplication
-
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.VibrationEffect
@@ -12,14 +9,16 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.R
-import com.yourbrand.fitness.data.model.Exercise
-import com.yourbrand.fitness.data.model.WorkoutLog
-import com.yourbrand.fitness.data.repository.FitnessRepository
-import com.yourbrand.fitness.databinding.FragmentWorkoutBinding
 import com.yourbrand.fitness.appwidget.WidgetRefresh
+import com.yourbrand.fitness.data.model.Exercise
+import com.yourbrand.fitness.databinding.FragmentWorkoutBinding
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -30,7 +29,11 @@ class WorkoutFragment : Fragment() {
 
     private var _binding: FragmentWorkoutBinding? = null
     private val binding get() = _binding!!
-    private lateinit var repository: FitnessRepository
+
+    private val viewModel: WorkoutViewModel by viewModels {
+        ViewModelFactory { WorkoutViewModel(FitnessApplication.repository(requireContext())) }
+    }
+
     private lateinit var adapter: WorkoutExerciseAdapter
 
     private var currentProgramId: String = "prog_stronglifts_5x5"
@@ -73,33 +76,24 @@ class WorkoutFragment : Fragment() {
 
         setupWorkoutUI()
         startElapsedTimer()
-
-        lifecycleScope.launch {
-            repository = FitnessApplication.repository(requireContext())
-            loadExercises()
-        }
+        observeViewModel()
+        viewModel.loadExercises()
     }
 
-    private fun loadExercises() {
-        lifecycleScope.launch {
-            try {
-                val exercises = repository.getAllExercises()
-                binding.recyclerView.visibility = if (exercises.isEmpty()) View.GONE else View.VISIBLE
-                binding.emptyExercisesContainer.visibility = if (exercises.isEmpty()) View.VISIBLE else View.GONE
-                if (exercises.isNotEmpty()) {
-                    val hints = mutableMapOf<String, String>()
-                    for (ex in exercises) {
-                        val recent = repository.getRecentLogsForExercise(ex.id, 1).firstOrNull()
-                        if (recent != null && recent.weight > 0f) {
-                            hints[ex.id] = "Prev: ${recent.weight.toInt()}kg × ${recent.reps}"
-                        }
-                    }
-                    setupRecyclerView(exercises, hints)
-                } else {
-                    Toast.makeText(requireContext(), "No exercises found yet", Toast.LENGTH_SHORT).show()
-                }
-            } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error loading exercises: ${e.message}", Toast.LENGTH_SHORT).show()
+    private fun observeViewModel() {
+        viewModel.exercisesState.observe(viewLifecycleOwner) { state ->
+            if (!state.loaded) return@observe
+            binding.recyclerView.visibility = if (state.exercises.isEmpty()) View.GONE else View.VISIBLE
+            binding.emptyExercisesContainer.visibility = if (state.exercises.isEmpty()) View.VISIBLE else View.GONE
+            if (state.exercises.isNotEmpty()) {
+                setupRecyclerView(state.exercises, state.hints)
+            } else {
+                Toast.makeText(requireContext(), "No exercises found yet", Toast.LENGTH_SHORT).show()
+            }
+        }
+        viewModel.error.observe(viewLifecycleOwner) { msg ->
+            if (!msg.isNullOrBlank()) {
+                Toast.makeText(requireContext(), "Error loading exercises: $msg", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -194,37 +188,20 @@ class WorkoutFragment : Fragment() {
 
         lifecycleScope.launch {
             try {
-                val previousBest = repository.getExercisePR(exercise.id)?.max_1rm ?: 0f
-                val workoutDate = System.currentTimeMillis()
-                val logs = sets.map { set ->
-                    WorkoutLog(
-                        id = 0,
-                        programId = currentProgramId,
-                        workoutDate = workoutDate,
-                        exerciseId = exercise.id,
-                        setNumber = set.setNumber,
-                        reps = set.reps,
-                        weight = set.weight,
-                        isWarmup = set.isWarmup,
-                        notes = set.setTypeNote
-                    )
-                }
-
-                val savedLogs = repository.insertWorkoutLogsReturningIds(logs)
-                setsLoggedInSession += sets.size
-                WorkoutSessionState.incrementSets(sets.size)
+                val result = viewModel.logExercise(exercise, sets, currentProgramId)
+                setsLoggedInSession += result.setCount
+                WorkoutSessionState.incrementSets(result.setCount)
                 startRestTimer(90)
 
-                val bestNewOneRM = savedLogs.mapNotNull { it.estimatedOneRM }.maxOrNull() ?: 0f
-                val msg = if (bestNewOneRM > previousBest && previousBest > 0f) {
-                    "NEW PR! ${exercise.name}: ${bestNewOneRM.toInt()} kg est. 1RM"
+                val msg = if (result.bestNewOneRM > result.previousBest && result.previousBest > 0f) {
+                    "NEW PR! ${result.exerciseName}: ${result.bestNewOneRM.toInt()} kg est. 1RM"
                 } else {
-                    "${exercise.name} logged (${sets.size} sets)"
+                    "${result.exerciseName} logged (${result.setCount} sets)"
                 }
                 showUndo(msg) {
-                    repository.deleteWorkoutLogs(savedLogs)
-                    setsLoggedInSession = (setsLoggedInSession - sets.size).coerceAtLeast(0)
-                    WorkoutSessionState.decrementSets(sets.size)
+                    viewModel.undoLoggedSets(result.savedLogs)
+                    setsLoggedInSession = (setsLoggedInSession - result.setCount).coerceAtLeast(0)
+                    WorkoutSessionState.decrementSets(result.setCount)
                 }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error logging exercise: ${e.message}", Toast.LENGTH_SHORT).show()

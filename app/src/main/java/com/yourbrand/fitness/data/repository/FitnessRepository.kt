@@ -18,6 +18,12 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
     private val waterLogDao = database.waterLogDao()
     private val bodyMeasurementDao = database.bodyMeasurementDao()
     private val progressPhotoDao = database.progressPhotoDao()
+    private val communityUserDao = database.communityUserDao()
+    private val friendshipDao = database.friendshipDao()
+    private val leaderboardDao = database.leaderboardDao()
+    private val userAchievementDao = database.userAchievementDao()
+    private val friendActivityDao = database.friendActivityDao()
+    private val podDao = database.podDao()
 
     suspend fun getUser(userId: String): User? = userDao.getUser(userId)
 
@@ -350,6 +356,54 @@ class FitnessRepository private constructor(private val database: AppDatabase) {
         waterLogDao.insertWaterLog(log)
         addWaterToTodayIntake(log.amountMl)
     }
+
+    // ===== Community =====
+    suspend fun getCommunityUser(userId: String): CommunityUser? = communityUserDao.getUser(userId)
+
+    suspend fun getFriends(): List<CommunityUser> = communityUserDao.getFriends()
+
+    suspend fun getLeaderboardUsers(currentUserId: String, limit: Int = 50): List<CommunityUser> =
+        communityUserDao.getLeaderboard(currentUserId, limit)
+
+    suspend fun searchCommunityUsers(query: String, currentUserId: String): List<CommunityUser> =
+        communityUserDao.searchUsers(query, currentUserId)
+
+    suspend fun getFriendships(userId: String): List<Friendship> = friendshipDao.getFriendships(userId)
+
+    suspend fun getPendingFriendRequests(userId: String): List<Friendship> =
+        friendshipDao.getPendingRequests(userId)
+
+    suspend fun getIncomingFriendRequests(userId: String): List<Friendship> =
+        friendshipDao.getIncomingRequests(userId)
+
+    suspend fun getAllFriends(userId: String): List<Friendship> = friendshipDao.getAllFriends(userId)
+
+    suspend fun getFriendship(userId: String, friendId: String): Friendship? =
+        friendshipDao.getFriendship(userId, friendId)
+
+    suspend fun insertFriendship(friendship: Friendship) = friendshipDao.insertFriendship(friendship)
+
+    suspend fun updateFriendship(friendship: Friendship) = friendshipDao.updateFriendship(friendship)
+
+    suspend fun deleteFriendship(friendship: Friendship) = friendshipDao.deleteFriendship(friendship)
+
+    suspend fun getLeaderboard(period: String, category: String, limit: Int = 100): List<LeaderboardEntry> =
+        leaderboardDao.getLeaderboard(period, category, limit)
+
+    suspend fun getUserRank(userId: String, period: String, category: String): LeaderboardEntry? =
+        leaderboardDao.getUserRank(userId, period, category)
+
+    suspend fun getUserAchievementsWithDetails(userId: String): List<UserAchievementWithDetails> =
+        userAchievementDao.getUserAchievementsWithDetails(userId)
+
+    suspend fun getFriendFeed(userId: String, limit: Int = 50): List<FriendActivity> =
+        friendActivityDao.getFriendFeed(userId, limit)
+
+    suspend fun getPublicPods(limit: Int = 20): List<Pod> = podDao.getPublicPods(limit)
+
+    suspend fun getJoinedPods(userId: String): List<Pod> = podDao.getJoinedPods(userId)
+
+    suspend fun getPodByInviteCode(code: String): Pod? = podDao.getPodByInviteCode(code)
 
     companion object {
         @Volatile

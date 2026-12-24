@@ -7,6 +7,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface WorkoutLogDao {
 
+    @Query("SELECT * FROM workout_logs ORDER BY workoutDate, exerciseId, setNumber")
+    suspend fun getAllLogs(): List<WorkoutLog>
+
     @Query("SELECT * FROM workout_logs WHERE programId = :programId ORDER BY workoutDate, exerciseId, setNumber")
     suspend fun getLogsForProgram(programId: String): List<WorkoutLog>
 

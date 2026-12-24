@@ -12,7 +12,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
-import android.provider.MediaStore
 import android.text.InputType
 import android.util.Log
 import android.util.Size
@@ -35,6 +34,7 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -42,7 +42,6 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
-import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.api.OpenFoodFactsApi
 import com.yourbrand.fitness.data.api.UsdaFoodDataApi
@@ -52,7 +51,7 @@ import com.yourbrand.fitness.data.model.NutritionItem
 import com.yourbrand.fitness.data.model.ScannedFood
 import com.yourbrand.fitness.data.model.ScannedFoodResult
 import com.yourbrand.fitness.databinding.FragmentScanFoodBinding
-import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -72,6 +71,10 @@ class ScanFoodFragment : Fragment() {
 
     private var _binding: FragmentScanFoodBinding? = null
     private val binding get() = _binding!!
+
+    private val viewModel: FoodEntryViewModel by viewModels {
+        ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
+    }
 
     private var cameraProvider: ProcessCameraProvider? = null
     private var boundCamera: Camera? = null
@@ -476,9 +479,6 @@ class ScanFoodFragment : Fragment() {
         val result = currentResult ?: return
         lifecycleScope.launch {
             try {
-                val database = FitnessApplication.container(requireContext()).database
-                val repository = FitnessApplication.repository(requireContext())
-
                 val nutritionItem = NutritionItem(
                     id = UUID.randomUUID().toString(),
                     name = result.name,
@@ -493,7 +493,7 @@ class ScanFoodFragment : Fragment() {
                     sodium = result.sodium
                 )
 
-                val existingItem = repository.searchNutritionItems(result.name).firstOrNull {
+                val existingItem = viewModel.searchNutritionItems(result.name).firstOrNull {
                     it.name.equals(result.name, ignoreCase = true)
                 }
 
@@ -504,8 +504,7 @@ class ScanFoodFragment : Fragment() {
                     quantity = selectedMultiplier,
                     loggedAt = System.currentTimeMillis()
                 )
-                val added = UndoActions.logFood(
-                    repository = repository,
+                val added = viewModel.logFood(
                     item = itemToUse,
                     foodLog = foodLog,
                     quantity = selectedMultiplier,

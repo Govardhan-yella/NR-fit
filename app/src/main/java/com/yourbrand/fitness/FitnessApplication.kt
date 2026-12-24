@@ -3,6 +3,8 @@ package com.yourbrand.fitness
 import android.app.Application
 import android.content.Context
 import com.yourbrand.fitness.data.repository.FitnessRepository
+import com.yourbrand.fitness.data.sync.LocalChangeObserver
+import com.yourbrand.fitness.data.sync.SyncScheduler
 import com.yourbrand.fitness.di.AppContainer
 
 class FitnessApplication : Application() {
@@ -12,6 +14,8 @@ class FitnessApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         MainActivity.applySavedTheme(this)
+        LocalChangeObserver(this, container.database).register(container.database)
+        SyncScheduler.ensurePeriodic(this)
     }
 
     companion object {

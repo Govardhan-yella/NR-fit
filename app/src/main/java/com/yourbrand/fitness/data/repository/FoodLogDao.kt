@@ -6,6 +6,9 @@ import com.yourbrand.fitness.data.model.FoodLog
 @Dao
 interface FoodLogDao {
 
+    @Query("SELECT * FROM food_logs ORDER BY loggedAt")
+    suspend fun getAllLogs(): List<FoodLog>
+
     @Query("SELECT * FROM food_logs WHERE mealType = :mealType AND loggedAt BETWEEN :start AND :end ORDER BY loggedAt DESC")
     suspend fun getFoodsForMeal(mealType: String, start: Long, end: Long): List<FoodLog>
 

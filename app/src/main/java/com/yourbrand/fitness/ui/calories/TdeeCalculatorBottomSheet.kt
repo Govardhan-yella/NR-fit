@@ -10,22 +10,23 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
-import com.google.android.material.button.MaterialButton
-import com.google.android.material.card.MaterialCardView
-import com.google.android.material.textfield.TextInputEditText
 import com.yourbrand.fitness.R
-import com.yourbrand.fitness.data.repository.FitnessRepository
-import com.yourbrand.fitness.util.UndoFeedback
+import com.yourbrand.fitness.databinding.BottomSheetTdeeCalculatorBinding
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
+import com.yourbrand.fitness.util.UndoFeedback
 import kotlinx.coroutines.launch
 
 class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
 
-    private var _binding: com.yourbrand.fitness.databinding.BottomSheetTdeeCalculatorBinding? = null
+    private var _binding: BottomSheetTdeeCalculatorBinding? = null
     private val binding get() = _binding!!
-    private var repository: FitnessRepository? = null
+    private val viewModel: FoodEntryViewModel by viewModels {
+        ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
+    }
     private var selectedGender = "male"
     private var selectedActivityLevel = 1.55f
     private var selectedGoal = "maintain"
@@ -48,15 +49,8 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
         binding.btnSaveTargets.setOnClickListener { saveTargets() }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            repository = FitnessApplication.repository(requireContext())
-            loadUserProfile()
-        }
-    }
-
-    private fun loadUserProfile() {
-        viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val user = repository?.getUser("default_user")
+                val user = viewModel.getUser("default_user")
                 if (user != null && _binding != null) {
                     binding.etAge.setText(user.age.toString())
                     binding.etHeight.setText(user.heightCm.toInt().toString())
@@ -168,38 +162,21 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
         val targets = calculatedTargets ?: return
 
         viewLifecycleOwner.lifecycleScope.launch {
-            val repo = repository ?: return@launch
             try {
-                val previousIntake = repo.getIntakeForDate(
-                    com.yourbrand.fitness.util.DateTimeUtils.getTodayStartTimestamp()
-                )
-                val existing = repo.getUser("default_user")
-                repo.updateTodayGoals(
-                    calories = targets.calories.toFloat(),
-                    protein = targets.protein.toFloat(),
-                    carbs = targets.carbs.toFloat(),
-                    fat = targets.fat.toFloat()
-                )
-
-                // Persist profile stats back to the user record
                 val age = binding.etAge.text.toString().toIntOrNull()
                 val height = binding.etHeight.text.toString().toFloatOrNull()
                 val weight = binding.etWeight.text.toString().toFloatOrNull()
-                if (existing != null && age != null && height != null && weight != null) {
-                    repo.updateUser(
-                        existing.copy(
-                            age = age,
-                            heightCm = height,
-                            weightKg = weight,
-                            gender = selectedGender
-                        )
-                    )
-                }
-
-                showUndo("Targets saved!") {
-                    UndoFeedback.restoreIntake(repo, previousIntake)
-                    if (existing != null) repo.updateUser(existing)
-                }
+                val undo = viewModel.saveTdeeTargets(
+                    calories = targets.calories.toFloat(),
+                    protein = targets.protein.toFloat(),
+                    carbs = targets.carbs.toFloat(),
+                    fat = targets.fat.toFloat(),
+                    age = age,
+                    heightCm = height,
+                    weightKg = weight,
+                    gender = selectedGender
+                )
+                showUndo("Targets saved!") { undo() }
                 dismiss()
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error saving: ${e.message}", Toast.LENGTH_SHORT).show()

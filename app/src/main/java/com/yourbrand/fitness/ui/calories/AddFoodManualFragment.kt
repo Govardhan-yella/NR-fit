@@ -10,14 +10,13 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.yourbrand.fitness.R
-import com.yourbrand.fitness.data.model.DailyIntake
 import com.yourbrand.fitness.data.model.FoodLog
 import com.yourbrand.fitness.data.model.NutritionItem
 import com.yourbrand.fitness.databinding.FragmentAddFoodManualBinding
-import com.yourbrand.fitness.util.DateTimeUtils
-import com.yourbrand.fitness.util.UndoActions
+import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -26,6 +25,10 @@ class AddFoodManualFragment : Fragment() {
 
     private var _binding: FragmentAddFoodManualBinding? = null
     private val binding get() = _binding!!
+
+    private val viewModel: FoodEntryViewModel by viewModels {
+        ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -80,10 +83,7 @@ class AddFoodManualFragment : Fragment() {
 
         lifecycleScope.launch {
             try {
-                val database = FitnessApplication.container(requireContext()).database
-                val repository = FitnessApplication.repository(requireContext())
-
-                val existingItem = repository.searchNutritionItems(foodItem.name).firstOrNull { it.name.equals(foodItem.name, ignoreCase = true) }
+                val existingItem = viewModel.searchNutritionItems(foodItem.name).firstOrNull { it.name.equals(foodItem.name, ignoreCase = true) }
                 val itemToUse = existingItem ?: foodItem
 
                 val mealType = binding.spinnerMeal.selectedItem.toString()
@@ -94,8 +94,7 @@ class AddFoodManualFragment : Fragment() {
                     quantity = quantity,
                     loggedAt = System.currentTimeMillis()
                 )
-                val result = UndoActions.logFood(
-                    repository = repository,
+                val result = viewModel.logFood(
                     item = itemToUse,
                     foodLog = foodLog,
                     quantity = quantity,

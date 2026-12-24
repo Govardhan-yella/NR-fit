@@ -34,8 +34,7 @@ class HomeFragment : Fragment() {
 
     private val viewModel: HomeViewModel by viewModels {
         HomeViewModelFactory {
-            val database = FitnessApplication.container(requireContext()).database
-            FitnessApplication.repository(requireContext()) // getInstance is suspend, but viewModels factory runs in coroutine context
+            FitnessApplication.repository(requireContext())
         }
     }
 

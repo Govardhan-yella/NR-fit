@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.home
 
+import java.util.Locale
+
 import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
@@ -138,8 +140,8 @@ class HomeFragment : Fragment() {
             user?.let {
                 val firstName = it.name.trim().split(" ").firstOrNull().orEmpty()
                 binding.tvWelcome.text = if (firstName.isNotEmpty()) "Ready, $firstName" else "Ready to train"
-                binding.textCurrentWeight.text = String.format("%.1f kg", it.weightKg)
-                binding.textTargetWeight.text = String.format("Target: %.0f kg", it.targetWeightKg)
+                binding.textCurrentWeight.text = String.format(Locale.ROOT, "%.1f kg", it.weightKg)
+                binding.textTargetWeight.text = String.format(Locale.ROOT, "Target: %.0f kg", it.targetWeightKg)
             }
         }
 
@@ -171,7 +173,7 @@ class HomeFragment : Fragment() {
 
         viewModel.topPR.observe(viewLifecycleOwner) { pr ->
             binding.tvTopPRValue.text = if (pr != null) {
-                String.format("%.0f kg", pr.max_1rm)
+                String.format(Locale.ROOT, "%.0f kg", pr.max_1rm)
             } else {
                 "Log a set"
             }
@@ -182,10 +184,10 @@ class HomeFragment : Fragment() {
             binding.macroCarbsRing.setProgress(data.carbsPercent / 100f, true)
             binding.macroFatsRing.setProgress(data.fatPercent / 100f, true)
 
-            binding.tvCalories.text = String.format("%.0f / %.0f kcal", data.calories, data.goalCalories)
+            binding.tvCalories.text = String.format(Locale.ROOT, "%.0f / %.0f kcal", data.calories, data.goalCalories)
             val remaining = max(0f, data.goalCalories - data.calories)
-            binding.tvCaloriesRemaining.text = String.format("%.0f left", remaining)
-            binding.tvIntakeSummary.text = String.format(
+            binding.tvCaloriesRemaining.text = String.format(Locale.ROOT, "%.0f left", remaining)
+            binding.tvIntakeSummary.text = String.format(Locale.ROOT, 
                 "P %.0f/%.0fg • C %.0f/%.0fg • F %.0f/%.0fg",
                 data.proteinGrams, data.goalProtein,
                 data.carbsGrams, data.goalCarbs,
@@ -194,7 +196,7 @@ class HomeFragment : Fragment() {
 
             binding.progressWidgetWater.max = 4000
             binding.progressWidgetWater.progress = data.waterMl.toInt().coerceAtMost(4000)
-            binding.tvWidgetWaterValue.text = String.format("%.1f / 4.0 L", data.waterMl / 1000f)
+            binding.tvWidgetWaterValue.text = String.format(Locale.ROOT, "%.1f / 4.0 L", data.waterMl / 1000f)
         }
     }
 

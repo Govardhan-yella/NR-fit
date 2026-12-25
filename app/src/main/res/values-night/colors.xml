@@ -15,22 +15,18 @@
     <color name="nr_background">#FF0A0A0A</color>
     <color name="nr_on_background">#FFFAFAFA</color>
     <color name="nr_surface">#FF171717</color>
-    <color name="nr_surface_elevated">#FF1F1F1F</color>
     <color name="nr_surface_variant">#FF272727</color>
     <color name="nr_on_surface">#FFFAFAFA</color>
     <color name="nr_on_surface_variant">#FFA1A1AA</color>
     <color name="nr_stroke">#FF272727</color>
     <color name="nr_outline">#FF3F3F46</color>
-    <color name="nr_outline_strong">#FF525252</color>
 
     <!-- Error -->
     <color name="nr_error">#FFF87171</color>
     <color name="nr_on_error">#FF0A0A0A</color>
     <color name="nr_error_container">#FF450A0A</color>
-    <color name="nr_on_error_container">#FFFEE2E2</color>
 
     <!-- Semantic -->
-    <color name="success">#FF4ADE80</color>
     <color name="nr_success">#FF4ADE80</color>
     <color name="warning">#FFFBBF24</color>
 
@@ -41,16 +37,9 @@
     <color name="carbscolor_dark">#FFBE7354</color>
     <color name="fatcolor">#FF96A07A</color>
     <color name="fatcolor_dark">#FF7C8464</color>
-    <color name="caloriescolor">#FFFAFAFA</color>
-    <color name="caloriescolor_dark">#FFF5F5F4</color>
     <color name="watercolor">#FF76A8BB</color>
-    <color name="watercolor_dark">#FF5B8FA3</color>
 
     <!-- Difficulty & Accent chips -->
-    <color name="green_200">#FFBBF7D0</color>
-    <color name="yellow_200">#FFFEF08A</color>
-    <color name="red_200">#FFFECACA</color>
-    <color name="blue_200">#FFBAE6FD</color>
     <color name="green_500">#FF4ADE80</color>
     <color name="yellow_500">#FFFBBF24</color>
     <color name="orange_500">#FFF59E0B</color>
@@ -69,16 +58,7 @@
     <color name="nr_protein">#FFFBBF24</color>
     <color name="nr_carbs">#FFF472B6</color>
     <color name="nr_fat">#FFA78BFA</color>
-    <color name="nr_calories">#FFFAFAFA</color>
-    <color name="nr_water">#FF67E8F9</color>
 
     <!-- Legacy aliases -->
-    <color name="purple_200">#FFDDD6FE</color>
     <color name="purple_500">#FFA78BFA</color>
-    <color name="purple_700">#FF8B5CF6</color>
-    <color name="teal_200">#FF99F6E4</color>
-    <color name="teal_700">#FF22D3EE</color>
-    <color name="black">#FF0A0A0A</color>
-    <color name="white">#FFFAFAFA</color>
-    <color name="light_gray">#FF272727</color>
 </resources>

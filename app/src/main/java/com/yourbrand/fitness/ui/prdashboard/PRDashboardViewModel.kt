@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.prdashboard
 
+import java.util.Locale
+
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -155,7 +157,7 @@ class PRDashboardViewModel(private val repository: FitnessRepository) : ViewMode
         calendar.timeInMillis = weekStart
         val day = calendar.get(java.util.Calendar.DAY_OF_MONTH)
         val month = calendar.get(java.util.Calendar.MONTH) + 1
-        return String.format("%d/%d", day, month)
+        return String.format(Locale.ROOT, "%d/%d", day, month)
     }
 
     fun filterByMuscleGroup(muscleGroup: String?) {

@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import java.util.Locale
+
 import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
@@ -469,7 +471,7 @@ class ScanFoodFragment : Fragment() {
         val r = currentResult ?: return
         val m = selectedMultiplier
         binding.tvResultCaloriesBadge.text = "${(r.calories * m).toInt()} kcal"
-        binding.tvResultMacros.text = String.format(
+        binding.tvResultMacros.text = String.format(Locale.ROOT, 
             "P: %.0fg  •  C: %.0fg  •  F: %.0fg",
             r.protein * m, r.carbs * m, r.fat * m
         )

@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.prdashboard
 
+import java.util.Locale
+
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -73,7 +75,7 @@ class PRDashboardFragment : Fragment() {
     private fun observeData() {
         viewModel.summary.observe(viewLifecycleOwner) { summary ->
             binding.tvTotalPRs.text = summary.totalPRs.toString()
-            binding.tvTotalVolume.text = String.format("%.0f kg", summary.totalVolume)
+            binding.tvTotalVolume.text = String.format(Locale.ROOT, "%.0f kg", summary.totalVolume)
         }
 
         viewModel.prs.observe(viewLifecycleOwner) { prs ->
@@ -330,10 +332,10 @@ class PRAdapter : androidx.recyclerview.widget.ListAdapter<PRDashboardViewModel.
         fun bind(item: PRDashboardViewModel.PRItem) {
             tvExerciseName.text = item.exerciseName
             tvMuscleGroup.text = item.muscleGroup
-            tvOneRM.text = String.format("Est. 1RM: %.1f kg", item.estimatedOneRM)
-            tvBestSet.text = String.format("Best: %d × %.1f kg", item.bestReps, item.bestWeight)
+            tvOneRM.text = String.format(Locale.ROOT, "Est. 1RM: %.1f kg", item.estimatedOneRM)
+            tvBestSet.text = String.format(Locale.ROOT, "Best: %d × %.1f kg", item.bestReps, item.bestWeight)
             tvDate.text = item.date.formatDate()
-            tvVolume.text = String.format("Volume: %.0f kg", item.totalVolume)
+            tvVolume.text = String.format(Locale.ROOT, "Volume: %.0f kg", item.totalVolume)
         }
     }
 }

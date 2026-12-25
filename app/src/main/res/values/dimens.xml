@@ -9,7 +9,6 @@
     <dimen name="spacing_xl">32dp</dimen>
     <dimen name="spacing_xxl">48dp</dimen>
     <dimen name="spacing_2xl">48dp</dimen>
-    <dimen name="spacing_3xl">64dp</dimen>
 
     <!-- Standard Screen Margins -->
     <dimen name="screen_margin_horizontal">20dp</dimen>
@@ -21,11 +20,9 @@
     <dimen name="card_padding_sm">12dp</dimen>
     <dimen name="card_padding_md">16dp</dimen>
     <dimen name="card_padding_lg">20dp</dimen>
-    <dimen name="card_padding_xl">24dp</dimen>
     <dimen name="card_padding">20dp</dimen>
 
     <!-- Card Corner Radius -->
-    <dimen name="card_radius_sm">12dp</dimen>
     <dimen name="card_radius_md">16dp</dimen>
     <dimen name="card_radius_lg">20dp</dimen>
     <dimen name="card_radius_xl">24dp</dimen>
@@ -36,22 +33,15 @@
     <dimen name="card_corner_xl">24dp</dimen>
 
     <!-- Button Heights -->
-    <dimen name="btn_height_sm">36dp</dimen>
-    <dimen name="btn_height_md">44dp</dimen>
     <dimen name="btn_height_lg">48dp</dimen>
-    <dimen name="btn_height_xl">56dp</dimen>
     <dimen name="button_height">48dp</dimen>
     <dimen name="button_height_sm">36dp</dimen>
     <dimen name="button_height_lg">48dp</dimen>
 
     <!-- Chip Heights -->
-    <dimen name="chip_height_sm">28dp</dimen>
-    <dimen name="chip_height_md">32dp</dimen>
-    <dimen name="chip_height_lg">36dp</dimen>
     <dimen name="chip_height">32dp</dimen>
 
     <!-- Icon Sizes -->
-    <dimen name="icon_xs">16dp</dimen>
     <dimen name="icon_sm">20dp</dimen>
     <dimen name="icon_md">24dp</dimen>
     <dimen name="icon_lg">28dp</dimen>
@@ -69,48 +59,28 @@
     <dimen name="text_md">15sp</dimen>
     <dimen name="text_lg">17sp</dimen>
     <dimen name="text_xl">20sp</dimen>
-    <dimen name="text_2xl">24sp</dimen>
-    <dimen name="text_3xl">30sp</dimen>
-    <dimen name="text_4xl">36sp</dimen>
-    <dimen name="text_5xl">48sp</dimen>
-    <dimen name="text_size_xxs">10sp</dimen>
     <dimen name="text_size_xs">12sp</dimen>
     <dimen name="text_size_sm">13sp</dimen>
     <dimen name="text_size_md">15sp</dimen>
     <dimen name="text_size_lg">17sp</dimen>
     <dimen name="text_size_xl">20sp</dimen>
-    <dimen name="text_size_2xl">24sp</dimen>
     <dimen name="text_size_3xl">30sp</dimen>
-    <dimen name="text_size_4xl">36sp</dimen>
-    <dimen name="text_size_5xl">48sp</dimen>
 
     <!-- Chart Heights -->
-    <dimen name="chart_height_sm">160dp</dimen>
     <dimen name="chart_height_md">200dp</dimen>
     <dimen name="chart_height_lg">240dp</dimen>
-    <dimen name="chart_height_xl">280dp</dimen>
 
     <!-- Progress Ring Sizes -->
     <dimen name="progress_ring_sm">64dp</dimen>
-    <dimen name="progress_ring_md">96dp</dimen>
-    <dimen name="progress_ring_lg">120dp</dimen>
-    <dimen name="progress_ring_xl">160dp</dimen>
-    <dimen name="progress_ring_large">120dp</dimen>
 
     <!-- Stroke Widths -->
     <dimen name="stroke_hairline">0.5dp</dimen>
     <dimen name="stroke_thin">1dp</dimen>
     <dimen name="stroke_width">1dp</dimen>
-    <dimen name="stroke_md">2dp</dimen>
     <dimen name="stroke_thick">3dp</dimen>
 
     <!-- Elevation Shadows (Material 3) -->
     <dimen name="elevation_level0">0dp</dimen>
-    <dimen name="elevation_level1">1dp</dimen>
-    <dimen name="elevation_level2">3dp</dimen>
-    <dimen name="elevation_level3">6dp</dimen>
-    <dimen name="elevation_level4">8dp</dimen>
-    <dimen name="elevation_level5">12dp</dimen>
 
     <!-- Scan Frame Dimensions -->
     <dimen name="scan_frame_width">280dp</dimen>
@@ -123,15 +93,9 @@
     <dimen name="progress_indicator_size">48dp</dimen>
 
     <!-- FAB Sizes -->
-    <dimen name="fab_size_sm">40dp</dimen>
-    <dimen name="fab_size_md">48dp</dimen>
-    <dimen name="fab_size_lg">56dp</dimen>
 
     <!-- Ring Sizes -->
-    <dimen name="ring_size_sm">64dp</dimen>
-    <dimen name="ring_size_md">80dp</dimen>
     <dimen name="ring_size_lg">96dp</dimen>
-    <dimen name="ring_size_xl">120dp</dimen>
 
     <!-- Progress Bar Thickness -->
     <dimen name="progress_thin">4dp</dimen>
@@ -144,7 +108,6 @@
     <dimen name="chip_spacing">8dp</dimen>
 
     <!-- Recent Activity Item -->
-    <dimen name="recent_activity_item_width">140dp</dimen>
 
     <!-- Progress Photo Dimensions -->
     <dimen name="photo_width">160dp</dimen>

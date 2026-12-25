@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.appwidget
 
+import java.util.Locale
+
 import com.yourbrand.fitness.FitnessApplication
 
 import android.app.PendingIntent
@@ -75,7 +77,7 @@ class QuickWaterWidgetProvider : AppWidgetProvider() {
                     val intake = repo.getIntakeForDate(DateTimeUtils.getTodayStartTimestamp())
                     val waterL = ((intake?.waterIntakeMl ?: 0f) / 1000f)
                     val goalL = 4.0f
-                    views.setTextViewText(R.id.widgetWaterValue, String.format("%.1f / %.1f L", waterL, goalL))
+                    views.setTextViewText(R.id.widgetWaterValue, String.format(Locale.ROOT, "%.1f / %.1f L", waterL, goalL))
                     appWidgetManager.updateAppWidget(appWidgetId, views)
                 } catch (_: Exception) {
                     views.setTextViewText(R.id.widgetWaterValue, "Open app")

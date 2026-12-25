@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.bodymeasurement
 
+import java.util.Locale
+
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -111,7 +113,7 @@ class BodyMeasurementFragment : Fragment() {
 
     private fun updateWeightDisplay(measurement: BodyMeasurement?) {
         measurement?.let {
-            binding.tvCurrentWeight.text = String.format("%.1f kg", it.value)
+            binding.tvCurrentWeight.text = String.format(Locale.ROOT, "%.1f kg", it.value)
             binding.tvWeightTrend.text = getString(R.string.last_measured, it.date.formatDate())
         } ?: run {
             binding.tvCurrentWeight.text = "-- kg"
@@ -121,7 +123,7 @@ class BodyMeasurementFragment : Fragment() {
 
     private fun updateBodyFatDisplay(measurement: BodyMeasurement?) {
         measurement?.let {
-            binding.tvCurrentBodyFat.text = String.format("%.1f%%", it.value)
+            binding.tvCurrentBodyFat.text = String.format(Locale.ROOT, "%.1f%%", it.value)
             binding.tvBodyFatCategory.text = getBodyFatCategory(it.value, requireActivity().getSharedPreferences("user_prefs", 0).getString("gender", "male") ?: "male")
             binding.tvBodyFatCategory.append(" • ")
             binding.tvBodyFatCategory.append(getString(R.string.last_measured, it.date.formatDate()))
@@ -134,7 +136,7 @@ class BodyMeasurementFragment : Fragment() {
     private fun updateWeightChange(change: Float?) {
         change?.let {
             val prefix = if (it >= 0) "+" else ""
-            binding.tvWeightChangeValue.text = String.format("%s%.1f kg", prefix, it)
+            binding.tvWeightChangeValue.text = String.format(Locale.ROOT, "%s%.1f kg", prefix, it)
             binding.tvWeightChangeValue.setTextColor(
                 if (it >= 0) Color.parseColor("#E53935") else Color.parseColor("#2E7D32")
             )
@@ -179,7 +181,7 @@ class BodyMeasurementFragment : Fragment() {
 
     private fun showMeasurementDialog(type: BodyMeasurement.MeasurementType) {
         val dialog = BottomSheetDialog(requireContext())
-        val view = layoutInflater.inflate(R.layout.dialog_add_measurement, null)
+        val view = layoutInflater.inflate(R.layout.dialog_add_measurement, requireView().findViewById(android.R.id.content), false)
         dialog.setContentView(view)
 
         val etValue = view.findViewById<TextInputEditText>(R.id.etValue)
@@ -216,7 +218,7 @@ class BodyMeasurementFragment : Fragment() {
 
     private fun showCircumferenceDialog() {
         val dialog = BottomSheetDialog(requireContext())
-        val view = layoutInflater.inflate(R.layout.dialog_add_circumference, null)
+        val view = layoutInflater.inflate(R.layout.dialog_add_circumference, requireView().findViewById(android.R.id.content), false)
         dialog.setContentView(view)
 
         val spinner = view.findViewById<Spinner>(R.id.spinnerBodyPart)
@@ -290,7 +292,7 @@ class CircumferenceAdapter(
 
         fun bind(measurement: BodyMeasurement, onDelete: (BodyMeasurement) -> Unit) {
             tvBodyPart.text = measurement.bodyPart ?: measurement.type.name
-            tvValue.text = String.format("%.1f cm", measurement.value)
+            tvValue.text = String.format(Locale.ROOT, "%.1f cm", measurement.value)
             tvDate.text = measurement.date.formatDate()
             btnDelete.setOnClickListener { onDelete(measurement) }
         }

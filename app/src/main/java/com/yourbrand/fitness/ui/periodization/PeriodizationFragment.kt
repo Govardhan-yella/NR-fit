@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.periodization
 
+import java.util.Locale
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -132,9 +134,9 @@ class PeriodizationFragment : Fragment() {
             binding.tvPhaseDetailTitle.text = p.phase.displayName
             binding.tvFocus.text = p.focus
             binding.tvDurationWeeks.text = "${p.startWeek}-${p.endWeek}"
-            binding.tvVolumeMultiplier.text = String.format("×%.1f", p.volumeMultiplier)
-            binding.tvIntensityMultiplier.text = String.format("×%.1f", p.intensityMultiplier)
-            binding.tvTargetRPE.text = String.format("RPE %.1f", p.rpeTarget)
+            binding.tvVolumeMultiplier.text = String.format(Locale.ROOT, "×%.1f", p.volumeMultiplier)
+            binding.tvIntensityMultiplier.text = String.format(Locale.ROOT, "×%.1f", p.intensityMultiplier)
+            binding.tvTargetRPE.text = String.format(Locale.ROOT, "RPE %.1f", p.rpeTarget)
 
             // Show phase progression chart
             binding.cardPhaseChart.visibility = View.VISIBLE

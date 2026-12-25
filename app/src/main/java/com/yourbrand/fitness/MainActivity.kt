@@ -1,5 +1,7 @@
 package com.yourbrand.fitness
 
+import java.util.Locale
+
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -132,7 +134,7 @@ class MainActivity : AppCompatActivity() {
             val restPart = if (status.restSecondsRemaining > 0) {
                 val m = status.restSecondsRemaining / 60
                 val s = status.restSecondsRemaining % 60
-                String.format(" • Rest %02d:%02d", m, s)
+                String.format(Locale.ROOT, " • Rest %02d:%02d", m, s)
             } else if (status.isPaused) {
                 " • Paused"
             } else {

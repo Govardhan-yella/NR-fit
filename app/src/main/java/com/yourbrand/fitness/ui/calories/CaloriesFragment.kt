@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.calories
 
+import java.util.Locale
+
 import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
@@ -294,7 +296,7 @@ class CaloriesFragment : Fragment() {
         val waterGoalMl = 4000
         binding.progressWater.max = waterGoalMl
         bindWaterProgress(dailyIntake.waterIntakeMl)
-        binding.tvWaterIntake.text = String.format("%.1f L / 4.0 L", dailyIntake.waterIntakeMl / 1000f)
+        binding.tvWaterIntake.text = String.format(Locale.ROOT, "%.1f L / 4.0 L", dailyIntake.waterIntakeMl / 1000f)
     }
 
     /**

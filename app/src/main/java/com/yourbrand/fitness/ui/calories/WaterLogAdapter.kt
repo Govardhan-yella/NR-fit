@@ -32,7 +32,7 @@ class WaterLogAdapter(
     override fun onBindViewHolder(holder: WaterLogViewHolder, position: Int) {
         val log = logs[position]
         holder.tvWaterAmount.text = "+${log.amountMl.toInt()} ml"
-        holder.tvWaterTime.text = timeFormat.format(log.loggedAt)
+        holder.tvWaterTime.text = timeFormat().format(log.loggedAt)
         holder.btnDeleteWater.setOnClickListener { onDeleteClick(log) }
     }
 
@@ -43,7 +43,5 @@ class WaterLogAdapter(
         notifyDataSetChanged()
     }
 
-    companion object {
-        private val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
-    }
+    private fun timeFormat(): SimpleDateFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
 }

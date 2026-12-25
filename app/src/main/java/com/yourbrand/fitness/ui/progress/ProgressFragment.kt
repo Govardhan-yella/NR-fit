@@ -170,9 +170,9 @@ class ProgressFragment : Fragment() {
         val min = values.minOrNull() ?: 0f
         val avg = if (values.isNotEmpty()) values.average().toFloat() else 0f
 
-        binding.tvMaxWeight.text = String.format("%.1f kg", max)
-        binding.tvMinWeight.text = String.format("%.1f kg", min)
-        binding.tvAvgWeight.text = String.format("%.1f kg", avg)
+        binding.tvMaxWeight.text = String.format(Locale.ROOT, "%.1f kg", max)
+        binding.tvMinWeight.text = String.format(Locale.ROOT, "%.1f kg", min)
+        binding.tvAvgWeight.text = String.format(Locale.ROOT, "%.1f kg", avg)
         binding.tvSessionCount.text = "$totalWorkouts workouts • $intakeDays nutrition days"
     }
 

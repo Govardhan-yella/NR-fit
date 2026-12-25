@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.workout
 
+import java.util.Locale
+
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.VibrationEffect
@@ -140,7 +142,7 @@ class WorkoutFragment : Fragment() {
                 if (!isPaused) {
                     val m = elapsedSeconds / 60
                     val s = elapsedSeconds % 60
-                    _binding?.tvSessionMeta?.text = String.format("%02d:%02d elapsed • %d sets", m, s, setsLoggedInSession)
+                    _binding?.tvSessionMeta?.text = String.format(Locale.ROOT, "%02d:%02d elapsed • %d sets", m, s, setsLoggedInSession)
                     elapsedSeconds++
                 }
                 delay(1000L)
@@ -160,7 +162,7 @@ class WorkoutFragment : Fragment() {
                 WorkoutSessionState.updateRest(left)
                 val m = left / 60
                 val s = left % 60
-                _binding?.tvRestCountdown?.text = String.format("Rest %02d:%02d", m, s)
+                _binding?.tvRestCountdown?.text = String.format(Locale.ROOT, "Rest %02d:%02d", m, s)
             }
 
             override fun onFinish() {

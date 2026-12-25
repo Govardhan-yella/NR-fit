@@ -1,5 +1,7 @@
 package com.yourbrand.fitness.ui.progressphoto
 
+import java.util.Locale
+
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
@@ -166,7 +168,7 @@ class ProgressPhotoFragment : Fragment() {
 
     private fun showPhotoSourceDialog() {
         val dialog = BottomSheetDialog(requireContext())
-        val view = layoutInflater.inflate(R.layout.dialog_photo_source, null)
+        val view = layoutInflater.inflate(R.layout.dialog_photo_source, requireView().findViewById(android.R.id.content), false)
         dialog.setContentView(view)
 
         view.findViewById<MaterialButton>(R.id.btnCamera).setOnClickListener {
@@ -262,12 +264,12 @@ class ProgressPhotoAdapter(
             tvDate.text = photo.date.formatDate()
 
             photo.weightKg?.let {
-                tvWeight.text = String.format("%.1f kg", it)
+                tvWeight.text = String.format(Locale.ROOT, "%.1f kg", it)
                 tvWeight.visibility = View.VISIBLE
             } ?: run { tvWeight.visibility = View.GONE }
 
             photo.bodyFatPercent?.let {
-                tvBodyFat.text = String.format("%.1f%%", it)
+                tvBodyFat.text = String.format(Locale.ROOT, "%.1f%%", it)
                 tvBodyFat.visibility = View.VISIBLE
             } ?: run { tvBodyFat.visibility = View.GONE }
 

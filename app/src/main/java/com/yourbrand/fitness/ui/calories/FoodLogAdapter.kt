@@ -44,9 +44,11 @@ class FoodLogAdapter(
         val foodLog = row.foodLog
         val nutritionItem = row.nutritionItem
 
+        val mealLabel = foodLog.mealType.lowercase().replaceFirstChar { it.uppercase() }
+
         if (nutritionItem != null) {
             holder.tvFoodName.text = nutritionItem.name
-            holder.tvMealType.text = foodLog.mealType
+            holder.tvMealType.text = mealLabel
 
             val calories = (nutritionItem.calories * foodLog.quantity).toInt()
             val protein = (nutritionItem.protein * foodLog.quantity).toInt()
@@ -61,7 +63,7 @@ class FoodLogAdapter(
             setFoodIcon(holder.ivFoodIcon, nutritionItem)
         } else {
             holder.tvFoodName.text = holder.tvFoodName.context.getString(R.string.kt_unknown_food)
-            holder.tvMealType.text = foodLog.mealType
+            holder.tvMealType.text = mealLabel
             holder.tvCalories.text = holder.tvCalories.context.resources.getQuantityString(R.plurals.kt_kcal, 0, 0)
             holder.tvProtein.text = holder.tvProtein.context.getString(R.string.kt_macro_p, 0)
             holder.tvCarbs.text = holder.tvCarbs.context.getString(R.string.kt_macro_c, 0)

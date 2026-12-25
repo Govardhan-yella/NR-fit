@@ -43,6 +43,7 @@
             android:layout_marginStart="@dimen/spacing_md"
             android:layout_marginTop="@dimen/spacing_xxs"
             android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textSize="@dimen/text_size_sm"
             android:textColor="@color/nr_on_surface_variant"
             app:layout_constraintStart_toEndOf="@id/ivWaterIcon"
             app:layout_constraintTop_toBottomOf="@id/tvWaterAmount"
@@ -50,8 +51,9 @@
 
         <ImageButton
             android:id="@+id/btnDeleteWater"
-            android:layout_width="@dimen/icon_md"
-            android:layout_height="@dimen/icon_md"
+            android:layout_width="@dimen/button_height_sm"
+            android:layout_height="@dimen/button_height_sm"
+            android:padding="@dimen/spacing_sm"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/delete_food"
             android:src="@drawable/ic_delete_24"

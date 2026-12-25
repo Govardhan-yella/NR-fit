@@ -50,6 +50,7 @@
             android:layout_marginTop="@dimen/spacing_xxs"
             android:text="@string/meal_lunch"
             android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textSize="@dimen/text_size_sm"
             android:textColor="@color/nr_on_surface_variant"
             app:layout_constraintStart_toEndOf="@id/ivFoodIcon"
             app:layout_constraintTop_toBottomOf="@id/tvFoodName"
@@ -68,7 +69,7 @@
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="@color/nr_primary"
             android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnDeleteFood"
             app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Macro indicators -->
@@ -81,7 +82,7 @@
             android:gravity="center_vertical"
             app:layout_constraintStart_toEndOf="@id/ivFoodIcon"
             app:layout_constraintTop_toBottomOf="@id/tvMealType"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintEnd_toStartOf="@id/tvCalories">
 
             <!-- Protein -->
             <TextView
@@ -123,12 +124,12 @@
                 android:textColor="@color/nr_fat" />
         </LinearLayout>
 
-        <!-- Delete button -->
+        <!-- Delete button: 48dp touch target with 24dp icon -->
         <ImageButton
             android:id="@+id/btnDeleteFood"
-            android:layout_width="@dimen/icon_md"
-            android:layout_height="@dimen/icon_md"
-            android:layout_marginStart="@dimen/spacing_xs"
+            android:layout_width="@dimen/button_height_sm"
+            android:layout_height="@dimen/button_height_sm"
+            android:padding="@dimen/spacing_sm"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/delete_food"
             android:src="@drawable/ic_delete_24"

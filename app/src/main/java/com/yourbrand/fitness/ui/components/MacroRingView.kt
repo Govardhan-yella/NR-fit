@@ -41,6 +41,8 @@ class MacroRingView @JvmOverloads constructor(
         strokeWidth = dpToPx(7f)
         strokeCap = Paint.Cap.ROUND
     }
+    private val arcRect = RectF()
+    private val valueBounds = Rect()
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.nr_on_surface)
         textSize = spToPx(13f)
@@ -86,23 +88,22 @@ class MacroRingView @JvmOverloads constructor(
         val radius = (size / 2f) - stroke - dpToPx(2f) - (labelReserve / 2f)
         if (radius <= 0f) return
 
-        val rect = RectF(centerX - radius, centerY - (radius + dpToPx(4f)), centerX + radius, centerY + (radius - dpToPx(4f)))
+        arcRect.set(centerX - radius, centerY - (radius + dpToPx(4f)), centerX + radius, centerY + (radius - dpToPx(4f)))
 
         ringPaint.color = ringColorInt
-        canvas.drawArc(rect, 0f, 360f, false, ringPaint)
+        canvas.drawArc(arcRect, 0f, 360f, false, ringPaint)
 
         val sweepAngle = currentProgress.coerceIn(0f, 1f) * 360f
         progressPaint.color = progressColorInt
-        canvas.drawArc(rect, -90f, sweepAngle, false, progressPaint)
+        canvas.drawArc(arcRect, -90f, sweepAngle, false, progressPaint)
 
         val percentText = "${(currentProgress * 100f).toInt()}%"
-        val valueBounds = Rect()
         valuePaint.getTextBounds(percentText, 0, percentText.length, valueBounds)
-        val valueY = rect.centerY() + (valueBounds.height() / 2f) - dpToPx(1f)
+        val valueY = arcRect.centerY() + (valueBounds.height() / 2f) - dpToPx(1f)
         canvas.drawText(percentText, centerX - valuePaint.measureText(percentText) / 2f, valueY, valuePaint)
 
         val labelText = label.trim()
-        val labelY = (rect.bottom + dpToPx(20f)).coerceAtMost(height - dpToPx(2f))
+        val labelY = (arcRect.bottom + dpToPx(20f)).coerceAtMost(height - dpToPx(2f))
         canvas.drawText(labelText, centerX - labelPaint.measureText(labelText) / 2f, labelY, labelPaint)
     }
 

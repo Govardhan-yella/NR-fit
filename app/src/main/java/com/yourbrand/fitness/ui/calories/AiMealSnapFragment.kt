@@ -158,7 +158,7 @@ class AiMealSnapFragment : Fragment() {
         binding.layoutPhotoPreview.visibility = View.VISIBLE
         binding.layoutAnalysisResult.visibility = View.GONE
         binding.btnAnalyze.isEnabled = true
-        binding.btnAnalyze.text = "Analyze Meal"
+        binding.btnAnalyze.text = getString(R.string.kt_analyze_meal)
     }
 
     private fun resetToCameraView() {
@@ -172,13 +172,13 @@ class AiMealSnapFragment : Fragment() {
     private fun analyzeMealPhoto() {
         capturedImageUri?.let { uri ->
             binding.btnAnalyze.isEnabled = false
-            binding.btnAnalyze.text = "Analyzing..."
+            binding.btnAnalyze.text = getString(R.string.kt_analyzing)
 
             // Show loading state
             binding.layoutAnalysisResult.visibility = View.VISIBLE
             binding.layoutPhotoPreview.visibility = View.GONE
             binding.progressAnalysis.visibility = View.VISIBLE
-            binding.tvAnalysisStatus.text = "AI is analyzing your meal..."
+            binding.tvAnalysisStatus.text = getString(R.string.kt_ai_analyzing)
 
             // Simulate AI analysis with realistic delay
             lifecycleScope.launch {
@@ -240,16 +240,16 @@ class AiMealSnapFragment : Fragment() {
         binding.cardAnalysisResult.visibility = View.VISIBLE
 
         binding.tvDetectedMealName.text = result.mealName
-        binding.tvConfidence.text = "Confidence: ${(result.confidence * 100).toInt()}%"
+        binding.tvConfidence.text = getString(R.string.kt_confidence, (result.confidence * 100).toInt())
 
-        binding.tvCaloriesResult.text = "${result.calories.toInt()} kcal"
-        binding.tvProteinResult.text = "${result.protein.toInt()}g"
-        binding.tvCarbsResult.text = "${result.carbs.toInt()}g"
-        binding.tvFatResult.text = "${result.fat.toInt()}g"
+        binding.tvCaloriesResult.text = resources.getQuantityString(R.plurals.kt_kcal, result.calories.toInt(), result.calories.toInt())
+        binding.tvProteinResult.text = getString(R.string.kt_grams, result.protein.toInt())
+        binding.tvCarbsResult.text = getString(R.string.kt_grams, result.carbs.toInt())
+        binding.tvFatResult.text = getString(R.string.kt_grams, result.fat.toInt())
 
-        binding.tvFiberResult.text = "${result.fiber.toInt()}g"
-        binding.tvSugarResult.text = "${result.sugar.toInt()}g"
-        binding.tvSodiumResult.text = "${result.sodium.toInt()}mg"
+        binding.tvFiberResult.text = getString(R.string.kt_grams, result.fiber.toInt())
+        binding.tvSugarResult.text = getString(R.string.kt_grams, result.sugar.toInt())
+        binding.tvSodiumResult.text = getString(R.string.kt_milligrams, result.sodium.toInt())
 
         binding.tvIngredientsDetected.text = result.ingredients
 
@@ -264,7 +264,7 @@ class AiMealSnapFragment : Fragment() {
 
         multipliers.forEachIndexed { index, multiplier ->
             val chip = com.google.android.material.chip.Chip(requireContext()).apply {
-                text = "${multiplier}x"
+                text = getString(R.string.kt_multiplier, multiplier.toString())
                 isCheckable = true
                 setOnCheckedChangeListener { _, isChecked ->
                     if (isChecked) {
@@ -283,20 +283,20 @@ class AiMealSnapFragment : Fragment() {
     }
 
     private fun updateMacrosForMultiplier(baseResult: AiMealAnalysisResult, multiplier: Float) {
-        binding.tvCaloriesResult.text = "${(baseResult.calories * multiplier).toInt()} kcal"
-        binding.tvProteinResult.text = "${(baseResult.protein * multiplier).toInt()}g"
-        binding.tvCarbsResult.text = "${(baseResult.carbs * multiplier).toInt()}g"
-        binding.tvFatResult.text = "${(baseResult.fat * multiplier).toInt()}g"
-        binding.tvFiberResult.text = "${(baseResult.fiber * multiplier).toInt()}g"
-        binding.tvSugarResult.text = "${(baseResult.sugar * multiplier).toInt()}g"
-        binding.tvSodiumResult.text = "${(baseResult.sodium * multiplier).toInt()}mg"
+        binding.tvCaloriesResult.text = resources.getQuantityString(R.plurals.kt_kcal, (baseResult.calories * multiplier).toInt(), (baseResult.calories * multiplier).toInt())
+        binding.tvProteinResult.text = getString(R.string.kt_grams, (baseResult.protein * multiplier).toInt())
+        binding.tvCarbsResult.text = getString(R.string.kt_grams, (baseResult.carbs * multiplier).toInt())
+        binding.tvFatResult.text = getString(R.string.kt_grams, (baseResult.fat * multiplier).toInt())
+        binding.tvFiberResult.text = getString(R.string.kt_grams, (baseResult.fiber * multiplier).toInt())
+        binding.tvSugarResult.text = getString(R.string.kt_grams, (baseResult.sugar * multiplier).toInt())
+        binding.tvSodiumResult.text = getString(R.string.kt_milligrams, (baseResult.sodium * multiplier).toInt())
     }
 
     private fun showAnalysisError() {
         binding.progressAnalysis.visibility = View.GONE
-        binding.tvAnalysisStatus.text = "Analysis failed. Try a clearer photo."
+        binding.tvAnalysisStatus.text = getString(R.string.kt_analysis_failed)
         binding.btnAnalyze.isEnabled = true
-        binding.btnAnalyze.text = "Retry Analysis"
+        binding.btnAnalyze.text = getString(R.string.kt_retry_analysis)
     }
 
     private fun logAnalyzedMeal() {

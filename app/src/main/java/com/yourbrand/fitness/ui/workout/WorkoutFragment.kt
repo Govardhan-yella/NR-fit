@@ -168,7 +168,7 @@ class WorkoutFragment : Fragment() {
             override fun onFinish() {
                 restRemainingSeconds = 0
                 WorkoutSessionState.updateRest(0)
-                _binding?.tvRestCountdown?.text = "Rest Complete — Next Set!"
+                _binding?.tvRestCountdown?.text = getString(R.string.kt_rest_complete)
                 context?.getSystemService(Vibrator::class.java)
                     ?.vibrate(VibrationEffect.createOneShot(120, VibrationEffect.DEFAULT_AMPLITUDE))
             }
@@ -179,7 +179,7 @@ class WorkoutFragment : Fragment() {
         restTimer?.cancel()
         restRemainingSeconds = 0
         WorkoutSessionState.updateRest(0)
-        _binding?.tvRestCountdown?.text = "Rest Timer Ready (90s)"
+        _binding?.tvRestCountdown?.text = getString(R.string.kt_rest_ready)
     }
 
     private fun completeExercise(exercise: Exercise, sets: List<SetLog>) {

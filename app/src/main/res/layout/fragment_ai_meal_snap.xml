@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background">
+>
 
     <!-- Top Toolbar -->
     <com.google.android.material.appbar.MaterialToolbar
@@ -34,6 +34,7 @@
         app:layout_constraintTop_toBottomOf="@id/toolbarMealSnap">
 
         <ImageView
+            android:contentDescription="@string/meal_photo"
             android:layout_width="@dimen/icon_3xl"
             android:layout_height="@dimen/icon_3xl"
             android:src="@drawable/ic_photo_camera_24"
@@ -43,7 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_lg"
-            android:text="Snap Your Meal"
+            android:text="@string/ui_snap_your_meal"
             android:textAppearance="?attr/textAppearanceHeadlineSmall"
             android:textColor="@color/nr_on_surface"
             android:textStyle="bold" />
@@ -54,7 +55,7 @@
             android:layout_marginTop="@dimen/spacing_md"
             android:gravity="center"
             android:paddingHorizontal="@dimen/spacing_xl"
-            android:text="Take a photo of your meal and let AI estimate macros instantly"
+            android:text="@string/ui_take_a_photo_of_your_meal_and_let_ai_estimate_ma"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="@color/nr_on_surface_variant" />
 
@@ -74,7 +75,7 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_md"
                 android:layout_weight="1"
-                android:text="Take Photo"
+                android:text="@string/take_photo"
                 app:icon="@drawable/ic_photo_camera_24"
                 app:iconSize="@dimen/icon_size_md" />
 
@@ -86,7 +87,7 @@
                 android:layout_height="@dimen/btn_height_lg"
                 android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
-                android:text="Choose Photo"
+                android:text="@string/ui_choose_photo"
                 app:icon="@drawable/ic_photo_library_24"
                 app:iconSize="@dimen/icon_size_md" />
         </LinearLayout>
@@ -106,6 +107,7 @@
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ivMealPhoto"
+                        android:contentDescription="@string/meal_photo"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -130,7 +132,7 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_md"
                 android:layout_weight="1"
-                android:text="Retake"
+                android:text="@string/ui_retake"
                 app:icon="@drawable/ic_photo_camera_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
@@ -142,7 +144,7 @@
                 android:layout_height="@dimen/btn_height_lg"
                 android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
-                android:text="Analyze Meal"
+                android:text="@string/ui_analyze_meal"
                 app:icon="@drawable/ic_bolt_24"
                 app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
@@ -188,7 +190,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginBottom="@dimen/spacing_xl"
-                    android:text="AI is analyzing your meal..."
+                    android:text="@string/ui_ai_is_analyzing_your_meal"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="@color/nr_on_surface" />
 
@@ -232,7 +234,7 @@
                                         android:autoSizeMinTextSize="16sp"
                                         android:autoSizeMaxTextSize="24sp"
                                         android:autoSizeStepGranularity="1sp"
-                                        android:text="Meal Name"
+                                        android:text="@string/ui_meal_name"
                                         android:textAppearance="?attr/textAppearanceHeadlineSmall"
                                         android:textColor="@color/nr_on_surface"
                                         android:textStyle="bold" />
@@ -242,7 +244,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="@dimen/spacing_xxs"
-                                        android:text="Confidence: 0%"
+                                        android:text="@string/ui_confidence_0"
                                         android:textAppearance="?attr/textAppearanceBodySmall"
                                         android:textColor="@color/nr_on_surface_variant" />
                                 </LinearLayout>
@@ -259,7 +261,7 @@
                                     android:fontFeatureSettings="tnum"
                                     android:paddingHorizontal="@dimen/spacing_md"
                                     android:paddingVertical="@dimen/spacing_xs"
-                                    android:text="0 kcal"
+                                    android:text="@string/ui_n_0_kcal"
                                     android:textColor="@color/nr_on_primary"
                                     android:textSize="@dimen/text_md"
                                     android:textStyle="bold" />
@@ -285,7 +287,7 @@
                                         style="@style/TextAppearance.NRfit.MicroLabel"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="PROTEIN" />
+                                        android:text="@string/ui_protein_2" />
 
                                     <TextView
                                         android:id="@+id/tvProteinResult"
@@ -297,7 +299,7 @@
                                         android:autoSizeMaxTextSize="24sp"
                                         android:autoSizeStepGranularity="1sp"
                                         android:fontFeatureSettings="tnum"
-                                        android:text="0g"
+                                        android:text="@string/ui_n_0g"
                                         android:textColor="@color/nr_primary"
                                         android:textSize="@dimen/text_lg"
                                         android:textStyle="bold" />
@@ -315,7 +317,7 @@
                                         style="@style/TextAppearance.NRfit.MicroLabel"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="CARBS" />
+                                        android:text="@string/ui_carbs_2" />
 
                                     <TextView
                                         android:id="@+id/tvCarbsResult"
@@ -327,7 +329,7 @@
                                         android:autoSizeMaxTextSize="24sp"
                                         android:autoSizeStepGranularity="1sp"
                                         android:fontFeatureSettings="tnum"
-                                        android:text="0g"
+                                        android:text="@string/ui_n_0g"
                                         android:textColor="@color/carbscolor"
                                         android:textSize="@dimen/text_lg"
                                         android:textStyle="bold" />
@@ -345,7 +347,7 @@
                                         style="@style/TextAppearance.NRfit.MicroLabel"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="FAT" />
+                                        android:text="@string/ui_fat_2" />
 
                                     <TextView
                                         android:id="@+id/tvFatResult"
@@ -357,7 +359,7 @@
                                         android:autoSizeMaxTextSize="24sp"
                                         android:autoSizeStepGranularity="1sp"
                                         android:fontFeatureSettings="tnum"
-                                        android:text="0g"
+                                        android:text="@string/ui_n_0g"
                                         android:textColor="@color/fatcolor"
                                         android:textSize="@dimen/text_lg"
                                         android:textStyle="bold" />
@@ -384,7 +386,7 @@
                                         style="@style/TextAppearance.NRfit.MicroLabel"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="FIBER" />
+                                        android:text="@string/ui_fiber" />
 
                                     <TextView
                                         android:id="@+id/tvFiberResult"
@@ -392,7 +394,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="@dimen/spacing_xxs"
                                         android:fontFeatureSettings="tnum"
-                                        android:text="0g"
+                                        android:text="@string/ui_n_0g"
                                         android:textColor="@color/nr_on_surface"
                                         android:textSize="@dimen/text_md"
                                         android:textStyle="bold" />
@@ -410,7 +412,7 @@
                                         style="@style/TextAppearance.NRfit.MicroLabel"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="SUGAR" />
+                                        android:text="@string/ui_sugar" />
 
                                     <TextView
                                         android:id="@+id/tvSugarResult"
@@ -418,7 +420,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="@dimen/spacing_xxs"
                                         android:fontFeatureSettings="tnum"
-                                        android:text="0g"
+                                        android:text="@string/ui_n_0g"
                                         android:textColor="@color/nr_on_surface"
                                         android:textSize="@dimen/text_md"
                                         android:textStyle="bold" />
@@ -436,7 +438,7 @@
                                         style="@style/TextAppearance.NRfit.MicroLabel"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="SODIUM" />
+                                        android:text="@string/ui_sodium" />
 
                                     <TextView
                                         android:id="@+id/tvSodiumResult"
@@ -444,7 +446,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="@dimen/spacing_xxs"
                                         android:fontFeatureSettings="tnum"
-                                        android:text="0mg"
+                                        android:text="@string/ui_n_0mg"
                                         android:textColor="@color/nr_on_surface"
                                         android:textSize="@dimen/text_md"
                                         android:textStyle="bold" />
@@ -456,14 +458,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/spacing_md"
-                                android:text="DETECTED INGREDIENTS" />
+                                android:text="@string/ui_detected_ingredients" />
 
                             <TextView
                                 android:id="@+id/tvIngredientsDetected"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/spacing_xxs"
-                                android:text="Ingredients will appear here"
+                                android:text="@string/ui_ingredients_will_appear_here"
                                 android:textAppearance="?attr/textAppearanceBodySmall"
                                 android:textColor="@color/nr_on_surface_variant" />
 
@@ -473,7 +475,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/spacing_md"
-                                android:text="SERVING MULTIPLIER" />
+                                android:text="@string/ui_serving_multiplier" />
 
                             <com.google.android.material.chip.ChipGroup
                                 android:id="@+id/chipGroupServingMultiplier"
@@ -494,7 +496,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/spacing_md"
-                                android:text="LOG TO MEAL" />
+                                android:text="@string/ui_log_to_meal" />
 
                             <HorizontalScrollView
                                 android:layout_width="match_parent"
@@ -519,21 +521,21 @@
                                         style="@style/Widget.NRfit.Chip.Filter"
                                         android:layout_width="wrap_content"
                                         android:layout_height="@dimen/chip_height"
-                                        android:text="Breakfast" />
+                                        android:text="@string/meal_breakfast" />
 
                                     <com.google.android.material.chip.Chip
                                         android:id="@+id/chipMealLunch"
                                         style="@style/Widget.NRfit.Chip.Filter"
                                         android:layout_width="wrap_content"
                                         android:layout_height="@dimen/chip_height"
-                                        android:text="Lunch" />
+                                        android:text="@string/meal_lunch" />
 
                                     <com.google.android.material.chip.Chip
                                         android:id="@+id/chipMealDinner"
                                         style="@style/Widget.NRfit.Chip.Filter"
                                         android:layout_width="wrap_content"
                                         android:layout_height="@dimen/chip_height"
-                                        android:text="Dinner" />
+                                        android:text="@string/meal_dinner" />
 
                                     <com.google.android.material.chip.Chip
                                         android:id="@+id/chipMealSnack"
@@ -541,7 +543,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="@dimen/chip_height"
                                         android:checked="true"
-                                        android:text="Snack" />
+                                        android:text="@string/meal_snack" />
                                 </com.google.android.material.chip.ChipGroup>
                             </HorizontalScrollView>
                         </LinearLayout>
@@ -580,7 +582,7 @@
                 android:layout_height="@dimen/btn_height_lg"
                 android:minHeight="@dimen/btn_height_lg"
                 android:layout_weight="1"
-                android:text="Log This Meal"
+                android:text="@string/ui_log_this_meal"
                 app:icon="@drawable/ic_check_24"
                 app:iconSize="@dimen/icon_size_md" />
         </LinearLayout>

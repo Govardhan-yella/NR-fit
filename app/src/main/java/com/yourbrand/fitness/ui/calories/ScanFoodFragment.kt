@@ -344,7 +344,7 @@ class ScanFoodFragment : Fragment() {
 
     private fun fetchProductInfo(barcode: String) {
         binding.progressBar.visibility = View.VISIBLE
-        binding.tvScanStatusPill.text = "Looking up $barcode..."
+        binding.tvScanStatusPill.text = getString(R.string.kt_looking_up_barcode, barcode)
         lifecycleScope.launch {
             try {
                 val response = withContext(Dispatchers.IO) {
@@ -366,7 +366,7 @@ class ScanFoodFragment : Fragment() {
     }
 
     private fun showNotFoundFallback(barcode: String) {
-        binding.tvScanStatusPill.text = "Not found • Try search or manual"
+        binding.tvScanStatusPill.text = getString(R.string.kt_not_found_try)
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Product Not Found")
             .setMessage("Barcode $barcode wasn't found in OpenFoodFacts. Search by product name or log it manually?")
@@ -445,7 +445,7 @@ class ScanFoodFragment : Fragment() {
         binding.chipGroupServing.check(R.id.chipServOne)
 
         binding.tvResultName.text = result.name
-        binding.tvResultServingInfo.text = "Base: ${result.servingSize.toInt()} ${result.servingUnit}"
+        binding.tvResultServingInfo.text = getString(R.string.kt_base_serving, result.servingSize.toInt(), result.servingUnit)
         refreshDisplayedMacros()
 
         if (!result.imageUrl.isNullOrBlank()) {
@@ -462,7 +462,7 @@ class ScanFoodFragment : Fragment() {
         binding.scanningLine.visibility = View.GONE
         binding.tvScanInstruction.visibility = View.GONE
         binding.scanControlsPill.visibility = View.GONE
-        binding.tvScanStatusPill.text = "Product Ready"
+        binding.tvScanStatusPill.text = getString(R.string.kt_product_ready)
 
         vibrator?.vibrate(VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE))
     }
@@ -470,7 +470,7 @@ class ScanFoodFragment : Fragment() {
     private fun refreshDisplayedMacros() {
         val r = currentResult ?: return
         val m = selectedMultiplier
-        binding.tvResultCaloriesBadge.text = "${(r.calories * m).toInt()} kcal"
+        binding.tvResultCaloriesBadge.text = resources.getQuantityString(R.plurals.kt_kcal, (r.calories * m).toInt(), (r.calories * m).toInt())
         binding.tvResultMacros.text = String.format(Locale.ROOT, 
             "P: %.0fg  •  C: %.0fg  •  F: %.0fg",
             r.protein * m, r.carbs * m, r.fat * m
@@ -529,7 +529,7 @@ class ScanFoodFragment : Fragment() {
             return
         }
         isFlashOn = !isFlashOn
-        binding.btnFlashToggle.text = "Flash"
+        binding.btnFlashToggle.text = getString(R.string.ui_flash)
         binding.btnFlashToggle.icon = ContextCompat.getDrawable(
             requireContext(),
             if (isFlashOn) R.drawable.ic_flash_on_24 else R.drawable.ic_flash_off_24
@@ -549,7 +549,7 @@ class ScanFoodFragment : Fragment() {
         binding.scanningLine.visibility = View.VISIBLE
         binding.tvScanInstruction.visibility = View.VISIBLE
         binding.scanControlsPill.visibility = View.VISIBLE
-        binding.tvScanStatusPill.text = "Align barcode inside frame"
+        binding.tvScanStatusPill.text = getString(R.string.ui_align_barcode_inside_frame)
         startScanningAnimation()
     }
 
@@ -601,7 +601,7 @@ class ScanFoodFragment : Fragment() {
 
     private fun searchProductsByName(query: String) {
         binding.progressBar.visibility = View.VISIBLE
-        binding.tvScanStatusPill.text = "Searching \"$query\"..."
+        binding.tvScanStatusPill.text = getString(R.string.kt_searching_query, query)
         lifecycleScope.launch {
             try {
                 // Search Open Food Facts (packaged/branded foods)

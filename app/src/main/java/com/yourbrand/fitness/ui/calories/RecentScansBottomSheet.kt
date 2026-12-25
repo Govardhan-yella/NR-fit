@@ -10,7 +10,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
@@ -32,7 +34,7 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
     private val viewModel: FoodEntryViewModel by viewModels {
         ViewModelFactory { FoodEntryViewModel(FitnessApplication.repository(requireContext())) }
     }
-    private val recentItems = mutableListOf<RecentItem>()
+    private var recentItems: List<RecentItem> = emptyList()
     private var adapter: RecentAdapter? = null
 
     override fun onCreateView(
@@ -48,7 +50,7 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.recyclerRecentScans.layoutManager = LinearLayoutManager(requireContext())
-        adapter = RecentAdapter(recentItems) { item ->
+        adapter = RecentAdapter { item ->
             reAddItem(item)
         }
         binding.recyclerRecentScans.adapter = adapter
@@ -75,15 +77,14 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
                 )
             }
 
-            recentItems.clear()
-            recentItems.addAll(items)
-            adapter?.notifyDataSetChanged()
+            recentItems = items
+            adapter?.submitList(items)
 
             binding.tvEmptyState.visibility = if (recentItems.isEmpty()) View.VISIBLE else View.GONE
             binding.recyclerRecentScans.visibility = if (recentItems.isEmpty()) View.GONE else View.VISIBLE
         } catch (e: Exception) {
             binding.tvEmptyState.visibility = View.VISIBLE
-            binding.tvEmptyState.text = "Error loading history"
+            binding.tvEmptyState.text = getString(R.string.kt_error_loading_history)
         }
     }
 
@@ -141,9 +142,8 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
     )
 
     class RecentAdapter(
-        private val items: List<RecentItem>,
         private val onReAdd: (RecentItem) -> Unit
-    ) : RecyclerView.Adapter<RecentAdapter.ViewHolder>() {
+    ) : ListAdapter<RecentScansBottomSheet.RecentItem, RecentAdapter.ViewHolder>(DIFF) {
 
         inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
             val tvName: TextView = view.findViewById(R.id.tvScanName)
@@ -160,9 +160,9 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
         }
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-            val item = items[position]
+            val item = getItem(position)
             holder.tvName.text = item.name
-            holder.tvMacros.text = "P:${item.protein.toInt()}g C:${item.carbs.toInt()}g F:${item.fat.toInt()}g | ${item.calories} kcal"
+            holder.tvMacros.text = holder.tvMacros.context.resources.getQuantityString(R.plurals.kt_macros_summary, item.calories, item.protein.toInt(), item.carbs.toInt(), item.fat.toInt(), item.calories)
             holder.tvMealType.text = item.mealType.uppercase()
             holder.tvMealType.setBackgroundResource(
                 when (item.mealType) {
@@ -181,6 +181,14 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
             holder.btnReAdd.setOnClickListener { onReAdd(item) }
         }
 
-        override fun getItemCount(): Int = items.size
+        companion object {
+            private val DIFF = object : DiffUtil.ItemCallback<RecentItem>() {
+                override fun areItemsTheSame(oldItem: RecentItem, newItem: RecentItem): Boolean =
+                    oldItem.name == newItem.name && oldItem.loggedAt == newItem.loggedAt
+
+                override fun areContentsTheSame(oldItem: RecentItem, newItem: RecentItem): Boolean =
+                    oldItem == newItem
+            }
+        }
     }
 }

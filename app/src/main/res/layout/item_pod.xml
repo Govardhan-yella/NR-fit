@@ -28,7 +28,7 @@
                 android:layout_height="@dimen/icon_xl"
                 android:src="@drawable/ic_group_24"
                 app:tint="@color/nr_primary"
-                android:contentDescription="Pod icon" />
+                android:contentDescription="@string/ui_pod_icon" />
 
             <!-- Private badge -->
             <ImageView
@@ -40,7 +40,7 @@
                 android:padding="@dimen/spacing_xxs"
                 app:tint="@android:color/white"
                 android:visibility="gone"
-                android:contentDescription="Private" />
+                android:contentDescription="@string/ui_private" />
 
         </FrameLayout>
 
@@ -55,7 +55,7 @@
                 android:id="@+id/tvPodName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pod Name"
+                android:text="@string/ui_pod_name"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xxs"
-                android:text="Pod description goes here"
+                android:text="@string/ui_pod_description_goes_here"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="@color/nr_on_surface_variant" />
 
@@ -80,10 +80,10 @@
                     android:id="@+id/tvMemberCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="12 members"
+                    android:text="@string/ui_n_12_members"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="@color/nr_on_surface_variant"
-                    android:drawableStart="@drawable/ic_person_24"
+                    app:drawableStartCompat="@drawable/ic_person_24"
                     android:drawablePadding="@dimen/spacing_xxs" />
 
                 <TextView
@@ -91,7 +91,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_md"
-                    android:text="Public"
+                    android:text="@string/ui_public"
                     android:textAppearance="?attr/textAppearanceLabelSmall"
                     android:textColor="@color/nr_on_surface_variant"
                     android:background="@drawable/chip_outline_background"
@@ -109,7 +109,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/btn_height_lg"
             android:minHeight="@dimen/btn_height_lg"
-            android:text="Join"
+            android:text="@string/ui_join"
             android:textAllCaps="false" />
 
     </LinearLayout>

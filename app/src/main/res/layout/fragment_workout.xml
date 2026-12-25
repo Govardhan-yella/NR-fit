@@ -4,7 +4,7 @@
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background">
+>
 
     <!-- Header -->
     <com.google.android.material.appbar.MaterialToolbar
@@ -41,7 +41,7 @@
                 style="@style/TextAppearance.NRfit.TitleLarge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="StrongLifts 5×5"
+                android:text="@string/ui_stronglifts_5_5"
                 android:textColor="@color/nr_on_surface" />
 
             <TextView
@@ -51,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xs"
                 android:fontFeatureSettings="tnum"
-                android:text="00:00 elapsed • 0 sets"
+                android:text="@string/ui_n_00_00_elapsed_0_sets"
                 android:textColor="@color/nr_on_surface_variant" />
 
             <!-- Session Action Buttons -->
@@ -124,11 +124,11 @@
             <TextView
                 android:id="@+id/tvRestCountdown"
                 style="@style/TextAppearance.NRfit.Metric"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:fontFeatureSettings="tnum"
-                android:text="01:30"
+                android:text="@string/ui_n_01_30"
                 android:textColor="@color/nr_primary" />
 
             <LinearLayout
@@ -179,37 +179,23 @@
         app:layout_constraintTop_toBottomOf="@id/cardRestTimer" />
 
     <!-- Empty State -->
-    <LinearLayout
+    <TextView
         android:id="@+id/emptyExercisesContainer"
+        style="@style/TextAppearance.NRfit.BodyMedium"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:drawablePadding="@dimen/spacing_md"
         android:gravity="center"
-        android:orientation="vertical"
         android:paddingHorizontal="@dimen/screen_margin_horizontal"
+        android:text="@string/no_exercises_found"
+        android:textColor="@color/nr_on_surface_variant"
         android:visibility="gone"
+        app:drawableTopCompat="@drawable/ic_fitness_center_24"
+        app:drawableTint="@color/nr_on_surface_variant"
         app:layout_constraintBottom_toTopOf="@id/buttonFinishSession"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardRestTimer">
-
-        <ImageView
-            android:layout_width="@dimen/icon_lg"
-            android:layout_height="@dimen/icon_lg"
-            android:contentDescription="@string/content_desc_empty_state"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_fitness_center_24"
-            app:tint="@color/nr_on_surface_variant" />
-
-        <TextView
-            android:id="@+id/tvEmptyExercises"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:gravity="center"
-            android:text="@string/no_exercises_found"
-            style="@style/TextAppearance.NRfit.BodyMedium"
-            android:textColor="@color/nr_on_surface_variant" />
-    </LinearLayout>
+        app:layout_constraintTop_toBottomOf="@id/cardRestTimer" />
 
     <!-- Bottom: Finish session button (primary color, full width) -->
     

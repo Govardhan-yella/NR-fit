@@ -4,7 +4,6 @@
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -34,14 +33,14 @@
                     style="@style/TextAppearance.NRfit.MicroLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TODAY'S BRIEF" />
+                    android:text="@string/ui_today_s_brief" />
 
                 <TextView
                     android:id="@+id/tvWelcome"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xxs"
-                    android:text="Ready to train"
+                    android:text="@string/ui_ready_to_train"
                     style="@style/TextAppearance.NRfit.HeadlineMedium"
                     android:textColor="@color/nr_on_surface"
                     android:textStyle="bold" />
@@ -73,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/spacing_xs"
                     android:fontFeatureSettings="tnum"
-                    android:text="0d"
+                    android:text="@string/ui_n_0d"
                     android:textColor="@color/nr_on_surface"
                     android:textSize="@dimen/text_size_sm"
                     android:textStyle="bold" />
@@ -136,7 +135,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="NEXT SESSION" />
+                        android:text="@string/ui_next_session" />
 
                     <TextView
                         android:id="@+id/tvPhaseBadge"
@@ -145,7 +144,7 @@
                         android:background="@drawable/chip_background"
                         android:paddingHorizontal="@dimen/chip_padding_horizontal"
                         android:paddingVertical="@dimen/spacing_xs"
-                        android:text="Accumulation • Wk 1"
+                        android:text="@string/ui_accumulation_wk_1"
                         android:textColor="@color/nr_primary"
                         android:textSize="@dimen/text_size_xs"
                         android:textStyle="bold" />
@@ -156,7 +155,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="StrongLifts 5x5"
+                    android:text="@string/ui_stronglifts_5x5"
                     style="@style/TextAppearance.NRfit.TitleLarge"
                     android:textColor="@color/nr_on_surface"
                     android:textStyle="bold" />
@@ -166,7 +165,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xxs"
-                    android:text="45 min • Progressive overload"
+                    android:text="@string/ui_n_45_min_progressive_overload"
                     style="@style/TextAppearance.NRfit.BodyMedium"
                     android:textColor="@color/nr_on_surface_variant" />
 
@@ -185,7 +184,7 @@
                         android:minHeight="@dimen/btn_height_lg"
                         android:layout_marginEnd="@dimen/spacing_sm"
                         android:layout_weight="1"
-                        android:text="Start Session"
+                        android:text="@string/ui_start_session"
                         app:icon="@drawable/ic_fitness_center_24"
                         app:iconSize="@dimen/icon_size_md" />
 
@@ -197,7 +196,7 @@
                         android:layout_height="@dimen/btn_height_lg"
                         android:minHeight="@dimen/btn_height_lg"
                         android:layout_marginStart="@dimen/spacing_sm"
-                        android:text="Programs" />
+                        android:text="@string/programs" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -240,7 +239,7 @@
                             style="@style/TextAppearance.NRfit.MicroLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="DAILY FUEL" />
+                            android:text="@string/ui_daily_fuel_2" />
 
                         <TextView
                             android:id="@+id/tvCalories"
@@ -248,7 +247,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xs"
-                            android:text="0 / 2000 kcal"
+                            android:text="@string/ui_n_0_2000_kcal"
                             android:textColor="@color/nr_on_surface"
                             android:textSize="@dimen/text_size_xl" />
 
@@ -259,7 +258,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xs"
                             android:fontFeatureSettings="tnum"
-                            android:text="P 0g • C 0g • F 0g"
+                            android:text="@string/ui_p_0g_c_0g_f_0g"
                             android:textColor="@color/nr_on_surface_variant"
                             android:textSize="@dimen/text_size_sm"
                             android:textStyle="bold" />
@@ -273,7 +272,7 @@
                         android:fontFeatureSettings="tnum"
                         android:paddingHorizontal="@dimen/chip_padding_horizontal"
                         android:paddingVertical="@dimen/spacing_xs"
-                        android:text="2000 left"
+                        android:text="@string/ui_n_2000_left"
                         android:textColor="@color/nr_primary"
                         android:textSize="@dimen/text_size_sm"
                         android:textStyle="bold" />
@@ -329,7 +328,7 @@
                         android:layout_weight="1"
                         android:maxLines="1"
                         android:minHeight="@dimen/btn_height_lg"
-                        android:text="Scan"
+                        android:text="@string/ui_scan"
                         android:textSize="@dimen/text_size_xs"
                         app:icon="@drawable/ic_barcode_scanner_24"
                         app:iconSize="@dimen/icon_size_sm" />
@@ -343,7 +342,7 @@
                         android:layout_weight="1"
                         android:maxLines="1"
                         android:minHeight="@dimen/btn_height_lg"
-                        android:text="Log Meal"
+                        android:text="@string/ui_log_meal"
                         android:textSize="@dimen/text_size_xs"
                         app:icon="@drawable/ic_add_24"
                         app:iconSize="@dimen/icon_size_sm" />
@@ -381,25 +380,15 @@
                     android:orientation="vertical"
                     android:padding="@dimen/card_padding_md">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        style="@style/TextAppearance.NRfit.MicroLabel"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:drawablePadding="@dimen/spacing_xs"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <ImageView
-                            android:layout_width="@dimen/icon_size_sm"
-                            android:layout_height="@dimen/icon_size_sm"
-                            android:contentDescription="@string/content_desc_water" android:src="@drawable/ic_water_drop_24"
-                            app:tint="@color/watercolor" />
-
-                        <TextView
-                            style="@style/TextAppearance.NRfit.MicroLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/spacing_xs"
-                            android:text="HYDRATION" />
-                    </LinearLayout>
+                        android:text="@string/hydration"
+                        app:drawableStartCompat="@drawable/ic_water_drop_24"
+                        app:drawableTint="@color/watercolor" />
 
                     <TextView
                         android:id="@+id/tvWidgetWaterValue"
@@ -407,7 +396,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
                         android:fontFeatureSettings="tnum"
-                        android:text="0.0 / 4.0 L"
+                        android:text="@string/ui_n_0_0_4_0_l"
                         style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
@@ -441,7 +430,7 @@
                             android:maxLines="1"
                             android:minHeight="@dimen/btn_height_lg"
                             android:paddingHorizontal="@dimen/spacing_xs"
-                            android:text="+250 ml"
+                            android:text="@string/ui_n_250_ml"
                             android:textColor="@color/watercolor"
                             android:textSize="@dimen/text_size_xs"
                             android:textStyle="bold" />
@@ -458,7 +447,7 @@
                             android:maxLines="1"
                             android:minHeight="@dimen/btn_height_lg"
                             android:paddingHorizontal="@dimen/spacing_xs"
-                            android:text="+500 ml"
+                            android:text="@string/ui_n_500_ml"
                             android:textColor="@color/watercolor"
                             android:textSize="@dimen/text_size_xs"
                             android:textStyle="bold" />
@@ -492,7 +481,7 @@
                         style="@style/TextAppearance.NRfit.MicroLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="BODY WEIGHT" />
+                        android:text="@string/ui_body_weight_2" />
 
                     <TextView
                         android:id="@+id/textCurrentWeight"
@@ -500,7 +489,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
                         android:fontFeatureSettings="tnum"
-                        android:text="75.0 kg"
+                        android:text="@string/ui_n_75_0_kg"
                         style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
@@ -511,7 +500,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
                         android:fontFeatureSettings="tnum"
-                        android:text="Target: 70 kg"
+                        android:text="@string/ui_target_70_kg"
                         style="@style/TextAppearance.NRfit.BodyMedium"
                         android:textColor="@color/nr_on_surface_variant" />
 
@@ -523,7 +512,7 @@
                         android:layout_height="@dimen/btn_height_lg"
                         android:minHeight="@dimen/btn_height_lg"
                         android:layout_marginTop="@dimen/spacing_md"
-                        android:text="Log Weight"
+                        android:text="@string/ui_log_weight"
                         android:textColor="@color/nr_primary"
                         android:textSize="@dimen/text_size_xs"
                         android:textStyle="bold" />
@@ -564,7 +553,7 @@
                         style="@style/TextAppearance.NRfit.MicroLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="SESSIONS" />
+                        android:text="@string/ui_sessions" />
 
                     <TextView
                         android:id="@+id/textTotalWorkouts"
@@ -572,7 +561,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
                         android:fontFeatureSettings="tnum"
-                        android:text="0"
+                        android:text="@string/ui_n_0"
                         style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
@@ -604,7 +593,7 @@
                         style="@style/TextAppearance.NRfit.MicroLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="BEST 1RM PR" />
+                        android:text="@string/ui_best_1rm_pr" />
 
                     <TextView
                         android:id="@+id/tvTopPRValue"
@@ -614,7 +603,7 @@
                         android:ellipsize="end"
                         android:fontFeatureSettings="tnum"
                         android:maxLines="1"
-                        android:text="Tap to view"
+                        android:text="@string/ui_tap_to_view"
                         style="@style/TextAppearance.NRfit.TitleLarge"
                         android:textColor="@color/nr_primary"
                         android:textStyle="bold" />
@@ -628,7 +617,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/spacing_sm"
-            android:text="QUICK MODULES" />
+            android:text="@string/ui_quick_modules" />
 
         <HorizontalScrollView
             android:layout_width="match_parent"
@@ -648,7 +637,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_sm"
-                    android:text="PRs &amp; 1RM"
+                    android:text="@string/ui_prs_1rm"
                     app:icon="@drawable/ic_trophy_24"
                     app:iconSize="@dimen/icon_size_sm" />
 
@@ -660,7 +649,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_sm"
-                    android:text="Phases"
+                    android:text="@string/ui_phases"
                     app:icon="@drawable/ic_trending_up_24"
                     app:iconSize="@dimen/icon_size_sm" />
 
@@ -672,7 +661,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_sm"
-                    android:text="Body Stats"
+                    android:text="@string/ui_body_stats"
                     app:icon="@drawable/ic_person_24"
                     app:iconSize="@dimen/icon_size_sm" />
 
@@ -683,7 +672,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/btn_height_lg"
                     android:minHeight="@dimen/btn_height_lg"
-                    android:text="Photos"
+                    android:text="@string/ui_photos"
                     app:icon="@drawable/ic_photo_library_24"
                     app:iconSize="@dimen/icon_size_sm" />
             </LinearLayout>

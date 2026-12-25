@@ -10,6 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
+import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.CommunityUser
 import com.yourbrand.fitness.databinding.FragmentAddFriendBinding
 import com.yourbrand.fitness.di.ViewModelFactory
@@ -95,13 +96,13 @@ class AddFriendFragment : Fragment() {
     }
 
     private fun showSearchResult(user: CommunityUser) {
-        binding.tvResultUsername.text = "@${user.id}"
+        binding.tvResultUsername.text = getString(R.string.kt_at_username, user.id)
         binding.tvResultDisplayName.text = user.name
-        binding.tvResultLevel.text = "Level ${user.level}"
-        binding.tvResultXp.text = "${user.experiencePoints} XP"
+        binding.tvResultLevel.text = getString(R.string.kt_level, user.level)
+        binding.tvResultXp.text = getString(R.string.kt_xp, user.experiencePoints)
         binding.cardSearchResult.visibility = View.VISIBLE
         binding.btnSendRequest.isEnabled = true
-        binding.btnSendRequest.text = "Send Request"
+        binding.btnSendRequest.text = getString(R.string.send_request)
     }
 
     private fun hideSearchResult() {
@@ -119,10 +120,10 @@ class AddFriendFragment : Fragment() {
                         showUndo("Friend request sent to $username") {
                             result.undo()
                             binding.btnSendRequest.isEnabled = true
-                            binding.btnSendRequest.text = "Send Request"
+                            binding.btnSendRequest.text = getString(R.string.send_request)
                         }
                         binding.btnSendRequest.isEnabled = false
-                        binding.btnSendRequest.text = "Request Sent"
+                        binding.btnSendRequest.text = getString(R.string.kt_request_sent)
                     }
                 }
             } catch (e: Exception) {

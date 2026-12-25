@@ -65,16 +65,16 @@ class ProgressFragment : Fragment() {
 
     private fun renderState(state: ProgressViewModel.ProgressUiState) {
         if (state.weightHistory.isNotEmpty()) {
-            binding.tvChartTitle.text = "Body Weight Trend"
+            binding.tvChartTitle.text = getString(R.string.ui_body_weight_trend)
             setupWeightChart(state.weightHistory)
             updateWeightStats(state.weightHistory, state.totalWorkouts, state.intakeDays)
         } else {
-            binding.tvChartTitle.text = "Calorie Trend (log weight to track kg)"
+            binding.tvChartTitle.text = getString(R.string.kt_calorie_trend_title)
             setupCalorieFallbackChart(state.caloriePoints)
             binding.tvMaxWeight.text = "--"
             binding.tvMinWeight.text = "--"
             binding.tvAvgWeight.text = "--"
-            binding.tvSessionCount.text = "${state.totalWorkouts} workouts • ${state.intakeDays} nutrition days"
+            binding.tvSessionCount.text = resources.getQuantityString(R.plurals.kt_session_summary, state.totalWorkouts, state.totalWorkouts, state.intakeDays)
         }
     }
 
@@ -173,7 +173,7 @@ class ProgressFragment : Fragment() {
         binding.tvMaxWeight.text = String.format(Locale.ROOT, "%.1f kg", max)
         binding.tvMinWeight.text = String.format(Locale.ROOT, "%.1f kg", min)
         binding.tvAvgWeight.text = String.format(Locale.ROOT, "%.1f kg", avg)
-        binding.tvSessionCount.text = "$totalWorkouts workouts • $intakeDays nutrition days"
+        binding.tvSessionCount.text = resources.getQuantityString(R.plurals.kt_session_summary, totalWorkouts, totalWorkouts, intakeDays)
     }
 
     private class DateAxisFormatter(private val dates: List<Long>) : ValueFormatter() {

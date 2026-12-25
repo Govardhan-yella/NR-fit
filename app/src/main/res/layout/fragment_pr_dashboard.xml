@@ -8,7 +8,6 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/nr_background"
         android:fillViewport="true"
         android:paddingHorizontal="@dimen/screen_margin_horizontal"
         android:paddingTop="@dimen/spacing_md"
@@ -63,7 +62,7 @@
                         android:id="@+id/tvTotalPRs"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0"
+                        android:text="@string/ui_n_0"
                         android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         android:textColor="@color/nr_primary"/>
 
@@ -97,7 +96,7 @@
                         android:id="@+id/tvTotalVolume"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 kg"
+                        android:text="@string/ui_n_0_kg"
                         android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         android:textColor="@color/nr_primary"/>
 

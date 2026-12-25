@@ -144,7 +144,7 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
         val etQuantity = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomQuantity)
         val etUnit = view.findViewById<com.google.android.material.textfield.TextInputEditText>(R.id.etCustomUnit)
 
-        etQuantity.setText("100")
+        etQuantity.setText(getString(R.string.kt_quantity_default))
         etUnit.setText("g")
 
         view.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnSave).setOnClickListener {
@@ -244,8 +244,8 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val food = foods[position]
             holder.tvName.text = food.name
-            holder.tvMacros.text = "P:${food.protein.toInt()}g C:${food.carbs.toInt()}g F:${food.fat.toInt()}g | ${food.calories.toInt()} kcal"
-            holder.tvUnit.text = "per ${food.baseAmount.toInt()} ${food.unit}"
+            holder.tvMacros.text = holder.tvMacros.context.resources.getQuantityString(R.plurals.kt_macros_summary, food.calories.toInt(), food.protein.toInt(), food.carbs.toInt(), food.fat.toInt(), food.calories.toInt())
+            holder.tvUnit.text = holder.tvUnit.context.getString(R.string.kt_unit_per, food.baseAmount.toInt(), food.unit)
             holder.etQuantity.setText(food.baseAmount.toString())
             holder.btnAdd.setOnClickListener {
                 val qty = holder.etQuantity.text.toString().toFloatOrNull() ?: food.baseAmount

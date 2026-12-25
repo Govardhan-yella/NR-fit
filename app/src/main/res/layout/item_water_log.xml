@@ -28,7 +28,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_md"
-            android:text="+250 ml"
+            android:text="@string/ui_n_250_ml"
             android:textColor="@color/nr_on_surface"
             android:textSize="@dimen/text_size_md"
             android:textStyle="bold"

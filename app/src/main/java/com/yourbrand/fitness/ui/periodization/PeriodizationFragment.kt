@@ -96,14 +96,14 @@ class PeriodizationFragment : Fragment() {
             binding.progressPhase.apply {
                 this.progress = progress
             }
-            binding.tvProgressPercent.text = "$progress%"
+            binding.tvProgressPercent.text = getString(R.string.kt_percent, progress)
         }
     }
 
     private fun updateProgramHeader(program: WorkoutProgram?) {
         program?.let { p ->
             binding.tvProgramName.text = p.name
-            binding.tvCurrentWeekValue.text = "${p.currentWeek} / ${p.durationWeeks} weeks"
+            binding.tvCurrentWeekValue.text = resources.getQuantityString(R.plurals.kt_current_week_of, p.durationWeeks, p.currentWeek, p.durationWeeks)
             binding.tvPeriodizationTypeValue.text = formatPeriodizationType(p.periodizationType)
 
             binding.cardCurrentProgram.visibility = View.VISIBLE
@@ -123,7 +123,7 @@ class PeriodizationFragment : Fragment() {
                 val active = phases.firstOrNull {
                     currentProgram?.currentWeek?.let { week -> week in it.startWeek..it.endWeek } == true
                 } ?: phases.first()
-                "${active.phase.displayName} (W${active.startWeek}-${active.endWeek})"
+                getString(R.string.kt_phase_range, active.phase.displayName, active.startWeek, active.endWeek)
             }
         }
     }
@@ -133,7 +133,7 @@ class PeriodizationFragment : Fragment() {
             binding.cardPhaseDetail.visibility = View.VISIBLE
             binding.tvPhaseDetailTitle.text = p.phase.displayName
             binding.tvFocus.text = p.focus
-            binding.tvDurationWeeks.text = "${p.startWeek}-${p.endWeek}"
+            binding.tvDurationWeeks.text = getString(R.string.kt_week_range, p.startWeek, p.endWeek)
             binding.tvVolumeMultiplier.text = String.format(Locale.ROOT, "×%.1f", p.volumeMultiplier)
             binding.tvIntensityMultiplier.text = String.format(Locale.ROOT, "×%.1f", p.intensityMultiplier)
             binding.tvTargetRPE.text = String.format(Locale.ROOT, "RPE %.1f", p.rpeTarget)

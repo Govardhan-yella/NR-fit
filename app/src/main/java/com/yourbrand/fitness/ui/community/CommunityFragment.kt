@@ -1,5 +1,8 @@
 package com.yourbrand.fitness.ui.community
 
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -337,13 +340,12 @@ class PodsFragment : Fragment() {
 }
 
 // Adapters
-class FeedAdapter(private var items: List<com.yourbrand.fitness.data.model.FriendActivity>) :
-    androidx.recyclerview.widget.RecyclerView.Adapter<FeedAdapter.ViewHolder>() {
+class FeedAdapter(items: List<com.yourbrand.fitness.data.model.FriendActivity>) :
+    ListAdapter<com.yourbrand.fitness.data.model.FriendActivity, FeedAdapter.ViewHolder>(FEED_DIFF) {
 
-    fun updateItems(newItems: List<com.yourbrand.fitness.data.model.FriendActivity>) {
-        items = newItems
-        notifyDataSetChanged()
-    }
+    init { submitList(items) }
+
+    fun updateItems(newItems: List<com.yourbrand.fitness.data.model.FriendActivity>) = submitList(newItems)
 
     inner class ViewHolder(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
         private val tvUserName = view.findViewById<com.google.android.material.textview.MaterialTextView>(R.id.tvUserName)
@@ -362,42 +364,53 @@ class FeedAdapter(private var items: List<com.yourbrand.fitness.data.model.Frien
         return ViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(items[position])
-    override fun getItemCount() = items.size
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(getItem(position))
+
+    companion object {
+        private val FEED_DIFF = object : DiffUtil.ItemCallback<com.yourbrand.fitness.data.model.FriendActivity>() {
+            override fun areItemsTheSame(
+                oldItem: com.yourbrand.fitness.data.model.FriendActivity,
+                newItem: com.yourbrand.fitness.data.model.FriendActivity
+            ) = oldItem.id == newItem.id
+
+            override fun areContentsTheSame(
+                oldItem: com.yourbrand.fitness.data.model.FriendActivity,
+                newItem: com.yourbrand.fitness.data.model.FriendActivity
+            ) = oldItem == newItem
+        }
+    }
 }
 
 class FriendsAdapter(
-    private var friends: List<com.yourbrand.fitness.data.model.CommunityUser>,
-    private var pending: List<com.yourbrand.fitness.data.model.Friendship>,
+    friends: List<com.yourbrand.fitness.data.model.CommunityUser>,
+    pending: List<com.yourbrand.fitness.data.model.Friendship>,
     private val onClick: (com.yourbrand.fitness.data.model.CommunityUser) -> Unit,
     private val onAccept: (com.yourbrand.fitness.data.model.Friendship) -> Unit,
     private val onDecline: (com.yourbrand.fitness.data.model.Friendship) -> Unit
-) : androidx.recyclerview.widget.RecyclerView.Adapter<androidx.recyclerview.widget.RecyclerView.ViewHolder>() {
+) : ListAdapter<FriendsAdapter.FriendRow, androidx.recyclerview.widget.RecyclerView.ViewHolder>(FRIEND_DIFF) {
+
+    sealed class FriendRow {
+        data class Pending(val request: com.yourbrand.fitness.data.model.Friendship) : FriendRow()
+        data class Friend(val user: com.yourbrand.fitness.data.model.CommunityUser) : FriendRow()
+    }
+
+    init { updateData(friends, pending) }
 
     fun updateData(
         newFriends: List<com.yourbrand.fitness.data.model.CommunityUser>,
         newPending: List<com.yourbrand.fitness.data.model.Friendship>
     ) {
-        friends = newFriends
-        pending = newPending
-        notifyDataSetChanged()
+        submitList(newPending.map { FriendRow.Pending(it) } + newFriends.map { FriendRow.Friend(it) })
     }
 
-    override fun getItemViewType(position: Int): Int = if (position < pending.size) 0 else 1
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): androidx.recyclerview.widget.RecyclerView.ViewHolder {
-        val inflater = LayoutInflater.from(parent.context)
-        return FriendViewHolder(inflater.inflate(R.layout.item_friend, parent, false))
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_friend, parent, false)
+        return FriendViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: androidx.recyclerview.widget.RecyclerView.ViewHolder, position: Int) {
-        if (holder is FriendViewHolder) {
-            val isPending = position < pending.size
-            if (isPending) holder.bindPending(pending[position]) else holder.bindFriend(friends[position - pending.size])
-        }
+        (holder as FriendViewHolder).bind(getItem(position))
     }
-
-    override fun getItemCount(): Int = pending.size + friends.size
 
     inner class FriendViewHolder(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
         private val tvName = view.findViewById<com.google.android.material.textview.MaterialTextView>(R.id.tvFriendName)
@@ -406,31 +419,50 @@ class FriendsAdapter(
         private val btnAccept = view.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnAccept)
         private val btnDecline = view.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnDecline)
 
-        fun bindPending(request: com.yourbrand.fitness.data.model.Friendship) {
-            tvName.text = request.userId
-            tvStats.text = "Wants to be your friend"
-            pendingActions.visibility = View.VISIBLE
-            btnAccept.setOnClickListener { onAccept(request) }
-            btnDecline.setOnClickListener { onDecline(request) }
-            itemView.setOnClickListener(null)
+        fun bind(row: FriendRow) {
+            when (row) {
+                is FriendRow.Pending -> {
+                    val request = row.request
+                    tvName.text = request.userId
+                    tvStats.text = tvStats.context.getString(R.string.kt_wants_friend)
+                    pendingActions.visibility = View.VISIBLE
+                    btnAccept.setOnClickListener { onAccept(request) }
+                    btnDecline.setOnClickListener { onDecline(request) }
+                    itemView.setOnClickListener(null)
+                }
+                is FriendRow.Friend -> {
+                    val friend = row.user
+                    tvName.text = friend.name
+                    tvStats.text = tvStats.context.getString(R.string.kt_friend_stats, friend.level, friend.experiencePoints, friend.currentStreak)
+                    pendingActions.visibility = View.GONE
+                    itemView.setOnClickListener { onClick(friend) }
+                }
+            }
         }
+    }
 
-        fun bindFriend(friend: com.yourbrand.fitness.data.model.CommunityUser) {
-            tvName.text = friend.name
-            tvStats.text = "Level ${friend.level} • ${friend.experiencePoints} XP • 🔥 ${friend.currentStreak}"
-            pendingActions.visibility = View.GONE
-            itemView.setOnClickListener { onClick(friend) }
+    companion object {
+        private val FRIEND_DIFF = object : DiffUtil.ItemCallback<FriendRow>() {
+            override fun areItemsTheSame(oldItem: FriendRow, newItem: FriendRow): Boolean = when {
+                oldItem is FriendRow.Pending && newItem is FriendRow.Pending ->
+                    oldItem.request.userId == newItem.request.userId &&
+                        oldItem.request.friendId == newItem.request.friendId &&
+                        oldItem.request.createdAt == newItem.request.createdAt
+                oldItem is FriendRow.Friend && newItem is FriendRow.Friend -> oldItem.user.id == newItem.user.id
+                else -> false
+            }
+
+            override fun areContentsTheSame(oldItem: FriendRow, newItem: FriendRow): Boolean = oldItem == newItem
         }
     }
 }
 
-class LeaderboardAdapter(private var items: List<com.yourbrand.fitness.data.model.LeaderboardEntry>) :
-    androidx.recyclerview.widget.RecyclerView.Adapter<LeaderboardAdapter.ViewHolder>() {
+class LeaderboardAdapter(items: List<com.yourbrand.fitness.data.model.LeaderboardEntry>) :
+    ListAdapter<com.yourbrand.fitness.data.model.LeaderboardEntry, LeaderboardAdapter.ViewHolder>(LEADERBOARD_DIFF) {
 
-    fun updateItems(newItems: List<com.yourbrand.fitness.data.model.LeaderboardEntry>) {
-        items = newItems
-        notifyDataSetChanged()
-    }
+    init { submitList(items) }
+
+    fun updateItems(newItems: List<com.yourbrand.fitness.data.model.LeaderboardEntry>) = submitList(newItems)
 
     inner class ViewHolder(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
         private val tvRank = view.findViewById<com.google.android.material.textview.MaterialTextView>(R.id.tvRank)
@@ -439,7 +471,7 @@ class LeaderboardAdapter(private var items: List<com.yourbrand.fitness.data.mode
         private val tvScore = view.findViewById<com.google.android.material.textview.MaterialTextView>(R.id.tvScore)
 
         fun bind(entry: com.yourbrand.fitness.data.model.LeaderboardEntry) {
-            tvRank.text = "#${entry.rank}"
+            tvRank.text = tvRank.context.getString(R.string.kt_rank, entry.rank)
             tvName.text = entry.userId
             tvLevel.text = entry.category
             tvScore.text = "${entry.score}"
@@ -451,17 +483,29 @@ class LeaderboardAdapter(private var items: List<com.yourbrand.fitness.data.mode
         return ViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(items[position])
-    override fun getItemCount() = items.size
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(getItem(position))
+
+    companion object {
+        private val LEADERBOARD_DIFF = object : DiffUtil.ItemCallback<com.yourbrand.fitness.data.model.LeaderboardEntry>() {
+            override fun areItemsTheSame(
+                oldItem: com.yourbrand.fitness.data.model.LeaderboardEntry,
+                newItem: com.yourbrand.fitness.data.model.LeaderboardEntry
+            ) = oldItem.userId == newItem.userId && oldItem.category == newItem.category
+
+            override fun areContentsTheSame(
+                oldItem: com.yourbrand.fitness.data.model.LeaderboardEntry,
+                newItem: com.yourbrand.fitness.data.model.LeaderboardEntry
+            ) = oldItem == newItem
+        }
+    }
 }
 
-class AchievementsAdapter(private var items: List<com.yourbrand.fitness.data.repository.UserAchievementWithDetails>) :
-    androidx.recyclerview.widget.RecyclerView.Adapter<AchievementsAdapter.ViewHolder>() {
+class AchievementsAdapter(items: List<com.yourbrand.fitness.data.repository.UserAchievementWithDetails>) :
+    ListAdapter<com.yourbrand.fitness.data.repository.UserAchievementWithDetails, AchievementsAdapter.ViewHolder>(ACHIEVEMENT_DIFF) {
 
-    fun updateItems(newItems: List<com.yourbrand.fitness.data.repository.UserAchievementWithDetails>) {
-        items = newItems
-        notifyDataSetChanged()
-    }
+    init { submitList(items) }
+
+    fun updateItems(newItems: List<com.yourbrand.fitness.data.repository.UserAchievementWithDetails>) = submitList(newItems)
 
     inner class ViewHolder(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
         private val tvName = view.findViewById<com.google.android.material.textview.MaterialTextView>(R.id.tvAchievementName)
@@ -471,7 +515,7 @@ class AchievementsAdapter(private var items: List<com.yourbrand.fitness.data.rep
         fun bind(item: com.yourbrand.fitness.data.repository.UserAchievementWithDetails) {
             tvName.text = item.achievement.title
             tvDescription.text = item.achievement.description
-            tvProgress.text = "${item.userAchievement.progress}/${item.achievement.targetValue}"
+            tvProgress.text = tvProgress.context.getString(R.string.kt_progress_ratio, item.userAchievement.progress, item.achievement.targetValue)
         }
     }
 
@@ -480,23 +524,39 @@ class AchievementsAdapter(private var items: List<com.yourbrand.fitness.data.rep
         return ViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(items[position])
-    override fun getItemCount() = items.size
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(getItem(position))
+
+    companion object {
+        private val ACHIEVEMENT_DIFF = object : DiffUtil.ItemCallback<com.yourbrand.fitness.data.repository.UserAchievementWithDetails>() {
+            override fun areItemsTheSame(
+                oldItem: com.yourbrand.fitness.data.repository.UserAchievementWithDetails,
+                newItem: com.yourbrand.fitness.data.repository.UserAchievementWithDetails
+            ) = oldItem.userAchievement.achievementId == newItem.userAchievement.achievementId
+
+            override fun areContentsTheSame(
+                oldItem: com.yourbrand.fitness.data.repository.UserAchievementWithDetails,
+                newItem: com.yourbrand.fitness.data.repository.UserAchievementWithDetails
+            ) = oldItem == newItem
+        }
+    }
 }
 
 class PodsAdapter(
-    private var publicPods: List<com.yourbrand.fitness.data.model.Pod>,
-    private var joinedPods: List<com.yourbrand.fitness.data.model.Pod>,
+    publicPods: List<com.yourbrand.fitness.data.model.Pod>,
+    joinedPods: List<com.yourbrand.fitness.data.model.Pod>,
     private val onJoin: (com.yourbrand.fitness.data.model.Pod) -> Unit
-) : androidx.recyclerview.widget.RecyclerView.Adapter<PodsAdapter.ViewHolder>() {
+) : ListAdapter<PodsAdapter.PodRow, PodsAdapter.ViewHolder>(POD_DIFF) {
+
+    data class PodRow(val pod: com.yourbrand.fitness.data.model.Pod, val joined: Boolean)
+
+    init { updateData(publicPods, joinedPods) }
 
     fun updateData(
         newPublic: List<com.yourbrand.fitness.data.model.Pod>,
         newJoined: List<com.yourbrand.fitness.data.model.Pod>
     ) {
-        publicPods = newPublic
-        joinedPods = newJoined
-        notifyDataSetChanged()
+        val joinedIds = newJoined.map { it.id }.toSet()
+        submitList(newPublic.map { PodRow(it, it.id in joinedIds) })
     }
 
     inner class ViewHolder(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
@@ -504,12 +564,12 @@ class PodsAdapter(
         private val tvDescription = view.findViewById<com.google.android.material.textview.MaterialTextView>(R.id.tvPodDescription)
         private val tvMembers = view.findViewById<com.google.android.material.textview.MaterialTextView>(R.id.tvMemberCount)
 
-        fun bind(pod: com.yourbrand.fitness.data.model.Pod) {
-            val joined = joinedPods.any { it.id == pod.id }
+        fun bind(row: PodRow) {
+            val pod = row.pod
             tvName.text = pod.name
             tvDescription.text = pod.description
-            tvMembers.text = if (joined) "${pod.memberCount} members • Joined" else "${pod.memberCount} members"
-            itemView.setOnClickListener { if (!joined) onJoin(pod) }
+            tvMembers.text = if (row.joined) "${pod.memberCount} members • Joined" else "${pod.memberCount} members"
+            itemView.setOnClickListener { if (!row.joined) onJoin(pod) }
         }
     }
 
@@ -518,6 +578,12 @@ class PodsAdapter(
         return ViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(publicPods[position])
-    override fun getItemCount() = publicPods.size
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(getItem(position))
+
+    companion object {
+        private val POD_DIFF = object : DiffUtil.ItemCallback<PodRow>() {
+            override fun areItemsTheSame(oldItem: PodRow, newItem: PodRow): Boolean = oldItem.pod.id == newItem.pod.id
+            override fun areContentsTheSame(oldItem: PodRow, newItem: PodRow): Boolean = oldItem == newItem
+        }
+    }
 }

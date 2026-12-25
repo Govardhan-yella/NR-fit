@@ -28,7 +28,7 @@
                     android:id="@+id/tvExerciseName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Exercise Name"
+                    android:text="@string/ui_exercise_name"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="@color/nr_on_surface"
                     android:textStyle="bold"
@@ -42,7 +42,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xxs"
-                    android:text="Muscle Group"
+                    android:text="@string/ui_muscle_group"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="@color/nr_on_surface_variant" />
             </LinearLayout>
@@ -55,7 +55,7 @@
                 android:fontFeatureSettings="tnum"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:paddingVertical="@dimen/spacing_xxs"
-                android:text="New"
+                android:text="@string/ui_new"
                 android:textColor="@color/nr_primary"
                 android:textSize="@dimen/text_xxs"
                 android:textStyle="bold" />
@@ -73,27 +73,27 @@
                 style="@style/TextAppearance.NRfit.MicroLabel"
                 android:layout_width="@dimen/icon_3xl"
                 android:layout_height="wrap_content"
-                android:text="SET" />
+                android:text="@string/ui_set" />
 
             <TextView
                 style="@style/TextAppearance.NRfit.MicroLabel"
                 android:layout_width="@dimen/icon_2xl"
                 android:layout_height="wrap_content"
-                android:text="TYPE" />
+                android:text="@string/ui_type" />
 
             <TextView
                 style="@style/TextAppearance.NRfit.MicroLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="WEIGHT (KG)" />
+                android:text="@string/ui_weight_kg_2" />
 
             <TextView
                 style="@style/TextAppearance.NRfit.MicroLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="REPS" />
+                android:text="@string/ui_reps" />
         </LinearLayout>
 
         <!-- Set 1 -->
@@ -108,7 +108,7 @@
                 android:layout_width="@dimen/icon_3xl"
                 android:layout_height="wrap_content"
                 android:fontFeatureSettings="tnum"
-                android:text="1"
+                android:text="@string/ui_n_1"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
 
@@ -119,7 +119,7 @@
                 android:layout_marginEnd="@dimen/spacing_sm"
                 android:background="@drawable/chip_background"
                 android:gravity="center"
-                android:text="Normal"
+                android:text="@string/ui_normal"
                 android:textColor="@color/nr_on_surface_variant"
                 android:textSize="@dimen/text_xxs"
                 android:textStyle="bold" />
@@ -137,7 +137,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:fontFeatureSettings="tnum"
                     android:gravity="center"
-                    android:hint="kg"
+                    android:hint="@string/kg"
                     android:inputType="numberDecimal"
                     android:textColor="@color/nr_on_surface"
                     android:textColorHint="@color/nr_on_surface_variant"
@@ -156,7 +156,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:fontFeatureSettings="tnum"
                     android:gravity="center"
-                    android:hint="reps"
+                    android:hint="@string/ui_reps_2"
                     android:inputType="number"
                     android:textColor="@color/nr_on_surface"
                     android:textColorHint="@color/nr_on_surface_variant"
@@ -176,7 +176,7 @@
                 android:layout_width="@dimen/icon_3xl"
                 android:layout_height="wrap_content"
                 android:fontFeatureSettings="tnum"
-                android:text="2"
+                android:text="@string/ui_n_2"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
 
@@ -187,7 +187,7 @@
                 android:layout_marginEnd="@dimen/spacing_sm"
                 android:background="@drawable/chip_background"
                 android:gravity="center"
-                android:text="Normal"
+                android:text="@string/ui_normal"
                 android:textColor="@color/nr_on_surface_variant"
                 android:textSize="@dimen/text_xxs"
                 android:textStyle="bold" />
@@ -205,7 +205,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:fontFeatureSettings="tnum"
                     android:gravity="center"
-                    android:hint="kg"
+                    android:hint="@string/kg"
                     android:inputType="numberDecimal"
                     android:textColor="@color/nr_on_surface"
                     android:textColorHint="@color/nr_on_surface_variant"
@@ -224,7 +224,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:fontFeatureSettings="tnum"
                     android:gravity="center"
-                    android:hint="reps"
+                    android:hint="@string/ui_reps_2"
                     android:inputType="number"
                     android:textColor="@color/nr_on_surface"
                     android:textColorHint="@color/nr_on_surface_variant"
@@ -244,7 +244,7 @@
                 android:layout_width="@dimen/icon_3xl"
                 android:layout_height="wrap_content"
                 android:fontFeatureSettings="tnum"
-                android:text="3"
+                android:text="@string/ui_n_3"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
 
@@ -255,7 +255,7 @@
                 android:layout_marginEnd="@dimen/spacing_sm"
                 android:background="@drawable/chip_background"
                 android:gravity="center"
-                android:text="Normal"
+                android:text="@string/ui_normal"
                 android:textColor="@color/nr_on_surface_variant"
                 android:textSize="@dimen/text_xxs"
                 android:textStyle="bold" />
@@ -273,7 +273,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:fontFeatureSettings="tnum"
                     android:gravity="center"
-                    android:hint="kg"
+                    android:hint="@string/kg"
                     android:inputType="numberDecimal"
                     android:textColor="@color/nr_on_surface"
                     android:textColorHint="@color/nr_on_surface_variant"
@@ -292,7 +292,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:fontFeatureSettings="tnum"
                     android:gravity="center"
-                    android:hint="reps"
+                    android:hint="@string/ui_reps_2"
                     android:inputType="number"
                     android:textColor="@color/nr_on_surface"
                     android:textColorHint="@color/nr_on_surface_variant"
@@ -308,7 +308,7 @@
             android:layout_height="@dimen/btn_height_lg"
             android:minHeight="@dimen/btn_height_lg"
             android:layout_marginTop="@dimen/spacing_md"
-            android:text="Log Sets &amp; Start Rest"
+            android:text="@string/ui_log_sets_start_rest"
             app:icon="@drawable/ic_check_24"
             app:iconSize="@dimen/icon_md" />
 

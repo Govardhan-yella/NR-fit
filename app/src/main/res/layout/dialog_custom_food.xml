@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:padding="@dimen/card_padding"
     android:paddingBottom="@dimen/spacing_md"
-    android:background="@color/nr_surface">
+>
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
@@ -53,6 +53,7 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <LinearLayout
+        android:baselineAligned="false"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -131,6 +132,7 @@
     </LinearLayout>
 
     <LinearLayout
+        android:baselineAligned="false"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"

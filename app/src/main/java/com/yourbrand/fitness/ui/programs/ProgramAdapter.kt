@@ -57,7 +57,7 @@ class ProgramAdapter(
 
         holder.tvProgramName.text = program.name
         holder.tvDescription.text = program.description.ifBlank { "No description available" }
-        holder.tvDuration.text = "${program.durationWeeks} weeks"
+        holder.tvDuration.text = holder.tvDuration.context.resources.getQuantityString(R.plurals.kt_duration_weeks, program.durationWeeks, program.durationWeeks)
 
         // Set difficulty
         val difficultyText = when (program.difficultyLevel) {

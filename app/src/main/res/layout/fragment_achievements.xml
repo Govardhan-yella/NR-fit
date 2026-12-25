@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -37,7 +36,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Your Progress"
+                    android:text="@string/ui_your_progress"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textColor="@color/nr_on_surface"
                     android:textStyle="bold" />
@@ -61,7 +60,7 @@
                             android:id="@+id/tvUnlockedCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="12"
+                            android:text="@string/ui_n_12"
                             android:textAppearance="?attr/textAppearanceHeadlineLarge"
                             android:textColor="@color/nr_primary"
                             android:textStyle="bold" />
@@ -70,7 +69,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xxs"
-                            android:text="Unlocked"
+                            android:text="@string/ui_unlocked"
                             android:textAppearance="?attr/textAppearanceBodySmall"
                             android:textColor="@color/nr_on_surface_variant" />
 
@@ -94,7 +93,7 @@
                             android:id="@+id/tvTotalXP"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="2,450"
+                            android:text="@string/ui_n_2_450"
                             android:textAppearance="?attr/textAppearanceHeadlineLarge"
                             android:textColor="@color/nr_on_surface"
                             android:textStyle="bold" />
@@ -103,7 +102,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xxs"
-                            android:text="Total XP"
+                            android:text="@string/ui_total_xp"
                             android:textAppearance="?attr/textAppearanceBodySmall"
                             android:textColor="@color/nr_on_surface_variant" />
 
@@ -127,7 +126,7 @@
                             android:id="@+id/tvCompletionRate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="34%"
+                            android:text="@string/ui_n_34"
                             android:textAppearance="?attr/textAppearanceHeadlineLarge"
                             android:textColor="@color/nr_on_surface"
                             android:textStyle="bold" />
@@ -136,7 +135,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xxs"
-                            android:text="Completion"
+                            android:text="@string/ui_completion"
                             android:textAppearance="?attr/textAppearanceBodySmall"
                             android:textColor="@color/nr_on_surface_variant" />
 
@@ -154,7 +153,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/spacing_xs"
-            android:text="YOUR ACHIEVEMENTS" />
+            android:text="@string/ui_your_achievements" />
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/categoryChipGroup"
@@ -173,7 +172,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="All"
+                android:text="@string/all"
                 android:checkable="true"
                 android:checked="true" />
 
@@ -182,7 +181,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Workouts"
+                android:text="@string/ui_workouts"
                 android:checkable="true"
                 android:checked="false" />
 
@@ -191,7 +190,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Nutrition"
+                android:text="@string/ui_nutrition"
                 android:checkable="true"
                 android:checked="false" />
 
@@ -200,7 +199,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Social"
+                android:text="@string/ui_social"
                 android:checkable="true"
                 android:checked="false" />
 
@@ -209,7 +208,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Streaks"
+                android:text="@string/ui_streaks"
                 android:checkable="true"
                 android:checked="false" />
 
@@ -237,13 +236,13 @@
                 android:layout_height="@dimen/icon_3xl"
                 android:src="@drawable/ic_trophy_24"
                 app:tint="@color/nr_on_surface_variant"
-                android:contentDescription="No achievements" />
+                android:contentDescription="@string/ui_no_achievements" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
-                android:text="No achievements yet"
+                android:text="@string/ui_no_achievements_yet"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
@@ -252,7 +251,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xs"
-                android:text="Complete workouts and log meals to unlock achievements"
+                android:text="@string/ui_complete_workouts_and_log_meals_to_unlock_achiev"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="@color/nr_on_surface_variant"
                 android:gravity="center" />

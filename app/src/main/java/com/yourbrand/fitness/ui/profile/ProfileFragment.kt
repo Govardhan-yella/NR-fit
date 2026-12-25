@@ -91,9 +91,9 @@ class ProfileFragment : Fragment() {
         binding.tvInitial.text = displayName.first().uppercase()
         binding.tvMemberSince.text = getString(R.string.member_since, "2024")
         binding.tvAge.text = user.age.toString()
-        binding.tvHeight.text = "${if (user.heightCm % 1f == 0f) user.heightCm.toInt() else user.heightCm} cm"
-        binding.tvWeight.text = "${if (user.weightKg % 1f == 0f) user.weightKg.toInt() else user.weightKg} kg"
-        binding.tvTargetWeight.text = "${if (user.targetWeightKg % 1f == 0f) user.targetWeightKg.toInt() else user.targetWeightKg} kg"
+        binding.tvHeight.text = getString(R.string.kt_height_cm, if (user.heightCm % 1f == 0f) user.heightCm.toInt() else user.heightCm)
+        binding.tvWeight.text = getString(R.string.kt_weight_kg, if (user.weightKg % 1f == 0f) user.weightKg.toInt() else user.weightKg)
+        binding.tvTargetWeight.text = getString(R.string.kt_weight_kg, if (user.targetWeightKg % 1f == 0f) user.targetWeightKg.toInt() else user.targetWeightKg)
     }
 
     override fun onDestroyView() {

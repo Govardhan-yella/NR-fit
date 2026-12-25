@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Daily Fuel"
+        android:text="@string/daily_fuel"
         android:textColor="@color/nr_on_surface_variant"
         android:textSize="11sp"
         android:textStyle="bold" />
@@ -20,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="0 / 2000 kcal"
+        android:text="@string/ui_n_0_2000_kcal"
         android:textColor="@color/nr_on_surface"
         android:textSize="20sp"
         android:textStyle="bold" />
@@ -30,7 +30,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="P 0g  C 0g  F 0g"
+        android:text="@string/ui_p_0g_c_0g_f_0g_3"
         android:textColor="@color/nr_on_surface_variant"
         android:textSize="12sp" />
 
@@ -39,7 +39,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="2000 left"
+        android:text="@string/ui_n_2000_left"
         android:textColor="@color/nr_primary"
         android:textSize="12sp"
         android:textStyle="bold" />

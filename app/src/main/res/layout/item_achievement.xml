@@ -30,7 +30,7 @@
                 android:layout_height="@dimen/icon_lg"
                 android:src="@drawable/ic_trophy_24"
                 app:tint="@color/nr_primary"
-                android:contentDescription="Achievement icon" />
+                android:contentDescription="@string/ui_achievement_icon" />
 
             <!-- Locked overlay -->
             <ImageView
@@ -42,7 +42,7 @@
                 android:padding="@dimen/spacing_md"
                 app:tint="@android:color/white"
                 android:visibility="gone"
-                android:contentDescription="Locked" />
+                android:contentDescription="@string/ui_locked" />
 
         </FrameLayout>
 
@@ -57,7 +57,7 @@
                 android:id="@+id/tvAchievementName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Achievement Name"
+                android:text="@string/ui_achievement_name"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
@@ -67,7 +67,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xxs"
-                android:text="Achievement description goes here"
+                android:text="@string/ui_achievement_description_goes_here"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="@color/nr_on_surface_variant" />
 
@@ -91,7 +91,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="5 / 10 workouts"
+                        android:text="@string/ui_n_5_10_workouts"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="@color/nr_on_surface_variant" />
 
@@ -99,7 +99,7 @@
                         android:id="@+id/tvProgressPercent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="50%"
+                        android:text="@string/ui_n_50"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="@color/nr_primary"
                         android:textStyle="bold" />
@@ -125,7 +125,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
-                android:text="+50 XP"
+                android:text="@string/ui_n_50_xp"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textColor="@color/nr_primary"
                 android:background="@drawable/chip_background"
@@ -140,7 +140,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_sm"
-            android:text="WORKOUT"
+            android:text="@string/ui_workout_2"
             android:textAppearance="?attr/textAppearanceLabelSmall"
             android:textColor="@color/nr_on_surface_variant"
             android:background="@drawable/chip_outline_background"

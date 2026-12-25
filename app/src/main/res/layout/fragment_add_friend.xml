@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background"
     android:fillViewport="true"
     android:paddingHorizontal="@dimen/screen_margin_horizontal"
     android:paddingTop="@dimen/spacing_md"
@@ -130,7 +129,7 @@
                             android:id="@+id/tvResultDisplayName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Display Name"
+                            android:text="@string/ui_display_name"
                             android:textAppearance="?attr/textAppearanceTitleMedium"
                             android:textColor="@color/nr_on_surface"
                             android:textStyle="bold" />
@@ -160,7 +159,7 @@
                         style="@style/Widget.NRfit.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/chip_height"
-                        android:text="Level 1"
+                        android:text="@string/ui_level_1"
                         android:textColor="@color/nr_primary"
                         app:chipBackgroundColor="@color/nr_primary_10"
                         android:textAppearance="?attr/textAppearanceLabelLarge" />
@@ -170,7 +169,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/spacing_md"
-                        android:text="1,234 XP"
+                        android:text="@string/ui_n_1_234_xp"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="@color/nr_on_surface_variant" />
 

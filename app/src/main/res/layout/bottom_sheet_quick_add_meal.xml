@@ -5,7 +5,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/nr_surface"
     android:fillViewport="true">
 
     <LinearLayout
@@ -29,7 +28,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Quick Add Meal"
+            android:text="@string/ui_quick_add_meal"
             android:textSize="@dimen/text_size_3xl"
             android:textStyle="bold"
             android:textColor="@color/nr_on_surface"
@@ -38,7 +37,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tap a food to add instantly"
+            android:text="@string/ui_tap_a_food_to_add_instantly"
             android:textSize="@dimen/text_size_md"
             android:textColor="@color/nr_on_surface_variant"
             android:layout_marginBottom="@dimen/spacing_lg"/>
@@ -47,7 +46,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Meal Type"
+            android:text="@string/ui_meal_type"
             android:textSize="@dimen/text_size_sm"
             android:textStyle="bold"
             android:textColor="@color/nr_on_surface_variant"
@@ -67,7 +66,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Breakfast"
+                android:text="@string/meal_breakfast"
                 android:checkable="true"
                 android:checked="false"/>
 
@@ -76,7 +75,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Lunch"
+                android:text="@string/meal_lunch"
                 android:checkable="true"
                 android:checked="false"/>
 
@@ -85,7 +84,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Dinner"
+                android:text="@string/meal_dinner"
                 android:checkable="true"
                 android:checked="false"/>
 
@@ -94,7 +93,7 @@
                 style="@style/Widget.NRfit.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/chip_height"
-                android:text="Snack"
+                android:text="@string/meal_snack"
                 android:checkable="true"
                 android:checked="true"/>
         </com.google.android.material.chip.ChipGroup>
@@ -103,7 +102,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Common Foods"
+            android:text="@string/ui_common_foods"
             android:textSize="@dimen/text_size_sm"
             android:textStyle="bold"
             android:textColor="@color/nr_on_surface_variant"
@@ -125,7 +124,7 @@
             android:layout_height="@dimen/btn_height_lg"
             android:minHeight="@dimen/btn_height_lg"
             android:layout_marginTop="@dimen/spacing_md"
-            android:text="Add Custom Food"
+            android:text="@string/ui_add_custom_food"
             app:icon="@drawable/ic_add_24"
             app:iconGravity="start"
             app:iconSize="@dimen/icon_size_md"/>

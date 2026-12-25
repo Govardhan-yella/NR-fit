@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -40,7 +39,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center"
-                        android:text="N"
+                        android:text="@string/ui_n"
                         android:textColor="@color/nr_on_primary"
                         android:textSize="@dimen/text_size_3xl"
                         android:textStyle="bold" />
@@ -299,6 +298,7 @@
 
                 <!-- Units Row -->
                 <LinearLayout
+                    android:baselineAligned="false"
                     android:id="@+id/rowUnits"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -331,28 +331,17 @@
                             android:textColor="@color/nr_on_surface_variant" />
                     </LinearLayout>
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/tvUnitsValue"
+                        style="@style/TextAppearance.NRfit.BodyMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="end"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tvUnitsValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/spacing_xs"
-                            style="@style/TextAppearance.NRfit.BodyMedium"
-                            android:text="@string/kg"
-                            android:textColor="@color/nr_on_surface_variant" />
-
-                        <ImageView
-                            android:layout_width="@dimen/icon_sm"
-                            android:layout_height="@dimen/icon_sm"
-                            android:contentDescription="@string/content_desc_chevron_right"
-                            android:src="@drawable/ic_chevron_right_24"
-                            app:tint="@color/nr_on_surface_variant" />
-                    </LinearLayout>
+                        android:drawablePadding="@dimen/spacing_xs"
+                        android:gravity="end|center_vertical"
+                        android:text="@string/kg"
+                        android:textColor="@color/nr_on_surface_variant"
+                        app:drawableEndCompat="@drawable/ic_chevron_right_24"
+                        app:drawableTint="@color/nr_on_surface_variant" />
                 </LinearLayout>
 
                 <View

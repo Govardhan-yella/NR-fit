@@ -150,7 +150,7 @@ class HomeFragment : Fragment() {
                 currentProgramId = it.id
                 currentProgramName = it.name
                 binding.tvWorkoutName.text = it.name
-                binding.tvWorkoutDetails.text = "${it.estimatedDurationMinutes} min • ${it.coachName}"
+                binding.tvWorkoutDetails.text = getString(R.string.kt_minutes_coach, it.estimatedDurationMinutes, it.coachName)
             }
         }
 
@@ -168,7 +168,7 @@ class HomeFragment : Fragment() {
         }
 
         viewModel.currentStreak.observe(viewLifecycleOwner) { streak ->
-            binding.textCurrentStreak.text = "${streak}d"
+            binding.textCurrentStreak.text = getString(R.string.kt_streak_days, streak)
         }
 
         viewModel.topPR.observe(viewLifecycleOwner) { pr ->

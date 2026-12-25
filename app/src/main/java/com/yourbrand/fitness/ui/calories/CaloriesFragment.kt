@@ -275,23 +275,23 @@ class CaloriesFragment : Fragment() {
         val calPct = ((dailyIntake.totalCalories / goalCal) * 100).toInt()
         binding.progressCalories.max = goalCal
         binding.progressCalories.progress = dailyIntake.totalCalories.toInt().coerceAtMost(goalCal)
-        binding.tvCaloriesText.text = "${dailyIntake.totalCalories.toInt()} / $goalCal kcal"
-        binding.tvCaloriesUnit.text = "$calPct% of goal"
+        binding.tvCaloriesText.text = resources.getQuantityString(R.plurals.kt_kcal_of_goal, goalCal, dailyIntake.totalCalories.toInt(), goalCal)
+        binding.tvCaloriesUnit.text = getString(R.string.kt_percent_of_goal, calPct)
 
         val goalP = dailyIntake.goalProtein.toInt().coerceAtLeast(1)
         val proteinPct = (dailyIntake.totalProtein / goalP).coerceIn(0f, 1f)
         bindMacroRing(binding.ringProtein, binding.ivCheckProtein, proteinPct)
-        binding.tvProteinValue.text = "${dailyIntake.totalProtein.toInt()} / $goalP g"
+        binding.tvProteinValue.text = getString(R.string.kt_amount_of_goal, dailyIntake.totalProtein.toInt(), goalP)
 
         val goalC = dailyIntake.goalCarbs.toInt().coerceAtLeast(1)
         val carbsPct = (dailyIntake.totalCarbs / goalC).coerceIn(0f, 1f)
         bindMacroRing(binding.ringCarbs, binding.ivCheckCarbs, carbsPct)
-        binding.tvCarbsValue.text = "${dailyIntake.totalCarbs.toInt()} / $goalC g"
+        binding.tvCarbsValue.text = getString(R.string.kt_amount_of_goal, dailyIntake.totalCarbs.toInt(), goalC)
 
         val goalF = dailyIntake.goalFat.toInt().coerceAtLeast(1)
         val fatPct = (dailyIntake.totalFat / goalF).coerceIn(0f, 1f)
         bindMacroRing(binding.ringFat, binding.ivCheckFat, fatPct)
-        binding.tvFatValue.text = "${dailyIntake.totalFat.toInt()} / $goalF g"
+        binding.tvFatValue.text = getString(R.string.kt_amount_of_goal, dailyIntake.totalFat.toInt(), goalF)
 
         val waterGoalMl = 4000
         binding.progressWater.max = waterGoalMl

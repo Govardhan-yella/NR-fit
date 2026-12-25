@@ -4,7 +4,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/nr_surface"
     android:fillViewport="true">
 
     <LinearLayout
@@ -28,7 +27,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="TDEE Calculator"
+            android:text="@string/ui_tdee_calculator"
             android:textSize="@dimen/text_size_3xl"
             android:textStyle="bold"
             android:textColor="@color/nr_on_surface"
@@ -37,7 +36,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Calculate your daily calorie &amp; macro targets"
+            android:text="@string/ui_calculate_your_daily_calorie_macro_targets"
             android:textSize="@dimen/text_size_md"
             android:textColor="@color/nr_on_surface_variant"
             android:layout_marginBottom="@dimen/spacing_lg"/>
@@ -46,7 +45,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Gender"
+            android:text="@string/ui_gender"
             android:textSize="@dimen/text_size_sm"
             android:textStyle="bold"
             android:textColor="@color/nr_on_surface_variant"
@@ -62,6 +61,7 @@
 
         <!-- Age / Height / Weight Row -->
         <LinearLayout
+            android:baselineAligned="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -74,7 +74,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="@dimen/spacing_xs"
-                android:hint="Age">
+                android:hint="@string/age">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAge"
@@ -92,7 +92,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="@dimen/spacing_xs"
                 android:layout_marginEnd="@dimen/spacing_xs"
-                android:hint="Height (cm)">
+                android:hint="@string/height_cm">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etHeight"
@@ -109,7 +109,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="@dimen/spacing_xs"
-                android:hint="Weight (kg)">
+                android:hint="@string/weight_kg">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etWeight"
@@ -125,7 +125,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Activity Level"
+            android:text="@string/ui_activity_level"
             android:textSize="@dimen/text_size_sm"
             android:textStyle="bold"
             android:textColor="@color/nr_on_surface_variant"
@@ -143,7 +143,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Goal"
+            android:text="@string/ui_goal"
             android:textSize="@dimen/text_size_sm"
             android:textStyle="bold"
             android:textColor="@color/nr_on_surface_variant"
@@ -163,7 +163,7 @@
             style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
             android:layout_height="@dimen/button_height_lg"
-            android:text="Calculate TDEE"
+            android:text="@string/ui_calculate_tdee"
             android:textSize="@dimen/text_size_md"
             app:cornerRadius="@dimen/card_corner_lg"/>
 
@@ -189,7 +189,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Results"
+                    android:text="@string/ui_results"
                     android:textSize="@dimen/text_size_sm"
                     android:textStyle="bold"
                     android:textColor="@color/nr_on_surface_variant"
@@ -205,7 +205,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        android:text="BMR"
+                        android:text="@string/ui_bmr"
                         android:textSize="@dimen/text_size_md"
                         android:textColor="@color/nr_on_surface_variant"/>
 
@@ -213,7 +213,7 @@
                         android:id="@+id/tvBmrValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 kcal"
+                        android:text="@string/ui_n_0_kcal"
                         android:textSize="@dimen/text_size_md"
                         android:textStyle="bold"
                         android:textColor="@color/nr_on_surface"/>
@@ -229,7 +229,7 @@
                         android:layout_width="0dp"
                         android:layout_weight="1"
                         android:layout_height="wrap_content"
-                        android:text="TDEE"
+                        android:text="@string/ui_tdee"
                         android:textSize="@dimen/text_size_md"
                         android:textColor="@color/nr_on_surface_variant"/>
 
@@ -237,7 +237,7 @@
                         android:id="@+id/tvTdeeValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 kcal"
+                        android:text="@string/ui_n_0_kcal"
                         android:textSize="@dimen/text_size_md"
                         android:textStyle="bold"
                         android:textColor="@color/nr_on_surface"/>
@@ -253,7 +253,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Daily Targets"
+                    android:text="@string/ui_daily_targets"
                     android:textSize="@dimen/text_size_sm"
                     android:textStyle="bold"
                     android:textColor="@color/nr_on_surface_variant"
@@ -263,13 +263,14 @@
                     android:id="@+id/tvTargetCaloriesValue"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="0 kcal"
+                    android:text="@string/ui_n_0_kcal"
                     android:textSize="@dimen/text_size_3xl"
                     android:textStyle="bold"
                     android:textColor="@color/nr_primary"
                     android:layout_marginBottom="@dimen/spacing_md"/>
 
                 <LinearLayout
+                    android:baselineAligned="false"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -286,7 +287,7 @@
                             android:id="@+id/tvTargetProteinValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="0g"
+                            android:text="@string/ui_n_0g"
                             android:textSize="@dimen/text_size_xl"
                             android:textStyle="bold"
                             android:textColor="@color/nr_on_surface"/>
@@ -294,7 +295,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Protein"
+                            android:text="@string/ui_protein"
                             android:textSize="@dimen/text_size_xs"
                             android:textColor="@color/nr_on_surface_variant"/>
                     </LinearLayout>
@@ -310,7 +311,7 @@
                             android:id="@+id/tvTargetCarbsValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="0g"
+                            android:text="@string/ui_n_0g"
                             android:textSize="@dimen/text_size_xl"
                             android:textStyle="bold"
                             android:textColor="@color/nr_on_surface"/>
@@ -318,7 +319,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Carbs"
+                            android:text="@string/ui_carbs"
                             android:textSize="@dimen/text_size_xs"
                             android:textColor="@color/nr_on_surface_variant"/>
                     </LinearLayout>
@@ -334,7 +335,7 @@
                             android:id="@+id/tvTargetFatValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="0g"
+                            android:text="@string/ui_n_0g"
                             android:textSize="@dimen/text_size_xl"
                             android:textStyle="bold"
                             android:textColor="@color/nr_on_surface"/>
@@ -342,7 +343,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Fat"
+                            android:text="@string/ui_fat"
                             android:textSize="@dimen/text_size_xs"
                             android:textColor="@color/nr_on_surface_variant"/>
                     </LinearLayout>
@@ -357,7 +358,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/button_height_lg"
             android:layout_marginTop="@dimen/spacing_md"
-            android:text="Save as My Targets"
+            android:text="@string/ui_save_as_my_targets"
             android:textSize="@dimen/text_size_md"
             android:visibility="gone"
             app:cornerRadius="@dimen/card_corner_lg"/>

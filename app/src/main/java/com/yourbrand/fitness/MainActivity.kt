@@ -140,7 +140,7 @@ class MainActivity : AppCompatActivity() {
             } else {
                 ""
             }
-            binding.tvMiniWorkoutStatus.text = "${status.setsCompleted} sets logged$restPart"
+            binding.tvMiniWorkoutStatus.text = resources.getQuantityString(R.plurals.kt_sets_logged, status.setsCompleted, status.setsCompleted, restPart)
         } else {
             binding.liveWorkoutPill.visibility = View.GONE
         }

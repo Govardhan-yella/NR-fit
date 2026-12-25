@@ -4,8 +4,6 @@ import java.util.Locale
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -27,6 +25,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.textview.MaterialTextView
+import com.bumptech.glide.Glide
 import com.yourbrand.fitness.FitnessApplication
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.data.model.ProgressPhoto
@@ -199,23 +198,16 @@ class ProgressPhotoFragment : Fragment() {
     }
 
     private fun loadImageIntoView(imageView: ShapeableImageView, uri: String) {
-        // In production, use Coil or Glide
-        // For now, basic bitmap loading with HEIC support
-        lifecycleScope.launch {
-            try {
-                val bitmap = loadBitmapFromUri(Uri.parse(uri))
-                imageView.setImageBitmap(bitmap)
-            } catch (e: Exception) {
-                // Handle error
-            }
+        if (uri.isBlank()) {
+            imageView.setImageResource(R.drawable.ic_image_placeholder_24)
+            return
         }
-    }
-
-    private fun loadBitmapFromUri(uri: Uri): Bitmap {
-        val inputStream = requireActivity().contentResolver.openInputStream(uri)
-        return BitmapFactory.decodeStream(inputStream).also {
-            inputStream?.close()
-        }
+        Glide.with(imageView)
+            .load(Uri.parse(uri))
+            .placeholder(R.drawable.ic_image_placeholder_24)
+            .error(R.drawable.ic_image_placeholder_24)
+            .centerCrop()
+            .into(imageView)
     }
 
     override fun onDestroyView() {
@@ -257,8 +249,16 @@ class ProgressPhotoAdapter(
         private val btnDelete = view.findViewById<MaterialButton>(R.id.btnDelete)
 
         fun bind(photo: ProgressPhoto, onDelete: (ProgressPhoto) -> Unit) {
-            // Load image - use Coil/Glide in production
-            ivPhoto.setImageDrawable(null)
+            if (photo.filePath.isBlank()) {
+                ivPhoto.setImageResource(R.drawable.ic_image_placeholder_24)
+            } else {
+                Glide.with(ivPhoto)
+                    .load(Uri.parse(photo.filePath))
+                    .placeholder(R.drawable.ic_image_placeholder_24)
+                    .error(R.drawable.ic_image_placeholder_24)
+                    .centerCrop()
+                    .into(ivPhoto)
+            }
 
             tvAngle.text = photo.angle.displayName
             tvDate.text = photo.date.formatDate()

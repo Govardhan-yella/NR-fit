@@ -4,7 +4,6 @@
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -20,14 +19,14 @@
             style="@style/TextAppearance.NRfit.MicroLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="ANALYTICS HUB" />
+            android:text="@string/ui_analytics_hub" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xxs"
             android:layout_marginBottom="@dimen/spacing_md"
-            android:text="Progress"
+            android:text="@string/ui_progress"
             android:textAppearance="?attr/textAppearanceHeadlineMedium"
             android:textColor="@color/nr_on_surface"
             android:textStyle="bold" />
@@ -52,7 +51,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
                     android:checked="true"
-                    android:text="Overview"
+                    android:text="@string/ui_overview"
                     android:textSize="@dimen/text_xs" />
 
                 <com.google.android.material.chip.Chip
@@ -60,7 +59,7 @@
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="PRs &amp; 1RM"
+                    android:text="@string/ui_prs_1rm"
                     android:textSize="@dimen/text_xs" />
 
                 <com.google.android.material.chip.Chip
@@ -68,7 +67,7 @@
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="Body"
+                    android:text="@string/ui_body"
                     android:textSize="@dimen/text_xs" />
 
                 <com.google.android.material.chip.Chip
@@ -76,7 +75,7 @@
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="Photos"
+                    android:text="@string/ui_photos"
                     android:textSize="@dimen/text_xs" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
@@ -113,7 +112,7 @@
                         android:id="@+id/tvChartTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Body Weight Trend"
+                        android:text="@string/ui_body_weight_trend"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
@@ -164,7 +163,7 @@
                             android:autoSizeMaxTextSize="28sp"
                             android:autoSizeStepGranularity="1sp"
                             android:fontFeatureSettings="tnum"
-                            android:text="--"
+                            android:text="@string/ui_text"
                             android:textAppearance="?attr/textAppearanceTitleLarge"
                             android:textColor="@color/nr_on_surface"
                             android:textStyle="bold" />
@@ -174,7 +173,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xxs"
-                            android:text="HIGH" />
+                            android:text="@string/ui_high" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -208,7 +207,7 @@
                             android:autoSizeMaxTextSize="28sp"
                             android:autoSizeStepGranularity="1sp"
                             android:fontFeatureSettings="tnum"
-                            android:text="--"
+                            android:text="@string/ui_text"
                             android:textAppearance="?attr/textAppearanceTitleLarge"
                             android:textColor="@color/nr_on_surface"
                             android:textStyle="bold" />
@@ -218,7 +217,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xxs"
-                            android:text="LOW" />
+                            android:text="@string/ui_low" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -252,7 +251,7 @@
                             android:autoSizeMaxTextSize="28sp"
                             android:autoSizeStepGranularity="1sp"
                             android:fontFeatureSettings="tnum"
-                            android:text="--"
+                            android:text="@string/ui_text"
                             android:textAppearance="?attr/textAppearanceTitleLarge"
                             android:textColor="@color/nr_primary"
                             android:textStyle="bold" />
@@ -262,7 +261,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/spacing_xxs"
-                            android:text="AVERAGE" />
+                            android:text="@string/ui_average_2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
@@ -290,7 +289,7 @@
                         style="@style/TextAppearance.NRfit.MicroLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="TRAINING &amp; NUTRITION ACTIVITY" />
+                        android:text="@string/ui_training_nutrition_activity" />
 
                     <TextView
                         android:id="@+id/tvSessionCount"
@@ -298,7 +297,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xs"
                         android:fontFeatureSettings="tnum"
-                        android:text="0 workouts • 0 days tracked"
+                        android:text="@string/ui_n_0_workouts_0_days_tracked"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />

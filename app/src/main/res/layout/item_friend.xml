@@ -24,7 +24,7 @@
             android:gravity="center"
             android:src="@drawable/ic_person_24"
             android:padding="@dimen/spacing_sm"
-            android:contentDescription="Friend avatar" />
+            android:contentDescription="@string/ui_friend_avatar" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -37,7 +37,7 @@
                 android:id="@+id/tvFriendName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Friend Name"
+                android:text="@string/ui_friend_name"
                 android:textAppearance="?attr/textAppearanceTitleSmall"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
@@ -47,7 +47,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xxs"
-                android:text="Level 5 • 1,234 XP"
+                android:text="@string/ui_level_5_1_234_xp"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="@color/nr_on_surface_variant" />
 
@@ -70,7 +70,7 @@
                 android:layout_height="@dimen/btn_height_lg"
                 android:minHeight="@dimen/btn_height_lg"
                 android:layout_marginEnd="@dimen/spacing_xs"
-                android:text="Accept"
+                android:text="@string/ui_accept"
                 android:textAllCaps="false" />
 
             
@@ -80,7 +80,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/btn_height_lg"
                 android:minHeight="@dimen/btn_height_lg"
-                android:text="Decline"
+                android:text="@string/ui_decline"
                 android:textAllCaps="false" />
 
         </LinearLayout>
@@ -93,7 +93,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/btn_height_lg"
             android:minHeight="@dimen/btn_height_lg"
-            android:text="Message"
+            android:text="@string/ui_message"
             android:textAllCaps="false"
             android:visibility="gone" />
 

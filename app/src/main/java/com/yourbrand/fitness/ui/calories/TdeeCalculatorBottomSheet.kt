@@ -140,12 +140,12 @@ class TdeeCalculatorBottomSheet : BottomSheetDialogFragment() {
         val targetCarbs = result.carbsGrams
         val targetFat = result.fatGrams
 
-        binding.tvBmrValue.text = "${bmr.toInt()} kcal"
-        binding.tvTdeeValue.text = "${tdee.toInt()} kcal"
-        binding.tvTargetCaloriesValue.text = "${targetCalories.toInt()} kcal"
-        binding.tvTargetProteinValue.text = "${targetProtein}g"
-        binding.tvTargetCarbsValue.text = "${targetCarbs}g"
-        binding.tvTargetFatValue.text = "${targetFat}g"
+        binding.tvBmrValue.text = resources.getQuantityString(R.plurals.kt_kcal, bmr.toInt(), bmr.toInt())
+        binding.tvTdeeValue.text = resources.getQuantityString(R.plurals.kt_kcal, tdee.toInt(), tdee.toInt())
+        binding.tvTargetCaloriesValue.text = resources.getQuantityString(R.plurals.kt_kcal, targetCalories.toInt(), targetCalories.toInt())
+        binding.tvTargetProteinValue.text = getString(R.string.kt_grams, targetProtein)
+        binding.tvTargetCarbsValue.text = getString(R.string.kt_grams, targetCarbs)
+        binding.tvTargetFatValue.text = getString(R.string.kt_grams, targetFat)
 
         binding.cardResults.visibility = View.VISIBLE
         binding.btnSaveTargets.visibility = View.VISIBLE

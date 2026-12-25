@@ -116,7 +116,7 @@ class BodyMeasurementFragment : Fragment() {
             binding.tvCurrentWeight.text = String.format(Locale.ROOT, "%.1f kg", it.value)
             binding.tvWeightTrend.text = getString(R.string.last_measured, it.date.formatDate())
         } ?: run {
-            binding.tvCurrentWeight.text = "-- kg"
+            binding.tvCurrentWeight.text = getString(R.string.kt_dash_kg)
             binding.tvWeightTrend.text = getString(R.string.no_weight_data)
         }
     }

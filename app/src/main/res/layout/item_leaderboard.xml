@@ -21,7 +21,7 @@
             android:layout_width="@dimen/icon_lg"
             android:layout_height="@dimen/icon_lg"
             android:gravity="center"
-            android:text="1"
+            android:text="@string/ui_n_1"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="@color/nr_on_surface"
             android:textStyle="bold" />
@@ -37,7 +37,7 @@
                 android:id="@+id/tvUserName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="User Name"
+                android:text="@string/ui_user_name"
                 android:textAppearance="?attr/textAppearanceTitleSmall"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
@@ -47,7 +47,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xxs"
-                android:text="Level 5"
+                android:text="@string/ui_level_5"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="@color/nr_on_surface_variant" />
 
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/spacing_md"
-            android:text="2,567 XP"
+            android:text="@string/ui_n_2_567_xp"
             android:textAppearance="?attr/textAppearanceTitleSmall"
             android:textColor="@color/nr_primary"
             android:textStyle="bold" />
@@ -70,7 +70,7 @@
             android:src="@drawable/ic_trophy_24"
             app:tint="@color/nr_primary"
             android:visibility="gone"
-            android:contentDescription="Medal" />
+            android:contentDescription="@string/ui_medal" />
 
     </LinearLayout>
 

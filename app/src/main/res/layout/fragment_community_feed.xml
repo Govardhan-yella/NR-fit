@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -34,11 +34,13 @@
                 android:orientation="vertical"
                 android:padding="@dimen/card_padding_md">
 
+                <!-- Circle-backed avatar cannot be expressed as a TextView compound drawable -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    tools:ignore="UseCompoundDrawables">
 
                     <ImageView
                         android:layout_width="@dimen/icon_2xl"
@@ -47,14 +49,14 @@
                         android:gravity="center"
                         android:src="@drawable/ic_person_24"
                         android:padding="@dimen/spacing_xs"
-                        android:contentDescription="User avatar" />
+                        android:contentDescription="@string/ui_user_avatar_2" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="@dimen/spacing_md"
-                        android:text="What's on your mind?"
+                        android:text="@string/ui_what_s_on_your_mind"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="@color/nr_on_surface_variant" />
 
@@ -67,17 +69,19 @@
                     android:layout_marginBottom="@dimen/spacing_md"
                     android:background="@color/nr_stroke" />
 
+                <!-- Circle-backed avatar cannot be expressed as a TextView compound drawable -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:gravity="center_vertical"
+                    tools:ignore="UseCompoundDrawables">
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Workout"
+                        android:text="@string/ui_workout"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textColor="@color/nr_primary"
                         android:gravity="center"
@@ -89,7 +93,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Achievement"
+                        android:text="@string/ui_achievement"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textColor="@color/nr_on_surface_variant"
                         android:gravity="center"
@@ -101,7 +105,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Photo"
+                        android:text="@string/ui_photo"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textColor="@color/nr_on_surface_variant"
                         android:gravity="center"
@@ -148,13 +152,13 @@
                 android:layout_height="@dimen/icon_3xl"
                 android:src="@drawable/ic_people_24"
                 app:tint="@color/nr_on_surface_variant"
-                android:contentDescription="No activity" />
+                android:contentDescription="@string/ui_no_activity" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
-                android:text="No activity yet"
+                android:text="@string/ui_no_activity_yet"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="@color/nr_on_surface"
                 android:textStyle="bold" />
@@ -163,7 +167,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xs"
-                android:text="Add friends to see their workouts and achievements here"
+                android:text="@string/ui_add_friends_to_see_their_workouts_and_achievemen"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="@color/nr_on_surface_variant"
                 android:gravity="center" />

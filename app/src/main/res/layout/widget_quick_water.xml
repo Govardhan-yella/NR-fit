@@ -11,7 +11,7 @@
         android:id="@+id/widgetWaterTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hydration"
+        android:text="@string/ui_hydration_2"
         android:textColor="@color/nr_on_surface"
         android:textSize="12sp"
         android:textStyle="bold" />
@@ -21,7 +21,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="0.0 / 4.0 L"
+        android:text="@string/ui_n_0_0_4_0_l"
         android:textColor="@color/nr_on_surface"
         android:textSize="20sp"
         android:textStyle="bold" />
@@ -31,7 +31,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:text="Tap to log water"
+        android:text="@string/ui_tap_to_log_water"
         android:textColor="@color/nr_on_surface_variant"
         android:textSize="11sp" />
 
@@ -49,7 +49,7 @@
             android:layout_weight="1"
             android:background="@drawable/bg_widget_button"
             android:gravity="center"
-            android:text="+250 ml"
+            android:text="@string/ui_n_250_ml"
             android:textColor="@color/nr_on_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -61,7 +61,7 @@
             android:layout_weight="1"
             android:background="@drawable/bg_widget_button"
             android:gravity="center"
-            android:text="+500 ml"
+            android:text="@string/ui_n_500_ml"
             android:textColor="@color/nr_on_primary"
             android:textSize="12sp"
             android:textStyle="bold" />

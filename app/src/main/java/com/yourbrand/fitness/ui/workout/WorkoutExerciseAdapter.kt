@@ -45,7 +45,7 @@ class WorkoutExerciseAdapter(
         val exercise = exercises[position]
 
         holder.tvExerciseName.text = exercise.name
-        holder.tvMuscleGroup.text = "${exercise.muscleGroup} • ${exercise.equipment}"
+        holder.tvMuscleGroup.text = holder.tvMuscleGroup.context.getString(R.string.kt_muscle_equipment, exercise.muscleGroup, exercise.equipment)
         holder.tvPreviousHint.text = previousHints[exercise.id] ?: "First time"
 
         setupSetTypeToggle(holder.btnSet1Type)
@@ -58,7 +58,7 @@ class WorkoutExerciseAdapter(
         holder.etSet2Weight.setText("")
         holder.etSet3Reps.setText("")
         holder.etSet3Weight.setText("")
-        holder.btnComplete.text = "Log Sets & Start Rest"
+        holder.btnComplete.text = holder.btnComplete.context.getString(R.string.ui_log_sets_start_rest)
 
         holder.btnComplete.setOnClickListener {
             val sets = mutableListOf<WorkoutFragment.SetLog>()
@@ -67,7 +67,7 @@ class WorkoutExerciseAdapter(
             collectSet(3, holder.btnSet3Type.text.toString(), holder.etSet3Reps, holder.etSet3Weight, sets)
 
             if (sets.isNotEmpty()) {
-                holder.btnComplete.text = "Logged (${sets.size} sets) ✓"
+                holder.btnComplete.text = holder.btnComplete.context.resources.getQuantityString(R.plurals.kt_logged_sets, sets.size, sets.size)
             }
             onExerciseComplete(exercise, sets)
         }

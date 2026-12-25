@@ -8,7 +8,6 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/nr_background"
         android:fillViewport="true"
         android:paddingHorizontal="@dimen/screen_margin_horizontal"
         android:paddingTop="@dimen/spacing_md"
@@ -81,7 +80,7 @@
                         android:id="@+id/tvCurrentWeight"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="-- kg"
+                        android:text="@string/ui_kg_2"
                         android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         android:textColor="@color/nr_primary"
                         android:gravity="center"
@@ -114,7 +113,7 @@
                             android:id="@+id/tvWeightChangeValue"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="--"
+                            android:text="@string/ui_text"
                             android:textAppearance="?attr/textAppearanceTitleMedium"
                             android:textColor="@color/nr_primary"/>
                     </LinearLayout>
@@ -184,7 +183,7 @@
                             android:id="@+id/tvCurrentBodyFat"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="--%"
+                            android:text="@string/ui_text_2"
                             android:textAppearance="?attr/textAppearanceHeadlineMedium"
                             android:textColor="@color/nr_primary"
                             android:gravity="center"

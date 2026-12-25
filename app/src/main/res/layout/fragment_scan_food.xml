@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/nr_background">
+>
 
     <!-- Camera Preview -->
     <androidx.camera.view.PreviewView
@@ -35,7 +35,7 @@
         android:layout_marginTop="@dimen/spacing_md"
         android:layout_marginStart="@dimen/screen_margin"
         android:layout_marginBottom="@dimen/spacing_xs"
-        android:text="SCAN RESULT"
+        android:text="@string/ui_scan_result"
         android:textAppearance="@style/TextAppearance.NRfit.MicroLabel"
         android:textColor="@color/nr_on_surface"
         android:visibility="gone"
@@ -66,7 +66,7 @@
         android:background="@drawable/chip_background_primary"
         android:paddingHorizontal="@dimen/spacing_md"
         android:paddingVertical="@dimen/spacing_xs"
-        android:text="Align barcode inside frame"
+        android:text="@string/ui_align_barcode_inside_frame"
         android:textColor="@color/nr_on_primary"
         android:textSize="@dimen/text_size_xs"
         android:textStyle="bold"
@@ -102,7 +102,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/spacing_md"
-        android:text="Supports EAN, UPC, QR • Or search by name"
+        android:text="@string/ui_supports_ean_upc_qr_or_search_by_name"
         android:textColor="@color/nr_on_surface_variant"
         android:textSize="@dimen/text_size_sm"
         app:layout_constraintBottom_toTopOf="@id/scanControlsPill"
@@ -147,7 +147,7 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:minWidth="0dp"
                 android:paddingHorizontal="6dp"
-                android:text="Flash"
+                android:text="@string/ui_flash"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_flash_off_24"
                 app:iconGravity="textStart"
@@ -167,7 +167,7 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:minWidth="0dp"
                 android:paddingHorizontal="6dp"
-                android:text="Gallery"
+                android:text="@string/ui_gallery"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_photo_library_24"
                 app:iconGravity="textStart"
@@ -187,7 +187,7 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:minWidth="0dp"
                 android:paddingHorizontal="6dp"
-                android:text="Code"
+                android:text="@string/ui_code"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_keyboard_24"
                 app:iconGravity="textStart"
@@ -207,7 +207,7 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:minWidth="0dp"
                 android:paddingHorizontal="6dp"
-                android:text="Search"
+                android:text="@string/search"
                 android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_search_24"
                 app:iconGravity="textStart"
@@ -269,7 +269,7 @@
                         style="@style/TextAppearance.NRfit.MicroLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="SCANNED PRODUCT" />
+                        android:text="@string/ui_scanned_product" />
 
                     <TextView
                         android:id="@+id/tvResultName"
@@ -278,7 +278,7 @@
                         android:layout_marginTop="@dimen/spacing_xxs"
                         android:ellipsize="end"
                         android:maxLines="2"
-                        android:text="Food Name"
+                        android:text="@string/food_name"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
@@ -288,7 +288,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xxs"
-                        android:text="Per 100g"
+                        android:text="@string/ui_per_100g"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="@color/nr_on_surface_variant" />
                 </LinearLayout>
@@ -301,7 +301,7 @@
                     android:fontFeatureSettings="tnum"
                     android:paddingHorizontal="@dimen/spacing_md"
                     android:paddingVertical="@dimen/spacing_xs"
-                    android:text="0 kcal"
+                    android:text="@string/ui_n_0_kcal"
                     android:textColor="@color/nr_on_primary"
                     android:textSize="@dimen/text_size_sm"
                     android:textStyle="bold" />
@@ -316,7 +316,7 @@
                 android:fontFeatureSettings="tnum"
                 android:gravity="center"
                 android:paddingVertical="@dimen/spacing_sm"
-                android:text="P: 0g  •  C: 0g  •  F: 0g"
+                android:text="@string/ui_p_0g_c_0g_f_0g_2"
                 android:textColor="@color/nr_on_surface"
                 android:textSize="@dimen/text_size_sm"
                 android:textStyle="bold" />
@@ -327,7 +327,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
-                android:text="SERVING MULTIPLIER" />
+                android:text="@string/ui_serving_multiplier" />
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupServing"
@@ -347,7 +347,7 @@
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="0.5×" />
+                    android:text="@string/ui_n_0_5" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipServOne"
@@ -355,21 +355,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
                     android:checked="true"
-                    android:text="1×" />
+                    android:text="@string/ui_n_1_2" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipServOneHalf"
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="1.5×" />
+                    android:text="@string/ui_n_1_5" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipServTwo"
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="2×" />
+                    android:text="@string/ui_n_2_2" />
             </com.google.android.material.chip.ChipGroup>
 
             <!-- Meal Type Chips -->
@@ -378,7 +378,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_md"
-                android:text="LOG TO MEAL" />
+                android:text="@string/ui_log_to_meal" />
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
@@ -403,21 +403,21 @@
                         style="@style/Widget.NRfit.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/chip_height"
-                        android:text="Breakfast" />
+                        android:text="@string/meal_breakfast" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipMealLunch"
                         style="@style/Widget.NRfit.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/chip_height"
-                        android:text="Lunch" />
+                        android:text="@string/meal_lunch" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipMealDinner"
                         style="@style/Widget.NRfit.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/chip_height"
-                        android:text="Dinner" />
+                        android:text="@string/meal_dinner" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipMealSnack"
@@ -425,7 +425,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/chip_height"
                         android:checked="true"
-                        android:text="Snack" />
+                        android:text="@string/meal_snack" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 
@@ -444,7 +444,7 @@
                     android:minHeight="@dimen/btn_height_lg"
                     android:layout_marginEnd="@dimen/spacing_md"
                     android:layout_weight="1"
-                    android:text="Scan Again" />
+                    android:text="@string/ui_scan_again" />
 
                 
                     <com.google.android.material.button.MaterialButton
@@ -454,7 +454,7 @@
                     android:layout_height="@dimen/btn_height_lg"
                     android:minHeight="@dimen/btn_height_lg"
                     android:layout_weight="1.3"
-                    android:text="Log Food"
+                    android:text="@string/ui_log_food"
                     app:icon="@drawable/ic_check_24"
                     app:iconSize="@dimen/icon_size_md" />
             </LinearLayout>

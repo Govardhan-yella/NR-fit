@@ -9,7 +9,6 @@
         android:id="@+id/rootContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/nr_background"
         android:fillViewport="true">
 
         <LinearLayout
@@ -113,6 +112,7 @@
                 app:selectionRequired="true"
                 app:singleSelection="true"
                 android:paddingStart="@dimen/spacing_xs"
+                android:paddingEnd="@dimen/spacing_xs"
                 android:paddingBottom="@dimen/spacing_xs"
                 app:chipSpacing="@dimen/chip_spacing"
                 app:chipSpacingHorizontal="@dimen/chip_spacing">

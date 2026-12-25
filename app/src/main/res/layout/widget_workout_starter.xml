@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:text="@string/ui_workout"
         android:textColor="@color/nr_on_surface_variant"
-        android:textSize="11sp"
+        android:textSize="13sp"
         android:textStyle="bold" />
 
     <TextView
@@ -22,18 +22,18 @@
         android:layout_marginTop="6dp"
         android:text="@string/ui_start_session_2"
         android:textColor="@color/nr_on_surface"
-        android:textSize="18sp"
+        android:textSize="22sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/widgetStarterAction"
         android:layout_width="match_parent"
-        android:layout_height="36dp"
+        android:layout_height="@dimen/button_height_sm"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_widget_button"
         android:gravity="center"
         android:text="@string/ui_open_programs"
         android:textColor="@color/nr_on_primary"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold" />
 </LinearLayout>

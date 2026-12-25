@@ -102,8 +102,16 @@ class PRDashboardFragment : Fragment() {
     private fun setupFilterChips(groups: List<String>) {
         binding.chipGroupFilters.removeAllViews()
 
+        fun newChip(): Chip = Chip(requireContext()).apply {
+            minimumHeight = resources.getDimensionPixelSize(R.dimen.chip_height)
+            layoutParams = android.view.ViewGroup.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                resources.getDimensionPixelSize(R.dimen.chip_height)
+            )
+        }
+
         // All chip
-        val allChip = Chip(requireContext()).apply {
+        val allChip = newChip().apply {
             text = getString(R.string.all_photos)
             isCheckable = true
             isChecked = true
@@ -116,7 +124,7 @@ class PRDashboardFragment : Fragment() {
         binding.chipGroupFilters.addView(allChip)
 
         groups.forEach { group ->
-            val chip = Chip(requireContext()).apply {
+            val chip = newChip().apply {
                 text = group
                 isCheckable = true
                 setOnClickListener {
@@ -161,7 +169,7 @@ class PRDashboardFragment : Fragment() {
                 position = XAxis.XAxisPosition.BOTTOM
                 granularity = 1f
                 labelCount = labels.size
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)
@@ -169,7 +177,7 @@ class PRDashboardFragment : Fragment() {
             }
 
             axisLeft.apply {
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)
@@ -218,7 +226,7 @@ class PRDashboardFragment : Fragment() {
                 position = XAxis.XAxisPosition.BOTTOM
                 granularity = 1f
                 labelCount = labels.size
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)
@@ -226,7 +234,7 @@ class PRDashboardFragment : Fragment() {
             }
 
             axisLeft.apply {
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)
@@ -271,7 +279,7 @@ class PRDashboardFragment : Fragment() {
                 position = XAxis.XAxisPosition.BOTTOM
                 granularity = 1f
                 labelCount = labels.size
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)
@@ -279,7 +287,7 @@ class PRDashboardFragment : Fragment() {
             }
 
             axisLeft.apply {
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)

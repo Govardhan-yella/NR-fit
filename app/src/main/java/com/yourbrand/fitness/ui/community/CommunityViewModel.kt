@@ -24,6 +24,9 @@ class CommunityViewModel(private val repository: FitnessRepository) : ViewModel(
     private val _incomingRequests = MutableLiveData<List<Friendship>>(emptyList())
     val incomingRequests: LiveData<List<Friendship>> = _incomingRequests
 
+    private val _pendingRequesterNames = MutableLiveData<Map<String, String>>(emptyMap())
+    val pendingRequesterNames: LiveData<Map<String, String>> = _pendingRequesterNames
+
     private val _leaderboard = MutableLiveData<List<LeaderboardEntry>>(emptyList())
     val leaderboard: LiveData<List<LeaderboardEntry>> = _leaderboard
 
@@ -62,8 +65,12 @@ class CommunityViewModel(private val repository: FitnessRepository) : ViewModel(
             try {
                 val friends = repository.getFriends()
                 val pending = repository.getIncomingFriendRequests(userId)
+                val names = pending.associate { request ->
+                    request.userId to (repository.getCommunityUser(request.userId)?.name ?: request.userId)
+                }
                 _friends.postValue(friends)
                 _incomingRequests.postValue(pending)
+                _pendingRequesterNames.postValue(names)
                 _error.postValue(null)
             } catch (e: Exception) {
                 _error.postValue(e.message)

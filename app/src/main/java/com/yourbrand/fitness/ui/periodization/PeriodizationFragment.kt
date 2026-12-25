@@ -194,7 +194,7 @@ class PeriodizationFragment : Fragment() {
                 position = XAxis.XAxisPosition.BOTTOM
                 granularity = 1f
                 labelCount = labels.size
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)
@@ -202,7 +202,7 @@ class PeriodizationFragment : Fragment() {
             }
 
             axisLeft.apply {
-                textSize = 10f
+                textSize = 12f
                 textColor = requireContext().getColor(R.color.nr_on_surface_variant)
                 axisLineColor = requireContext().getColor(R.color.nr_outline)
                 gridColor = requireContext().getColor(R.color.nr_outline)

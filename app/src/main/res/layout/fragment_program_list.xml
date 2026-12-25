@@ -99,7 +99,7 @@
         <!-- STNDRD-style Time/Level Filters -->
         <HorizontalScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/chip_height"
             android:layout_marginTop="@dimen/spacing_md"
             android:scrollbars="none"
             android:paddingHorizontal="@dimen/spacing_xs"

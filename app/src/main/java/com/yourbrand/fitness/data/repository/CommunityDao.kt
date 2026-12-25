@@ -15,7 +15,7 @@ interface CommunityUserDao {
     @Query("SELECT * FROM users_community WHERE id != :currentUserId ORDER BY experiencePoints DESC LIMIT :limit")
     suspend fun getLeaderboard(currentUserId: String, limit: Int = 50): List<CommunityUser>
 
-    @Query("SELECT * FROM users_community WHERE name LIKE :query AND id != :currentUserId LIMIT 20")
+    @Query("SELECT * FROM users_community WHERE name LIKE '%' || :query || '%' AND id != :currentUserId LIMIT 20")
     suspend fun searchUsers(query: String, currentUserId: String): List<CommunityUser>
 
     @Query("SELECT * FROM users_community ORDER BY id")

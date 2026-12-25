@@ -522,7 +522,7 @@
         <!-- Subsection Filter Chips (synced with macro/hydration cards) -->
         <HorizontalScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/chip_height"
             android:layout_marginBottom="@dimen/spacing_md"
             android:scrollbars="none">
 
@@ -580,8 +580,9 @@
             android:text="@string/todays_log" />
 
         <HorizontalScrollView
+            android:id="@+id/scrollMealFilter"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/chip_height"
             android:layout_marginTop="@dimen/spacing_xs"
             android:scrollbars="none">
 

@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:text="@string/ui_hydration_2"
         android:textColor="@color/nr_on_surface"
-        android:textSize="12sp"
+        android:textSize="14sp"
         android:textStyle="bold" />
 
     <TextView
@@ -23,7 +23,7 @@
         android:layout_marginTop="6dp"
         android:text="@string/ui_n_0_0_4_0_l"
         android:textColor="@color/nr_on_surface"
-        android:textSize="20sp"
+        android:textSize="22sp"
         android:textStyle="bold" />
 
     <TextView
@@ -33,7 +33,7 @@
         android:layout_marginTop="2dp"
         android:text="@string/ui_tap_to_log_water"
         android:textColor="@color/nr_on_surface_variant"
-        android:textSize="11sp" />
+        android:textSize="13sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -44,26 +44,26 @@
         <TextView
             android:id="@+id/widgetBtnWater250"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="@dimen/button_height_sm"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:background="@drawable/bg_widget_button"
             android:gravity="center"
             android:text="@string/ui_n_250_ml"
             android:textColor="@color/nr_on_primary"
-            android:textSize="12sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widgetBtnWater500"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="@dimen/button_height_sm"
             android:layout_weight="1"
             android:background="@drawable/bg_widget_button"
             android:gravity="center"
             android:text="@string/ui_n_500_ml"
             android:textColor="@color/nr_on_primary"
-            android:textSize="12sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

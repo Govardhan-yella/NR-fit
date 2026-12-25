@@ -32,14 +32,14 @@
     <dimen name="card_corner_lg">20dp</dimen>
     <dimen name="card_corner_xl">24dp</dimen>
 
-    <!-- Button Heights -->
-    <dimen name="btn_height_lg">48dp</dimen>
-    <dimen name="button_height">48dp</dimen>
-    <dimen name="button_height_sm">36dp</dimen>
-    <dimen name="button_height_lg">48dp</dimen>
+    <!-- Button Heights: 48dp minimum touch target, 52dp for primary actions -->
+    <dimen name="btn_height_lg">52dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_height_sm">48dp</dimen>
+    <dimen name="button_height_lg">52dp</dimen>
 
     <!-- Chip Heights -->
-    <dimen name="chip_height">32dp</dimen>
+    <dimen name="chip_height">48dp</dimen>
 
     <!-- Icon Sizes -->
     <dimen name="icon_sm">20dp</dimen>
@@ -53,18 +53,18 @@
     <dimen name="icon_size_md">24dp</dimen>
 
     <!-- Text Sizes (sp for accessibility scaling) -->
-    <dimen name="text_xxs">10sp</dimen>
-    <dimen name="text_xs">12sp</dimen>
-    <dimen name="text_sm">13sp</dimen>
-    <dimen name="text_md">15sp</dimen>
-    <dimen name="text_lg">17sp</dimen>
-    <dimen name="text_xl">20sp</dimen>
-    <dimen name="text_size_xs">12sp</dimen>
-    <dimen name="text_size_sm">13sp</dimen>
-    <dimen name="text_size_md">15sp</dimen>
-    <dimen name="text_size_lg">17sp</dimen>
-    <dimen name="text_size_xl">20sp</dimen>
-    <dimen name="text_size_3xl">30sp</dimen>
+    <dimen name="text_xxs">12sp</dimen>
+    <dimen name="text_xs">14sp</dimen>
+    <dimen name="text_sm">14sp</dimen>
+    <dimen name="text_md">16sp</dimen>
+    <dimen name="text_lg">18sp</dimen>
+    <dimen name="text_xl">22sp</dimen>
+    <dimen name="text_size_xs">14sp</dimen>
+    <dimen name="text_size_sm">14sp</dimen>
+    <dimen name="text_size_md">16sp</dimen>
+    <dimen name="text_size_lg">18sp</dimen>
+    <dimen name="text_size_xl">22sp</dimen>
+    <dimen name="text_size_3xl">32sp</dimen>
 
     <!-- Chart Heights -->
     <dimen name="chart_height_md">200dp</dimen>
@@ -103,8 +103,8 @@
     <dimen name="progress_thick">8dp</dimen>
 
     <!-- Chip Padding -->
-    <dimen name="chip_padding_horizontal">12dp</dimen>
-    <dimen name="chip_padding_vertical">6dp</dimen>
+    <dimen name="chip_padding_horizontal">16dp</dimen>
+    <dimen name="chip_padding_vertical">10dp</dimen>
     <dimen name="chip_spacing">8dp</dimen>
 
     <!-- Recent Activity Item -->

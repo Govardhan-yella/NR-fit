@@ -88,7 +88,7 @@ class CommunityFragment : Fragment() {
                 val repo = FitnessApplication.repository(requireContext())
                 val requests = repo.getIncomingFriendRequests(DEFAULT_USER_ID)
                 val messages = requests.map { request ->
-                    val name = repo.getUser(request.userId)?.name ?: request.userId
+                    val name = repo.getCommunityUser(request.userId)?.name ?: request.userId
                     "$name sent you a friend request"
                 }
                 com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
@@ -184,6 +184,7 @@ class FriendsFragment : Fragment() {
         }
         viewModel.friends.observe(viewLifecycleOwner) { renderFriends() }
         viewModel.incomingRequests.observe(viewLifecycleOwner) { renderFriends() }
+        viewModel.pendingRequesterNames.observe(viewLifecycleOwner) { renderFriends() }
         viewModel.error.observe(viewLifecycleOwner) { message ->
             if (!message.isNullOrBlank()) {
                 Toast.makeText(requireContext(), "Error loading friends: $message", Toast.LENGTH_SHORT).show()
@@ -196,7 +197,7 @@ class FriendsFragment : Fragment() {
     private fun renderFriends() {
         val friends = viewModel.friends.value.orEmpty()
         val pending = viewModel.incomingRequests.value.orEmpty()
-        friendsAdapter.updateData(friends, pending)
+        friendsAdapter.updateData(friends, pending, viewModel.pendingRequesterNames.value.orEmpty())
         view?.findViewById<View>(R.id.emptyFriends)?.visibility =
             if (friends.isEmpty() && pending.isEmpty()) View.VISIBLE else View.GONE
     }
@@ -390,7 +391,10 @@ class FriendsAdapter(
 ) : ListAdapter<FriendsAdapter.FriendRow, androidx.recyclerview.widget.RecyclerView.ViewHolder>(FRIEND_DIFF) {
 
     sealed class FriendRow {
-        data class Pending(val request: com.yourbrand.fitness.data.model.Friendship) : FriendRow()
+        data class Pending(
+            val request: com.yourbrand.fitness.data.model.Friendship,
+            val requesterName: String
+        ) : FriendRow()
         data class Friend(val user: com.yourbrand.fitness.data.model.CommunityUser) : FriendRow()
     }
 
@@ -398,9 +402,11 @@ class FriendsAdapter(
 
     fun updateData(
         newFriends: List<com.yourbrand.fitness.data.model.CommunityUser>,
-        newPending: List<com.yourbrand.fitness.data.model.Friendship>
+        newPending: List<com.yourbrand.fitness.data.model.Friendship>,
+        pendingNames: Map<String, String> = emptyMap()
     ) {
-        submitList(newPending.map { FriendRow.Pending(it) } + newFriends.map { FriendRow.Friend(it) })
+        submitList(newPending.map { FriendRow.Pending(it, pendingNames[it.userId] ?: it.userId) } +
+            newFriends.map { FriendRow.Friend(it) })
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): androidx.recyclerview.widget.RecyclerView.ViewHolder {
@@ -423,7 +429,7 @@ class FriendsAdapter(
             when (row) {
                 is FriendRow.Pending -> {
                     val request = row.request
-                    tvName.text = request.userId
+                    tvName.text = row.requesterName
                     tvStats.text = tvStats.context.getString(R.string.kt_wants_friend)
                     pendingActions.visibility = View.VISIBLE
                     btnAccept.setOnClickListener { onAccept(request) }
@@ -447,7 +453,8 @@ class FriendsAdapter(
                 oldItem is FriendRow.Pending && newItem is FriendRow.Pending ->
                     oldItem.request.userId == newItem.request.userId &&
                         oldItem.request.friendId == newItem.request.friendId &&
-                        oldItem.request.createdAt == newItem.request.createdAt
+                        oldItem.request.createdAt == newItem.request.createdAt &&
+                        oldItem.requesterName == newItem.requesterName
                 oldItem is FriendRow.Friend && newItem is FriendRow.Friend -> oldItem.user.id == newItem.user.id
                 else -> false
             }

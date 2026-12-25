@@ -272,9 +272,10 @@ class AiMealSnapFragment : Fragment() {
                         chipGroup.check(id)
                     }
                 }
+                minimumHeight = resources.getDimensionPixelSize(R.dimen.chip_height)
                 layoutParams = android.view.ViewGroup.LayoutParams(
                     android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
-                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+                    resources.getDimensionPixelSize(R.dimen.chip_height)
                 )
             }
             if (index == 1) chip.isChecked = true // Default to 1x

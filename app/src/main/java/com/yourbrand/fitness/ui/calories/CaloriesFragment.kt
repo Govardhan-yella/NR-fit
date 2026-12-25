@@ -164,7 +164,7 @@ class CaloriesFragment : Fragment() {
 
         binding.tvRecentFoodHeader.text = section.title
         val isHydration = section == CalorieSection.HYDRATION
-        binding.chipGroupMealFilter.visibility = if (isHydration) View.GONE else View.VISIBLE
+        binding.scrollMealFilter.visibility = if (isHydration) View.GONE else View.VISIBLE
         binding.recyclerViewFoodLog.visibility = if (isHydration) View.GONE else View.VISIBLE
         binding.recyclerViewWaterLog.visibility = if (isHydration) View.VISIBLE else View.GONE
         binding.tvEmptyWaterLog.visibility = if (isHydration) {

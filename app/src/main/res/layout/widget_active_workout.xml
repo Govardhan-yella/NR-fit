@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:text="@string/mini_workout_title"
         android:textColor="@color/nr_on_surface_variant"
-        android:textSize="11sp"
+        android:textSize="13sp"
         android:textStyle="bold" />
 
     <TextView
@@ -32,5 +32,5 @@
         android:layout_marginTop="4dp"
         android:text="@string/ui_start_from_programs"
         android:textColor="@color/nr_on_surface_variant"
-        android:textSize="12sp" />
+        android:textSize="14sp" />
 </LinearLayout>

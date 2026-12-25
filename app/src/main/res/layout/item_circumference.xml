@@ -61,9 +61,9 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDelete"
             android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_height="@dimen/btn_height_lg"
             android:minWidth="48dp"
-            android:minHeight="48dp"
+            android:minHeight="@dimen/btn_height_lg"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:insetLeft="0dp"

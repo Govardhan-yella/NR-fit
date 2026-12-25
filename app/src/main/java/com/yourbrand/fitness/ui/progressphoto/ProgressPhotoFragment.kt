@@ -87,6 +87,11 @@ class ProgressPhotoFragment : Fragment() {
         binding.chipGroupAngles.removeAllViews()
         angles.forEach { angle ->
             val chip = Chip(requireContext()).apply {
+                minimumHeight = resources.getDimensionPixelSize(R.dimen.chip_height)
+                layoutParams = android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                    resources.getDimensionPixelSize(R.dimen.chip_height)
+                )
                 text = angle.displayName
                 isCheckable = true
                 isChecked = angle == selectedAngle

@@ -34,7 +34,7 @@
         <!-- Segmented Hub Switcher -->
         <HorizontalScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/chip_height"
             android:scrollbars="none"
             android:paddingBottom="@dimen/spacing_xs">
 

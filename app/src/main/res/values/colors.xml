@@ -54,11 +54,11 @@
     <!-- Scan Food Overlay -->
     <color name="nr_scrim">#80000000</color>
 
-    <!-- Macro colors for food log -->
-    <color name="nr_protein">#FFB45309</color>
-    <color name="nr_carbs">#FFF43F5E</color>
-    <color name="nr_fat">#FF8B5CF6</color>
+    <!-- Macro colors for food log — muted, earthy (match macro rings) -->
+    <color name="nr_protein">@color/proteincolor</color>
+    <color name="nr_carbs">@color/carbscolor</color>
+    <color name="nr_fat">@color/fatcolor</color>
 
     <!-- Legacy aliases -->
-    <color name="purple_500">#FF8B5CF6</color>
+    <color name="purple_500">@color/fatcolor</color>
 </resources>

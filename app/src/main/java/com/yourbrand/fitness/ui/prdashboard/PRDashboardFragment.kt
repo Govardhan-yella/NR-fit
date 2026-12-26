@@ -112,7 +112,7 @@ class PRDashboardFragment : Fragment() {
 
         // All chip
         val allChip = newChip().apply {
-            text = getString(R.string.all_photos)
+            text = getString(R.string.all)
             isCheckable = true
             isChecked = true
             setOnClickListener {

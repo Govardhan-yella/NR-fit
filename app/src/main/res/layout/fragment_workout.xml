@@ -72,7 +72,6 @@
                     android:layout_weight="1"
                     android:text="@string/pause"
                     android:textColor="@color/nr_on_surface_variant"
-                    android:textSize="@dimen/text_size_xs"
                     android:textStyle="bold" />
 
                 
@@ -86,7 +85,6 @@
                     android:layout_weight="1"
                     android:text="@string/skip"
                     android:textColor="@color/nr_on_surface_variant"
-                    android:textSize="@dimen/text_size_xs"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
@@ -146,7 +144,6 @@
                     android:layout_marginEnd="@dimen/spacing_xxs"
                     android:text="@string/skip"
                     android:textColor="@color/nr_on_surface_variant"
-                    android:textSize="@dimen/text_size_xs"
                     android:textStyle="bold" />
 
                 
@@ -158,7 +155,6 @@
                     android:minHeight="@dimen/btn_height_lg"
                     android:text="@string/rest_plus_15s"
                     android:textColor="@color/nr_on_surface"
-                    android:textSize="@dimen/text_size_xs"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>

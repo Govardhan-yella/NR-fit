@@ -30,7 +30,7 @@
         <Spinner
             android:id="@+id/spinnerBodyPart"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/btn_height_lg"
             android:background="@drawable/bg_spinner"/>
 
     </com.google.android.material.textfield.TextInputLayout>

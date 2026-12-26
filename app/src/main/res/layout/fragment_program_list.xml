@@ -123,32 +123,28 @@
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
                     android:checked="true"
-                    android:text="@string/filter_all"
-                    android:textSize="@dimen/text_xs" />
+                    android:text="@string/filter_all" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipProgShort"
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="@string/filter_short_on_time"
-                    android:textSize="@dimen/text_xs" />
+                    android:text="@string/filter_short_on_time" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipProgBeginner"
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="@string/filter_beginner"
-                    android:textSize="@dimen/text_xs" />
+                    android:text="@string/filter_beginner" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipProgAdvanced"
                     style="@style/Widget.NRfit.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/chip_height"
-                    android:text="@string/filter_intermediate_plus"
-                    android:textSize="@dimen/text_xs" />
+                    android:text="@string/filter_intermediate_plus" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 

@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/spacing_sm"
-    app:cardCornerRadius="@dimen/card_corner_md"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground">

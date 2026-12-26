@@ -160,12 +160,10 @@
         <!-- Calculate Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCalculate"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.NRfit.Button"
             android:layout_width="match_parent"
             android:layout_height="@dimen/button_height_lg"
-            android:text="@string/ui_calculate_tdee"
-            android:textSize="@dimen/text_size_md"
-            app:cornerRadius="@dimen/card_corner_lg"/>
+            android:text="@string/ui_calculate_tdee" />
 
         <!-- Results Card -->
         <com.google.android.material.card.MaterialCardView
@@ -354,14 +352,12 @@
         <!-- Save Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveTargets"
-            style="@style/Widget.Material3.Button.TonalButton"
+            style="@style/Widget.NRfit.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="@dimen/button_height_lg"
             android:layout_marginTop="@dimen/spacing_md"
             android:text="@string/ui_save_as_my_targets"
-            android:textSize="@dimen/text_size_md"
-            android:visibility="gone"
-            app:cornerRadius="@dimen/card_corner_lg"/>
+            android:visibility="gone" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

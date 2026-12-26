@@ -656,18 +656,18 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Save Button (primary, full width, 48dp) -->
+        <!-- Save Button (primary, full width, 52dp) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveFood"
             style="@style/Widget.NRfit.Button"
             android:layout_width="match_parent"
             android:layout_height="@dimen/button_height_lg"
             android:layout_marginTop="@dimen/spacing_sm"
-            android:icon="@drawable/ic_add_24"
+            app:icon="@drawable/ic_add_24"
             android:text="@string/save_food"
             android:textAllCaps="false"
             app:iconSize="@dimen/icon_size_md"
-            app:iconTint="@android:color/white" />
+            app:iconTint="@color/nr_on_primary" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -60,10 +60,10 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDelete"
-            android:layout_width="48dp"
-            android:layout_height="@dimen/btn_height_lg"
-            android:minWidth="48dp"
-            android:minHeight="@dimen/btn_height_lg"
+            android:layout_width="@dimen/button_height_sm"
+            android:layout_height="@dimen/button_height_sm"
+            android:minWidth="@dimen/button_height_sm"
+            android:minHeight="@dimen/button_height_sm"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:insetLeft="0dp"
@@ -72,7 +72,6 @@
             app:icon="@drawable/ic_delete_24"
             app:iconSize="@dimen/icon_sm"
             app:iconGravity="textStart"
-            app:cornerRadius="@dimen/card_corner_lg"
             style="@style/Widget.NRfit.Button.Outlined"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"

@@ -8,7 +8,6 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardCornerRadius="@dimen/card_corner_md"
     app:cardBackgroundColor="@color/nr_surface_variant">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -87,20 +86,20 @@
             <com.google.android.material.button.MaterialButton
             android:id="@+id/btnQuickAdd"
             style="@style/Widget.NRfit.Button"
-            android:layout_width="@dimen/button_height"
-            android:layout_height="@dimen/btn_height_lg"
-            android:minHeight="@dimen/btn_height_lg"
+            android:layout_width="@dimen/button_height_sm"
+            android:layout_height="@dimen/button_height_sm"
+            android:minWidth="@dimen/button_height_sm"
+            android:minHeight="@dimen/button_height_sm"
             android:layout_marginTop="@dimen/spacing_xxs"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:icon="@drawable/ic_add_24"
+            app:icon="@drawable/ic_add_24"
             app:iconGravity="textStart"
             app:iconSize="@dimen/icon_sm"
             android:paddingHorizontal="0dp"
             app:layout_constraintTop_toBottomOf="@id/tvQuickFoodName"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="@id/tilQuickQuantity"
-            app:cornerRadius="@dimen/card_corner_xl"/>
+            app:layout_constraintBottom_toBottomOf="@id/tilQuickQuantity" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

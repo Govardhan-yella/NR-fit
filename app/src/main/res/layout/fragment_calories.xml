@@ -372,7 +372,6 @@
                         android:minWidth="72dp"
                         android:text="@string/ui_n_250_ml"
                         android:textColor="@color/watercolor"
-                        android:textSize="@dimen/text_size_xs"
                         android:textStyle="bold" />
 
                     
@@ -389,7 +388,6 @@
                         android:minWidth="72dp"
                         android:text="@string/ui_n_500_ml"
                         android:textColor="@color/watercolor"
-                        android:textSize="@dimen/text_size_xs"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -424,7 +422,6 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="@string/ui_scan"
-                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_barcode_scanner_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
@@ -440,7 +437,6 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="@string/ui_ai_snap"
-                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_photo_camera_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
@@ -456,7 +452,6 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="@string/add_food"
-                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_add_24"
                 app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
@@ -482,7 +477,6 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="@string/ui_quick_add"
-                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_add_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
@@ -498,7 +492,6 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="@string/ui_recent"
-                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_history_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
@@ -514,7 +507,6 @@
                 android:minHeight="@dimen/btn_height_lg"
                 android:paddingHorizontal="@dimen/spacing_sm"
                 android:text="@string/ui_tdee"
-                android:textSize="@dimen/text_size_xs"
                 app:icon="@drawable/ic_calculator_24"
                 app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>

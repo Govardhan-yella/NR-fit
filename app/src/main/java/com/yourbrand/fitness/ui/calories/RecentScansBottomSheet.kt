@@ -163,7 +163,7 @@ class RecentScansBottomSheet : BottomSheetDialogFragment() {
             val item = getItem(position)
             holder.tvName.text = item.name
             holder.tvMacros.text = holder.tvMacros.context.resources.getQuantityString(R.plurals.kt_macros_summary, item.calories, item.protein.toInt(), item.carbs.toInt(), item.fat.toInt(), item.calories)
-            holder.tvMealType.text = item.mealType.uppercase()
+            holder.tvMealType.text = item.mealType.lowercase().replaceFirstChar { it.uppercase() }
             holder.tvMealType.setBackgroundResource(
                 when (item.mealType) {
                     FoodLog.MEAL_BREAKFAST -> R.drawable.chip_breakfast_bg

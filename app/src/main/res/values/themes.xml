@@ -32,9 +32,9 @@
         <item name="duration_long">@integer/duration_long</item>
 
         <item name="android:statusBarColor">@color/nr_background</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">@bool/nr_window_light_status_bar</item>
         <item name="android:navigationBarColor">@color/nr_surface</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightNavigationBar">@bool/nr_window_light_navigation_bar</item>
 
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.NRfit.SmallComponent</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.NRfit.MediumComponent</item>
@@ -44,6 +44,18 @@
         <item name="buttonStyle">@style/Widget.NRfit.Button</item>
         <item name="chipStyle">@style/Widget.NRfit.Chip.Filter</item>
         <item name="circularProgressIndicatorStyle">@style/Widget.NRfit.CircularProgressIndicator</item>
+
+        <!-- Unified readable typography scale for both light and dark themes -->
+        <item name="textAppearanceBodySmall">@style/TextAppearance.NRfit.BodySmall</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.NRfit.BodyMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.NRfit.BodyLarge</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.NRfit.LabelSmall</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.NRfit.SectionLabel</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.NRfit.LabelLarge</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.NRfit.TitleSmall</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.NRfit.TitleMedium</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.NRfit.TitleLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.NRfit.HeadlineMedium</item>
     </style>
 
     <style name="Theme.NRfit.NoActionBar" parent="Theme.NRfit">
@@ -164,6 +176,35 @@
         <item name="android:textStyle">normal</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:letterSpacing">0.1</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/nr_on_surface_variant</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.SectionLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="ShapeAppearanceOverlay.Circle" parent="">

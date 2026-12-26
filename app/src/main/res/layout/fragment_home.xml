@@ -329,7 +329,6 @@
                         android:maxLines="1"
                         android:minHeight="@dimen/btn_height_lg"
                         android:text="@string/ui_scan"
-                        android:textSize="@dimen/text_size_xs"
                         app:icon="@drawable/ic_barcode_scanner_24"
                         app:iconSize="@dimen/icon_size_sm" />
 
@@ -343,7 +342,6 @@
                         android:maxLines="1"
                         android:minHeight="@dimen/btn_height_lg"
                         android:text="@string/ui_log_meal"
-                        android:textSize="@dimen/text_size_xs"
                         app:icon="@drawable/ic_add_24"
                         app:iconSize="@dimen/icon_size_sm" />
                 </LinearLayout>
@@ -432,7 +430,6 @@
                             android:paddingHorizontal="@dimen/spacing_xs"
                             android:text="@string/ui_n_250_ml"
                             android:textColor="@color/watercolor"
-                            android:textSize="@dimen/text_size_xs"
                             android:textStyle="bold" />
 
                         <com.google.android.material.button.MaterialButton
@@ -449,7 +446,6 @@
                             android:paddingHorizontal="@dimen/spacing_xs"
                             android:text="@string/ui_n_500_ml"
                             android:textColor="@color/watercolor"
-                            android:textSize="@dimen/text_size_xs"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
@@ -514,7 +510,6 @@
                         android:layout_marginTop="@dimen/spacing_md"
                         android:text="@string/ui_log_weight"
                         android:textColor="@color/nr_primary"
-                        android:textSize="@dimen/text_size_xs"
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

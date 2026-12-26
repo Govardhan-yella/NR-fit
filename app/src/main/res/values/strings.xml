@@ -263,7 +263,6 @@
     <string name="name">Name</string>
     <string name="height_cm">Height (cm)</string>
     <string name="weight_kg">Weight (kg)</string>
-    <string name="target_weight_kg">Target Weight (kg)</string>
     <string name="save_changes">Save Changes</string>
 
     <!-- Program List -->

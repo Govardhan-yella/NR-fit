@@ -87,7 +87,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/spacing_md"
-                    android:hint="@string/height_cm"
+                    android:hint="@string/height"
                     app:errorEnabled="true"
                     app:suffixText="cm">
 
@@ -106,7 +106,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/spacing_md"
-                    android:hint="@string/weight_kg"
+                    android:hint="@string/weight"
                     app:errorEnabled="true"
                     app:suffixText="kg">
 
@@ -125,7 +125,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/spacing_lg"
-                    android:hint="@string/target_weight_kg"
+                    android:hint="@string/target_weight"
                     app:errorEnabled="true"
                     app:suffixText="kg">
 

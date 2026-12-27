@@ -96,64 +96,88 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- STNDRD-style Time/Level Filters -->
-        <HorizontalScrollView
+        <!-- Dedicated top filter bar, visually separated from Your Programs -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="@dimen/chip_height"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_md"
-            android:scrollbars="none"
-            android:paddingHorizontal="@dimen/spacing_xs"
-            android:paddingBottom="@dimen/spacing_xs">
+            app:cardBackgroundColor="@color/nr_surface"
+            app:cardCornerRadius="@dimen/card_corner_md"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/nr_stroke"
+            app:strokeWidth="@dimen/stroke_thin">
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupProgramFilter"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/chip_height"
-                app:selectionRequired="true"
-                app:singleSelection="true"
-                android:paddingStart="@dimen/spacing_xs"
-                android:paddingEnd="@dimen/spacing_xs"
-                android:paddingBottom="@dimen/spacing_xs"
-                app:chipSpacing="@dimen/chip_spacing"
-                app:chipSpacingHorizontal="@dimen/chip_spacing">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="@dimen/spacing_sm">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipProgAll"
-                    style="@style/Widget.NRfit.Chip.Filter"
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/TextAppearance.NRfit.MicroLabel"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/chip_height"
-                    android:checked="true"
-                    android:text="@string/filter_all" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_marginBottom="@dimen/spacing_sm"
+                    android:text="@string/filter_programs_label" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipProgShort"
-                    style="@style/Widget.NRfit.Chip.Filter"
-                    android:layout_width="wrap_content"
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
                     android:layout_height="@dimen/chip_height"
-                    android:text="@string/filter_short_on_time" />
+                    android:scrollbars="none"
+                    android:clipToPadding="false"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="@dimen/spacing_sm">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipProgBeginner"
-                    style="@style/Widget.NRfit.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/chip_height"
-                    android:text="@string/filter_beginner" />
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupProgramFilter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/chip_height"
+                        app:selectionRequired="true"
+                        app:singleSelection="true"
+                        app:chipSpacing="@dimen/chip_spacing"
+                        app:chipSpacingHorizontal="@dimen/chip_spacing">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipProgAdvanced"
-                    style="@style/Widget.NRfit.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/chip_height"
-                    android:text="@string/filter_intermediate_plus" />
-            </com.google.android.material.chip.ChipGroup>
-        </HorizontalScrollView>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipProgAll"
+                            style="@style/Widget.NRfit.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/chip_height"
+                            android:checked="true"
+                            android:text="@string/filter_all" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipProgShort"
+                            style="@style/Widget.NRfit.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/chip_height"
+                            android:text="@string/filter_short_on_time" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipProgBeginner"
+                            style="@style/Widget.NRfit.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/chip_height"
+                            android:text="@string/filter_beginner" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipProgAdvanced"
+                            style="@style/Widget.NRfit.Chip.Filter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/chip_height"
+                            android:text="@string/filter_intermediate_plus" />
+                    </com.google.android.material.chip.ChipGroup>
+                </HorizontalScrollView>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Programs List -->
         <com.google.android.material.textview.MaterialTextView
             style="@style/TextAppearance.NRfit.MicroLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg"
+            android:layout_marginTop="@dimen/spacing_xl"
             android:text="@string/your_programs" />
 
         <androidx.recyclerview.widget.RecyclerView

@@ -163,13 +163,14 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:contentDescription="@null"
                         android:id="@+id/ivCheckProtein"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:layout_gravity="top|end"
+                        android:layout_marginTop="-4dp"
+                        android:layout_marginEnd="-4dp"
+                        android:contentDescription="@string/content_desc_goal_met"
                         android:src="@drawable/ic_check_circle_24"
-                        app:tint="@color/nr_success"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -226,13 +227,14 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:contentDescription="@null"
                         android:id="@+id/ivCheckCarbs"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:layout_gravity="top|end"
+                        android:layout_marginTop="-4dp"
+                        android:layout_marginEnd="-4dp"
+                        android:contentDescription="@string/content_desc_goal_met"
                         android:src="@drawable/ic_check_circle_24"
-                        app:tint="@color/nr_success"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -289,13 +291,14 @@
                     </LinearLayout>
 
                     <ImageView
-                        android:contentDescription="@null"
                         android:id="@+id/ivCheckFat"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:layout_gravity="top|end"
+                        android:layout_marginTop="-4dp"
+                        android:layout_marginEnd="-4dp"
+                        android:contentDescription="@string/content_desc_goal_met"
                         android:src="@drawable/ic_check_circle_24"
-                        app:tint="@color/nr_success"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -364,7 +367,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/btn_height_lg"
                         android:minHeight="@dimen/btn_height_lg"
-                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:layout_marginEnd="@dimen/spacing_sm"
                         android:insetLeft="0dp"
                         android:insetRight="0dp"
                         android:letterSpacing="0"
@@ -416,7 +419,7 @@
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_marginEnd="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:maxLines="2"
                 android:minHeight="@dimen/btn_height_lg"
@@ -431,7 +434,7 @@
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_marginHorizontal="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:maxLines="2"
                 android:minHeight="@dimen/btn_height_lg"
@@ -446,7 +449,7 @@
                 style="@style/Widget.NRfit.Button"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_marginStart="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:maxLines="2"
                 android:minHeight="@dimen/btn_height_lg"
@@ -471,7 +474,7 @@
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_marginEnd="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:maxLines="2"
                 android:minHeight="@dimen/btn_height_lg"
@@ -486,7 +489,7 @@
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_marginEnd="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:maxLines="2"
                 android:minHeight="@dimen/btn_height_lg"
@@ -501,7 +504,7 @@
                 style="@style/Widget.NRfit.Button.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_marginStart="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:maxLines="2"
                 android:minHeight="@dimen/btn_height_lg"

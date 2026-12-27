@@ -284,7 +284,7 @@
     <string name="section_preferences">PREFERENCES</string>
     <string name="section_quick_actions">QUICK ACTIONS</string>
 
-    <string name="theme_dark_mode">Obsidian Dark Mode</string>
+    <string name="theme_dark_mode">Dark Mode</string>
     <string name="theme_dark_mode_subtitle">High-contrast gym-ready theme</string>
     <string name="pref_units">Units</string>
     <string name="pref_units_subtitle">Weight in kilograms or pounds</string>
@@ -323,7 +323,6 @@
     <string name="ui_tap_a_food_to_add_instantly">Tap a food to add instantly</string>
     <string name="ui_meal_type">Meal Type</string>
     <string name="ui_common_foods">Common Foods</string>
-    <string name="ui_add_custom_food">Add Custom Food</string>
     <string name="ui_tdee_calculator">TDEE Calculator</string>
     <string name="ui_calculate_your_daily_calorie_macro_targets">Calculate your daily calorie &amp; macro targets</string>
     <string name="ui_gender">Gender</string>
@@ -617,4 +616,12 @@
     <string name="kt_calorie_trend_title">Calorie Trend (log weight to track kg)</string>
     <string name="kt_rest_complete">Rest Complete — Next Set!</string>
     <string name="kt_rest_ready">Rest Timer Ready (90s)</string>
+
+    <!-- Quick Add Pinning & Customisation -->
+    <string name="ui_customise_meal">Customise Meal</string>
+    <string name="ui_pinned_foods">Pinned Foods</string>
+    <string name="content_desc_pin_food">Pin food</string>
+    <string name="content_desc_unpin_food">Unpin food</string>
+    <string name="content_desc_goal_met">Goal met</string>
+    <string name="filter_programs_label">Filter Programs</string>
 </resources>

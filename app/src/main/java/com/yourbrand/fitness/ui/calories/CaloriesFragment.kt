@@ -331,7 +331,7 @@ class CaloriesFragment : Fragment() {
 
     private fun setupActionButtons() {
         binding.btnAddFood.setOnClickListener {
-            QuickAddMealBottomSheet().show(childFragmentManager, "quick_add_meal")
+            findNavController().navigate(R.id.action_open_add_food_manual)
         }
         binding.btnCameraScan.setOnClickListener {
             findNavController().navigate(R.id.action_open_scan_food)

@@ -2,6 +2,7 @@ package com.yourbrand.fitness.ui.calories
 
 import com.yourbrand.fitness.FitnessApplication
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -27,6 +28,12 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
     }
     private var selectedMealType = FoodLog.MEAL_SNACK
     private var customFoodDialog: androidx.appcompat.app.AlertDialog? = null
+    private val pinnedPrefs by lazy {
+        requireContext().getSharedPreferences("nrfit_quick_add_pins", Context.MODE_PRIVATE)
+    }
+    private val pinnedNames = mutableSetOf<String>()
+    private lateinit var pinnedAdapter: QuickFoodAdapter
+    private lateinit var commonAdapter: QuickFoodAdapter
     private val quickFoods = listOf(
         QuickFood("Banana", 105f, 1.3f, 27f, 0.4f, 1f, "medium"),
         QuickFood("Apple", 95f, 0.5f, 25f, 0.3f, 1f, "medium"),
@@ -80,11 +87,47 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun setupQuickFoodList() {
+        pinnedNames.clear()
+        pinnedNames.addAll(pinnedPrefs.getStringSet("pinned_foods", emptySet()).orEmpty())
+
+        val onAdd: (QuickFood, Float) -> Unit = { food, quantity -> addQuickFood(food, quantity) }
+        val onTogglePin: (QuickFood) -> Unit = { food -> togglePin(food) }
+        val isPinned: (QuickFood) -> Boolean = { it.name in pinnedNames }
+
+        pinnedAdapter = QuickFoodAdapter(isPinned, onAdd, onTogglePin)
+        commonAdapter = QuickFoodAdapter(isPinned, onAdd, onTogglePin)
+
+        binding.recyclerPinnedFoods.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext())
+        binding.recyclerPinnedFoods.adapter = pinnedAdapter
+        binding.recyclerPinnedFoods.setHasFixedSize(true)
+
         binding.recyclerQuickFoods.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext())
-        binding.recyclerQuickFoods.adapter = QuickFoodAdapter(quickFoods) { food, quantity ->
-            addQuickFood(food, quantity)
-        }
+        binding.recyclerQuickFoods.adapter = commonAdapter
         binding.recyclerQuickFoods.setHasFixedSize(true)
+
+        refreshQuickFoods()
+    }
+
+    private fun togglePin(food: QuickFood) {
+        val added = pinnedNames.add(food.name)
+        if (!added) pinnedNames.remove(food.name)
+        pinnedPrefs.edit().putStringSet("pinned_foods", pinnedNames.toSet()).apply()
+        refreshQuickFoods()
+        Toast.makeText(
+            requireContext(),
+            if (added) "${food.name} pinned" else "${food.name} unpinned",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
+    private fun refreshQuickFoods() {
+        val pinnedFoods = quickFoods.filter { it.name in pinnedNames }
+        val commonFoods = quickFoods.filterNot { it.name in pinnedNames }
+        val hasPinned = pinnedFoods.isNotEmpty()
+        binding.tvPinnedHeader.visibility = if (hasPinned) View.VISIBLE else View.GONE
+        binding.recyclerPinnedFoods.visibility = if (hasPinned) View.VISIBLE else View.GONE
+        pinnedAdapter.submitList(pinnedFoods)
+        commonAdapter.submitList(commonFoods)
     }
 
     private fun setupCustomEntry() {
@@ -224,15 +267,17 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
     )
 
     class QuickFoodAdapter(
-        private val foods: List<QuickFood>,
-        private val onClick: (QuickFood, Float) -> Unit
-    ) : androidx.recyclerview.widget.RecyclerView.Adapter<QuickFoodAdapter.ViewHolder>() {
+        private val isPinned: (QuickFood) -> Boolean,
+        private val onClick: (QuickFood, Float) -> Unit,
+        private val onTogglePin: (QuickFood) -> Unit
+    ) : androidx.recyclerview.widget.ListAdapter<QuickAddMealBottomSheet.QuickFood, QuickFoodAdapter.ViewHolder>(DIFF) {
 
         inner class ViewHolder(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
             val tvName: android.widget.TextView = view.findViewById(R.id.tvQuickFoodName)
             val tvMacros: android.widget.TextView = view.findViewById(R.id.tvQuickFoodMacros)
             val tvUnit: android.widget.TextView = view.findViewById(R.id.tvQuickFoodUnit)
             val btnAdd: com.google.android.material.button.MaterialButton = view.findViewById(R.id.btnQuickAdd)
+            val btnPin: android.widget.ImageButton = view.findViewById(R.id.btnPinQuickFood)
             val etQuantity: com.google.android.material.textfield.TextInputEditText = view.findViewById(R.id.etQuickQuantity)
         }
 
@@ -242,17 +287,44 @@ class QuickAddMealBottomSheet : BottomSheetDialogFragment() {
         }
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-            val food = foods[position]
+            val food = getItem(position)
+            val pinned = isPinned(food)
             holder.tvName.text = food.name
             holder.tvMacros.text = holder.tvMacros.context.resources.getQuantityString(R.plurals.kt_macros_summary, food.calories.toInt(), food.protein.toInt(), food.carbs.toInt(), food.fat.toInt(), food.calories.toInt())
             holder.tvUnit.text = holder.tvUnit.context.getString(R.string.kt_unit_per, food.baseAmount.toInt(), food.unit)
             holder.etQuantity.setText(food.baseAmount.toString())
+
+            holder.btnPin.setImageResource(
+                if (pinned) R.drawable.ic_pin_filled_24 else R.drawable.ic_pin_24
+            )
+            holder.btnPin.contentDescription = holder.btnPin.context.getString(
+                if (pinned) R.string.content_desc_unpin_food else R.string.content_desc_pin_food
+            )
+            androidx.core.widget.ImageViewCompat.setImageTintList(
+                holder.btnPin,
+                android.content.res.ColorStateList.valueOf(
+                    androidx.core.content.ContextCompat.getColor(
+                        holder.btnPin.context,
+                        if (pinned) R.color.nr_primary else R.color.nr_on_surface_variant
+                    )
+                )
+            )
+            holder.btnPin.setOnClickListener { onTogglePin(food) }
+
             holder.btnAdd.setOnClickListener {
                 val qty = holder.etQuantity.text.toString().toFloatOrNull() ?: food.baseAmount
                 onClick(food, qty)
             }
         }
 
-        override fun getItemCount(): Int = foods.size
+        companion object {
+            private val DIFF = object : androidx.recyclerview.widget.DiffUtil.ItemCallback<QuickFood>() {
+                override fun areItemsTheSame(oldItem: QuickFood, newItem: QuickFood): Boolean =
+                    oldItem.name == newItem.name && oldItem.baseAmount == newItem.baseAmount
+
+                override fun areContentsTheSame(oldItem: QuickFood, newItem: QuickFood): Boolean =
+                    oldItem == newItem
+            }
+        }
     }
 }

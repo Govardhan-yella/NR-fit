@@ -77,11 +77,12 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:hint="@string/serving_size"
+                    android:layout_marginEnd="@dimen/spacing_sm"
                     style="@style/Widget.NRfit.TextInputLayout.Outlined"
                     app:errorEnabled="true"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/spinnerUnit"
+                    app:layout_constraintEnd_toStartOf="@+id/spinnerUnitContainer"
                     app:layout_constraintHorizontal_weight="1">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -93,14 +94,36 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <Spinner
-                    android:id="@+id/spinnerUnit"
-                    android:layout_width="@dimen/icon_3xl"
-                    android:layout_height="@dimen/btn_height_lg"
-                    android:layout_marginStart="@dimen/spacing_md"
+                <FrameLayout
+                    android:id="@+id/spinnerUnitContainer"
+                    android:layout_width="80dp"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_spinner"
-                    app:layout_constraintTop_toTopOf="@id/layoutServingSize"
-                    app:layout_constraintEnd_toEndOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <Spinner
+                        android:id="@+id/spinnerUnit"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@null"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/card_padding_sm"
+                        android:paddingEnd="28dp"
+                        android:textSize="@dimen/text_size_md" />
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_sm"
+                        android:layout_height="@dimen/icon_sm"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="@dimen/spacing_xs"
+                        android:contentDescription="@null"
+                        android:rotation="90"
+                        android:src="@drawable/ic_chevron_right_24"
+                        app:tint="@color/nr_on_surface_variant" />
+
+                </FrameLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

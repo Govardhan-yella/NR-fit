@@ -56,7 +56,7 @@
             android:id="@+id/chipGroupMealType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_md"
             app:singleSelection="true"
             app:selectionRequired="true"
             app:chipSpacing="@dimen/spacing_sm">
@@ -98,8 +98,46 @@
                 android:checked="true"/>
         </com.google.android.material.chip.ChipGroup>
 
-        <!-- Quick Foods List -->
+        <!-- Customise Meal: first option -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCustomEntry"
+            style="@style/Widget.NRfit.Button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/btn_height_lg"
+            android:minHeight="@dimen/btn_height_lg"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:text="@string/ui_customise_meal"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_add_24"
+            app:iconGravity="start"
+            app:iconSize="@dimen/icon_size_md"/>
+
+        <!-- Pinned Presets -->
         <TextView
+            android:id="@+id/tvPinnedHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_pinned_foods"
+            android:textSize="@dimen/text_size_sm"
+            android:textStyle="bold"
+            android:textColor="@color/nr_primary"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:visibility="gone"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerPinnedFoods"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:visibility="gone"
+            tools:listitem="@layout/item_quick_food"/>
+
+        <!-- Preset Quick Foods -->
+        <TextView
+            android:id="@+id/tvCommonHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/ui_common_foods"
@@ -114,20 +152,6 @@
             android:layout_height="wrap_content"
             android:nestedScrollingEnabled="false"
             tools:listitem="@layout/item_quick_food"/>
-
-        <!-- Custom Entry Button -->
-        
-            <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCustomEntry"
-            style="@style/Widget.NRfit.Button.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/btn_height_lg"
-            android:minHeight="@dimen/btn_height_lg"
-            android:layout_marginTop="@dimen/spacing_md"
-            android:text="@string/ui_add_custom_food"
-            app:icon="@drawable/ic_add_24"
-            app:iconGravity="start"
-            app:iconSize="@dimen/icon_size_md"/>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

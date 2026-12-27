@@ -27,6 +27,7 @@
             android:autoSizeMinTextSize="@dimen/text_sm"
             android:autoSizeMaxTextSize="@dimen/text_lg"
             android:autoSizeStepGranularity="1sp"
+            android:layout_marginEnd="@dimen/spacing_sm"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/tvScanMealType"/>
@@ -58,6 +59,7 @@
             android:autoSizeMaxTextSize="@dimen/text_sm"
             android:autoSizeStepGranularity="1sp"
             android:layout_marginTop="@dimen/spacing_xxs"
+            android:layout_marginEnd="@dimen/spacing_sm"
             app:layout_constraintTop_toBottomOf="@id/tvScanName"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/tvScanQuantity"/>

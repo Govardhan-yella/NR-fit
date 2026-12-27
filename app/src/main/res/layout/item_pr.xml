@@ -26,6 +26,7 @@
                 android:id="@+id/tvExerciseName"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_sm"
                 android:layout_weight="1"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="@color/nr_on_surface"

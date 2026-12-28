@@ -88,29 +88,28 @@
             android:layout_marginBottom="@dimen/spacing_xs"
             android:text="@string/section_stats" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NRfit.Card.Flat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_lg"
-            android:orientation="vertical">
+            android:layout_marginBottom="@dimen/spacing_lg">
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.NRfit.Card.Flat"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_xs">
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="@dimen/card_padding_md">
+                    android:paddingHorizontal="@dimen/card_padding_md">
 
                     <TextView
+                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:text="@string/age"
                         android:textColor="@color/nr_on_surface_variant" />
 
@@ -121,31 +120,32 @@
 
                     <TextView
                         android:id="@+id/tvAge"
+                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFeatureSettings="tnum"
-                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:textColor="@color/nr_on_surface" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.NRfit.Card.Flat"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_xs">
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:dividerColor="@color/nr_stroke"
+                    app:dividerInsetEnd="@dimen/card_padding_md"
+                    app:dividerInsetStart="@dimen/card_padding_md"
+                    app:dividerThickness="@dimen/stroke_thin" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="@dimen/card_padding_md">
+                    android:paddingHorizontal="@dimen/card_padding_md">
 
                     <TextView
+                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:text="@string/height"
                         android:textColor="@color/nr_on_surface_variant" />
 
@@ -156,31 +156,32 @@
 
                     <TextView
                         android:id="@+id/tvHeight"
+                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFeatureSettings="tnum"
-                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:textColor="@color/nr_on_surface" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.NRfit.Card.Flat"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_xs">
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:dividerColor="@color/nr_stroke"
+                    app:dividerInsetEnd="@dimen/card_padding_md"
+                    app:dividerInsetStart="@dimen/card_padding_md"
+                    app:dividerThickness="@dimen/stroke_thin" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="@dimen/card_padding_md">
+                    android:paddingHorizontal="@dimen/card_padding_md">
 
                     <TextView
+                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:text="@string/weight"
                         android:textColor="@color/nr_on_surface_variant" />
 
@@ -191,30 +192,32 @@
 
                     <TextView
                         android:id="@+id/tvWeight"
+                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFeatureSettings="tnum"
-                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:textColor="@color/nr_on_surface" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.NRfit.Card.Flat"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:dividerColor="@color/nr_stroke"
+                    app:dividerInsetEnd="@dimen/card_padding_md"
+                    app:dividerInsetStart="@dimen/card_padding_md"
+                    app:dividerThickness="@dimen/stroke_thin" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/button_height_sm"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="@dimen/card_padding_md">
+                    android:paddingHorizontal="@dimen/card_padding_md">
 
                     <TextView
+                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        style="@style/TextAppearance.NRfit.LabelMedium"
                         android:text="@string/target_weight"
                         android:textColor="@color/nr_on_surface_variant" />
 
@@ -225,14 +228,14 @@
 
                     <TextView
                         android:id="@+id/tvTargetWeight"
+                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFeatureSettings="tnum"
-                        style="@style/TextAppearance.NRfit.BodyLarge"
                         android:textColor="@color/nr_on_surface" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- ==================== Preferences ==================== -->
         <TextView
@@ -258,7 +261,9 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:foreground="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
+                    android:minHeight="72dp"
                     android:orientation="horizontal"
                     android:paddingBottom="@dimen/spacing_md">
 
@@ -290,11 +295,13 @@
                         android:layout_height="wrap_content" />
                 </LinearLayout>
 
-                <View
+                <com.google.android.material.divider.MaterialDivider
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/stroke_thin"
-                    android:layout_marginHorizontal="@dimen/card_padding_lg"
-                    android:background="@color/nr_stroke" />
+                    android:layout_height="wrap_content"
+                    app:dividerColor="@color/nr_stroke"
+                    app:dividerInsetEnd="@dimen/card_padding_lg"
+                    app:dividerInsetStart="@dimen/card_padding_lg"
+                    app:dividerThickness="@dimen/stroke_thin" />
 
                 <!-- Units Row -->
                 <LinearLayout
@@ -344,17 +351,21 @@
                         app:drawableTint="@color/nr_on_surface_variant" />
                 </LinearLayout>
 
-                <View
+                <com.google.android.material.divider.MaterialDivider
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/stroke_thin"
-                    android:layout_marginHorizontal="@dimen/card_padding_lg"
-                    android:background="@color/nr_stroke" />
+                    android:layout_height="wrap_content"
+                    app:dividerColor="@color/nr_stroke"
+                    app:dividerInsetEnd="@dimen/card_padding_lg"
+                    app:dividerInsetStart="@dimen/card_padding_lg"
+                    app:dividerThickness="@dimen/stroke_thin" />
 
                 <!-- Notifications Row -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:foreground="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
+                    android:minHeight="72dp"
                     android:orientation="horizontal"
                     android:paddingTop="@dimen/spacing_md">
 
@@ -396,49 +407,132 @@
             android:layout_marginBottom="@dimen/spacing_xs"
             android:text="@string/section_quick_actions" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.NRfit.Card.Flat"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="wrap_content">
 
-            
-                <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnOpenCommunity"
-                style="@style/Widget.NRfit.Button.Outlined"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
-                android:layout_marginBottom="@dimen/spacing_xs"
-                android:gravity="start|center_vertical"
-                android:text="@string/btn_community"
-                app:icon="@drawable/ic_people_24"
-                app:iconSize="@dimen/icon_sm" />
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-            
-                <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnOpenPeriodization"
-                style="@style/Widget.NRfit.Button.Outlined"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
-                android:layout_marginBottom="@dimen/spacing_xs"
-                android:gravity="start|center_vertical"
-                android:text="@string/btn_periodization"
-                app:icon="@drawable/ic_trending_up_24"
-                app:iconSize="@dimen/icon_sm" />
+                <LinearLayout
+                    android:id="@+id/btnOpenCommunity"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/card_padding_md">
 
-            
-                <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnOpenPRDashboard"
-                style="@style/Widget.NRfit.Button.Outlined"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/btn_height_lg"
-                android:minHeight="@dimen/btn_height_lg"
-                android:gravity="start|center_vertical"
-                android:text="@string/btn_personal_records"
-                app:icon="@drawable/ic_trophy_24"
-                app:iconSize="@dimen/icon_sm" />
-        </LinearLayout>
+                    <ImageView
+                        android:layout_width="@dimen/icon_md"
+                        android:layout_height="@dimen/icon_md"
+                        android:layout_marginEnd="@dimen/spacing_md"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_people_24"
+                        app:tint="@color/nr_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.NRfit.BodyMedium"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/btn_community"
+                        android:textColor="@color/nr_on_surface" />
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_sm"
+                        android:layout_height="@dimen/icon_sm"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right_24"
+                        app:tint="@color/nr_on_surface_variant" />
+                </LinearLayout>
+
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:dividerColor="@color/nr_stroke"
+                    app:dividerInsetEnd="@dimen/card_padding_md"
+                    app:dividerInsetStart="@dimen/card_padding_md"
+                    app:dividerThickness="@dimen/stroke_thin" />
+
+                <LinearLayout
+                    android:id="@+id/btnOpenPeriodization"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/card_padding_md">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_md"
+                        android:layout_height="@dimen/icon_md"
+                        android:layout_marginEnd="@dimen/spacing_md"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_trending_up_24"
+                        app:tint="@color/nr_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.NRfit.BodyMedium"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/btn_periodization"
+                        android:textColor="@color/nr_on_surface" />
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_sm"
+                        android:layout_height="@dimen/icon_sm"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right_24"
+                        app:tint="@color/nr_on_surface_variant" />
+                </LinearLayout>
+
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:dividerColor="@color/nr_stroke"
+                    app:dividerInsetEnd="@dimen/card_padding_md"
+                    app:dividerInsetStart="@dimen/card_padding_md"
+                    app:dividerThickness="@dimen/stroke_thin" />
+
+                <LinearLayout
+                    android:id="@+id/btnOpenPRDashboard"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/btn_height_lg"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/card_padding_md">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_md"
+                        android:layout_height="@dimen/icon_md"
+                        android:layout_marginEnd="@dimen/spacing_md"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_trophy_24"
+                        app:tint="@color/nr_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.NRfit.BodyMedium"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/btn_personal_records"
+                        android:textColor="@color/nr_on_surface" />
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_sm"
+                        android:layout_height="@dimen/icon_sm"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron_right_24"
+                        app:tint="@color/nr_on_surface_variant" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

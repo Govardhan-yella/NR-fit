@@ -140,6 +140,38 @@
         <item name="rippleColor">#295B8FA3</item>
     </style>
 
+    <style name="Widget.NRfit.Button.Compact" parent="Widget.NRfit.Button.Tonal">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:paddingHorizontal">@dimen/spacing_sm</item>
+        <item name="iconSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.NRfit.SegmentStart" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">14dp</item>
+        <item name="cornerSizeBottomLeft">14dp</item>
+        <item name="cornerSizeTopRight">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.NRfit.SegmentEnd" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">14dp</item>
+        <item name="cornerSizeBottomRight">14dp</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+    </style>
+
+    <style name="Widget.NRfit.Button.Segment.Start" parent="Widget.NRfit.Button.Outlined">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.NRfit.SegmentStart</item>
+    </style>
+
+    <style name="Widget.NRfit.Button.Segment.End" parent="Widget.NRfit.Button.Outlined">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.NRfit.SegmentEnd</item>
+    </style>
+
     <style name="Widget.NRfit.Card.Flat" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">@color/nr_surface_container</item>
         <item name="cardElevation">0dp</item>

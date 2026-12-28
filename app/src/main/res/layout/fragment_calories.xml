@@ -413,60 +413,53 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Action Buttons -->
+        <!-- Primary CTA + compact segmented capture group -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddFood"
+            style="@style/Widget.NRfit.Button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height_lg"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:maxLines="1"
+            android:minHeight="@dimen/button_height_lg"
+            android:text="@string/add_food"
+            app:icon="@drawable/ic_add_24"
+            app:iconSize="@dimen/icon_size_sm" />
+
         <LinearLayout
             android:id="@+id/btnContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_md"
+            android:layout_marginBottom="@dimen/spacing_sm"
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCameraScan"
-                style="@style/Widget.NRfit.Button.Tonal"
+                style="@style/Widget.NRfit.Button.Segment.Start"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginEnd="@dimen/spacing_sm"
+                android:layout_height="@dimen/button_height_sm"
+                android:layout_marginEnd="-1dp"
                 android:layout_weight="1"
-                android:maxLines="2"
-                android:minHeight="@dimen/btn_height_lg"
-                android:paddingHorizontal="@dimen/spacing_sm"
+                android:maxLines="1"
+                android:minHeight="@dimen/button_height_sm"
                 android:text="@string/ui_scan"
                 app:icon="@drawable/ic_barcode_scanner_24"
                 app:iconSize="@dimen/icon_size_sm" />
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAiMealSnap"
-                style="@style/Widget.NRfit.Button.Tonal"
+                style="@style/Widget.NRfit.Button.Segment.End"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginHorizontal="@dimen/spacing_sm"
+                android:layout_height="@dimen/button_height_sm"
                 android:layout_weight="1"
-                android:maxLines="2"
-                android:minHeight="@dimen/btn_height_lg"
-                android:paddingHorizontal="@dimen/spacing_sm"
+                android:maxLines="1"
+                android:minHeight="@dimen/button_height_sm"
                 android:text="@string/ui_ai_snap"
                 app:icon="@drawable/ic_photo_camera_24"
                 app:iconSize="@dimen/icon_size_sm" />
-
-            
-                <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAddFood"
-                style="@style/Widget.NRfit.Button"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginStart="@dimen/spacing_sm"
-                android:layout_weight="1"
-                android:maxLines="2"
-                android:minHeight="@dimen/btn_height_lg"
-                android:paddingHorizontal="@dimen/spacing_sm"
-                android:text="@string/add_food"
-                app:icon="@drawable/ic_add_24"
-                app:iconSize="@dimen/icon_size_sm" />
         </LinearLayout>
 
-        <!-- Widget Buttons -->
+        <!-- Secondary compact actions -->
         <LinearLayout
             android:id="@+id/widgetBtnContainer"
             android:layout_width="match_parent"
@@ -475,50 +468,43 @@
             android:orientation="horizontal"
             android:weightSum="3">
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickAddMeal"
-                style="@style/Widget.NRfit.Button.Tonal"
+                style="@style/Widget.NRfit.Button.Compact"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginEnd="@dimen/spacing_sm"
+                android:layout_height="@dimen/button_height_sm"
+                android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:maxLines="2"
-                android:minHeight="@dimen/btn_height_lg"
-                android:paddingHorizontal="@dimen/spacing_sm"
+                android:maxLines="1"
+                android:minHeight="@dimen/button_height_sm"
                 android:text="@string/ui_quick_add"
                 app:icon="@drawable/ic_add_24"
-                app:iconSize="@dimen/icon_size_sm" />
+                app:iconSize="16dp" />
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRecentScans"
-                style="@style/Widget.NRfit.Button.Tonal"
+                style="@style/Widget.NRfit.Button.Compact"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginEnd="@dimen/spacing_sm"
+                android:layout_height="@dimen/button_height_sm"
+                android:layout_marginEnd="@dimen/spacing_xs"
                 android:layout_weight="1"
-                android:maxLines="2"
-                android:minHeight="@dimen/btn_height_lg"
-                android:paddingHorizontal="@dimen/spacing_sm"
+                android:maxLines="1"
+                android:minHeight="@dimen/button_height_sm"
                 android:text="@string/ui_recent"
                 app:icon="@drawable/ic_history_24"
-                app:iconSize="@dimen/icon_size_sm" />
+                app:iconSize="16dp" />
 
-            
-                <com.google.android.material.button.MaterialButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTdeeCalculator"
-                style="@style/Widget.NRfit.Button.Tonal"
+                style="@style/Widget.NRfit.Button.Compact"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_height="@dimen/button_height_sm"
                 android:layout_weight="1"
-                android:maxLines="2"
-                android:minHeight="@dimen/btn_height_lg"
-                android:paddingHorizontal="@dimen/spacing_sm"
+                android:maxLines="1"
+                android:minHeight="@dimen/button_height_sm"
                 android:text="@string/ui_tdee"
                 app:icon="@drawable/ic_calculator_24"
-                app:iconSize="@dimen/icon_size_sm" />
+                app:iconSize="16dp" />
         </LinearLayout>
 
         <!-- Subsection Filter Chips (synced with macro/hydration cards) -->

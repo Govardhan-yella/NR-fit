@@ -5,11 +5,13 @@ import java.util.Locale
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import com.google.android.material.color.DynamicColors
 import androidx.core.os.bundleOf
 import androidx.navigation.ui.NavigationUiSaveStateControl
 import androidx.navigation.ui.NavigationUI
@@ -24,6 +26,7 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_OPEN_TAB = "extra_open_tab"
         private const val PREFS_THEME = "nrfit_theme_prefs"
         private const val KEY_DARK_MODE = "dark_mode"
+        private const val KEY_DYNAMIC_COLOR = "dynamic_color"
         private const val PREFS_NAV = "nrfit_nav_prefs"
         private const val KEY_LAST_TAB = "last_tab_id"
 
@@ -48,6 +51,17 @@ class MainActivity : AppCompatActivity() {
                 if (enabled) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
             )
         }
+
+        fun isDynamicColorEnabled(context: Context): Boolean {
+            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                context.getSharedPreferences(PREFS_THEME, Context.MODE_PRIVATE)
+                    .getBoolean(KEY_DYNAMIC_COLOR, false)
+        }
+
+        fun setDynamicColorEnabled(context: Context, enabled: Boolean) {
+            context.getSharedPreferences(PREFS_THEME, Context.MODE_PRIVATE)
+                .edit().putBoolean(KEY_DYNAMIC_COLOR, enabled).apply()
+        }
     }
 
     private lateinit var binding: ActivityMainBinding
@@ -59,6 +73,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         applySavedTheme(this)
+        // Opt-in Material You overlay layered on top of Theme.NRfit (default: off).
+        if (isDynamicColorEnabled(this)) {
+            DynamicColors.applyToActivityIfAvailable(this)
+        }
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)

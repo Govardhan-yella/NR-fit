@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Active tab: theme-aware Obsidian Gym amber (dark/light adaptive) -->
-    <item android:color="@color/nr_primary" android:state_checked="true" />
+    <!-- Active tab: theme-aware Obsidian Gym amber, or Dynamic Color primary when opted in -->
+    <item android:color="?attr/colorPrimary" android:state_checked="true" />
     <!-- Inactive tabs: theme-aware muted label color -->
-    <item android:color="@color/nr_on_surface_variant" android:state_enabled="true" />
-    <item android:color="@color/nr_on_surface_variant" />
+    <item android:color="?attr/colorOnSurfaceVariant" android:state_enabled="true" />
+    <item android:color="?attr/colorOnSurfaceVariant" />
 </selector>

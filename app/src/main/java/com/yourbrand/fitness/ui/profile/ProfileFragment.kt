@@ -1,6 +1,7 @@
 package com.yourbrand.fitness.ui.profile
 
 import androidx.navigation.fragment.findNavController
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -77,6 +78,18 @@ class ProfileFragment : Fragment() {
         binding.switchDarkMode.isChecked = MainActivity.isDarkModeEnabled(requireContext())
         binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
             MainActivity.setDarkModeEnabled(requireContext(), isChecked)
+        }
+
+        val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        binding.rowDynamicColor.isEnabled = dynamicSupported
+        binding.switchDynamicColor.isEnabled = dynamicSupported
+        binding.switchDynamicColor.isChecked = MainActivity.isDynamicColorEnabled(requireContext())
+        if (!dynamicSupported) {
+            binding.tvDynamicColorSubtitle.setText(R.string.theme_dynamic_color_unavailable)
+        }
+        binding.switchDynamicColor.setOnCheckedChangeListener { _, isChecked ->
+            MainActivity.setDynamicColorEnabled(requireContext(), isChecked)
+            requireActivity().recreate()
         }
     }
 

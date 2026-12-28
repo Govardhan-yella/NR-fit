@@ -2,6 +2,7 @@ package com.yourbrand.fitness
 
 import java.util.Locale
 
+import android.animation.ObjectAnimator
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -12,12 +13,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import com.google.android.material.color.DynamicColors
+import com.google.android.material.transition.MaterialSharedAxis
 import androidx.core.os.bundleOf
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.ui.NavigationUiSaveStateControl
 import androidx.navigation.ui.NavigationUI
 import androidx.navigation.fragment.NavHostFragment
 import com.yourbrand.fitness.databinding.ActivityMainBinding
 import com.yourbrand.fitness.ui.workout.WorkoutSessionState
+import com.yourbrand.fitness.util.NRfitMotion
 
 @OptIn(NavigationUiSaveStateControl::class)
 class MainActivity : AppCompatActivity() {
@@ -66,6 +70,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var navController: androidx.navigation.NavController
+    private var pillPulse: ObjectAnimator? = null
 
     // Persists the last selected tab so each tab remembers its screen across restarts
     private val navPrefs: SharedPreferences
@@ -112,9 +117,12 @@ class MainActivity : AppCompatActivity() {
         binding.liveWorkoutPill.setOnClickListener {
             val active = WorkoutSessionState.status.value ?: return@setOnClickListener
             if (active.isActive) {
+                NRfitMotion.haptic(binding.liveWorkoutPill, strong = true)
                 navController.navigate(
                     R.id.action_open_workout,
-                    bundleOf("programId" to active.programId, "programName" to active.programName)
+                    bundleOf("programId" to active.programId, "programName" to active.programName),
+                    null,
+                    FragmentNavigatorExtras(binding.liveWorkoutPill to "nrfit_workout_container")
                 )
             }
         }
@@ -146,21 +154,41 @@ class MainActivity : AppCompatActivity() {
     private fun updateLiveWorkoutPill() {
         val status = WorkoutSessionState.status.value
         val onWorkoutScreen = navController.currentDestination?.id == R.id.workout
-        if (status?.isActive == true && !onWorkoutScreen) {
+        val active = status?.takeIf { it.isActive && !onWorkoutScreen }
+        if (binding.liveWorkoutPill.isShown != (active != null)) {
+            NRfitMotion.sharedAxis(binding.coordinator, MaterialSharedAxis.Y, active != null)
+        }
+        if (active != null) {
             binding.liveWorkoutPill.visibility = View.VISIBLE
-            binding.tvMiniWorkoutTitle.text = status.programName.ifBlank { "Active Session" }
-            val restPart = if (status.restSecondsRemaining > 0) {
-                val m = status.restSecondsRemaining / 60
-                val s = status.restSecondsRemaining % 60
+            binding.tvMiniWorkoutTitle.text = active.programName.ifBlank { "Active Session" }
+            val restPart = if (active.restSecondsRemaining > 0) {
+                val m = active.restSecondsRemaining / 60
+                val s = active.restSecondsRemaining % 60
                 String.format(Locale.ROOT, " • Rest %02d:%02d", m, s)
-            } else if (status.isPaused) {
+            } else if (active.isPaused) {
                 " • Paused"
             } else {
                 ""
             }
-            binding.tvMiniWorkoutStatus.text = resources.getQuantityString(R.plurals.kt_sets_logged, status.setsCompleted, status.setsCompleted, restPart)
+            binding.tvMiniWorkoutStatus.text = resources.getQuantityString(R.plurals.kt_sets_logged, active.setsCompleted, active.setsCompleted, restPart)
+            if (!NRfitMotion.isReducedMotion(this) && pillPulse == null) {
+                pillPulse = ObjectAnimator.ofFloat(binding.liveWorkoutPill, "alpha", 1f, 0.86f, 1f).apply {
+                    duration = 2200L
+                    repeatCount = ObjectAnimator.INFINITE
+                    start()
+                }
+            }
         } else {
+            pillPulse?.cancel()
+            pillPulse = null
+            binding.liveWorkoutPill.alpha = 1f
             binding.liveWorkoutPill.visibility = View.GONE
         }
+    }
+
+    override fun onDestroy() {
+        pillPulse?.cancel()
+        pillPulse = null
+        super.onDestroy()
     }
 }

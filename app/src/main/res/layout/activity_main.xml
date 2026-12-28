@@ -24,6 +24,7 @@
         <!-- Persistent In-App Live Workout Mini-Player Pill (primary capsule) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/liveWorkoutPill"
+            android:transitionName="nrfit_workout_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/spacing_sm"

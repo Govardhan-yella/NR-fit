@@ -21,6 +21,7 @@ import com.yourbrand.fitness.appwidget.WidgetRefresh
 import com.yourbrand.fitness.data.model.Exercise
 import com.yourbrand.fitness.databinding.FragmentWorkoutBinding
 import com.yourbrand.fitness.di.ViewModelFactory
+import com.yourbrand.fitness.util.NRfitMotion
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -47,6 +48,13 @@ class WorkoutFragment : Fragment() {
     private var elapsedJob: Job? = null
     private var restTimer: CountDownTimer? = null
     private var restRemainingSeconds = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (!NRfitMotion.isReducedMotion(requireContext())) {
+            sharedElementEnterTransition = NRfitMotion.containerTransform(requireContext(), R.id.frame_container)
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -109,11 +117,13 @@ class WorkoutFragment : Fragment() {
     }
 
     private fun setupWorkoutUI() {
+        NRfitMotion.springPress(binding.buttonPause)
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
 
         binding.buttonPause.setOnClickListener {
+            NRfitMotion.haptic(binding.buttonPause)
             isPaused = !isPaused
             WorkoutSessionState.setPaused(isPaused)
             context?.applicationContext?.let { WidgetRefresh.refreshAll(it) }
@@ -191,6 +201,7 @@ class WorkoutFragment : Fragment() {
         lifecycleScope.launch {
             try {
                 val result = viewModel.logExercise(exercise, sets, currentProgramId)
+                NRfitMotion.haptic(binding.root, strong = true)
                 setsLoggedInSession += result.setCount
                 WorkoutSessionState.incrementSets(result.setCount)
                 startRestTimer(90)

@@ -22,6 +22,7 @@ import com.yourbrand.fitness.MainActivity
 import com.yourbrand.fitness.R
 import com.yourbrand.fitness.appwidget.WidgetRefresh
 import com.yourbrand.fitness.databinding.FragmentHomeBinding
+import com.yourbrand.fitness.util.NRfitMotion
 import com.yourbrand.fitness.util.showUndo
 import kotlinx.coroutines.launch
 import kotlin.math.max
@@ -73,12 +74,16 @@ class HomeFragment : Fragment() {
 
     private fun setupClickListeners() {
         val nav = activity as? MainActivity
+        NRfitMotion.springPress(binding.btnWater250)
+        NRfitMotion.springPress(binding.btnWater500)
+        NRfitMotion.springPress(binding.btnStartTodayWorkout)
 
         binding.btnCommunityShortcut.setOnClickListener {
             findNavController().navigate(R.id.action_open_community)
         }
 
         binding.btnStartTodayWorkout.setOnClickListener {
+            NRfitMotion.haptic(binding.btnStartTodayWorkout)
             findNavController().navigate(
                 R.id.action_open_workout,
                 bundleOf("programId" to currentProgramId, "programName" to currentProgramName)

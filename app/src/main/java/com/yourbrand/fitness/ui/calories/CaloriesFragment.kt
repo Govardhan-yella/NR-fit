@@ -5,6 +5,7 @@ import java.util.Locale
 import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
+import android.animation.ValueAnimator
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -33,8 +34,10 @@ import com.yourbrand.fitness.ui.calories.RecentScansBottomSheet
 import com.yourbrand.fitness.ui.calories.TdeeCalculatorBottomSheet
 import com.yourbrand.fitness.ui.components.MacroRingView
 import com.yourbrand.fitness.util.DateTimeUtils
+import com.yourbrand.fitness.util.NRfitMotion
 import com.yourbrand.fitness.util.showUndo
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.transition.MaterialSharedAxis
 import kotlinx.coroutines.launch
 
 class CaloriesFragment : Fragment() {
@@ -52,6 +55,8 @@ class CaloriesFragment : Fragment() {
     private var waterLogs: List<WaterLog> = emptyList()
     private var selectedMealFilter: String? = null
     private var selectedSection: CalorieSection = CalorieSection.ALL
+    private var counterShownCalories = 0f
+    private var calorieCounter: ValueAnimator? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -85,6 +90,15 @@ class CaloriesFragment : Fragment() {
         }
         binding.recyclerViewWaterLog.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerViewWaterLog.adapter = waterLogAdapter
+
+        if (savedInstanceState == null) {
+            NRfitMotion.enterStagger(
+                binding.cardCalories,
+                binding.cardProtein,
+                binding.cardCarbs,
+                binding.cardFat
+            )
+        }
 
         setupFilterChips()
         setupSectionFilters()
@@ -138,6 +152,10 @@ class CaloriesFragment : Fragment() {
     }
 
     private fun selectSection(section: CalorieSection) {
+        if (section != selectedSection) {
+            NRfitMotion.haptic(binding.root)
+            NRfitMotion.fadeThrough(binding.root)
+        }
         selectedSection = section
         val chipId = when (section) {
             CalorieSection.PROTEIN -> R.id.chipSectionProtein
@@ -183,6 +201,8 @@ class CaloriesFragment : Fragment() {
                 R.id.chipFilterSnack -> FoodLog.MEAL_SNACK
                 else -> null
             }
+            NRfitMotion.haptic(binding.chipGroupMealFilter)
+            NRfitMotion.sharedAxis(binding.root, MaterialSharedAxis.X, true)
             applyFoodLogFilter()
         }
     }
@@ -274,7 +294,15 @@ class CaloriesFragment : Fragment() {
         val calPct = ((dailyIntake.totalCalories / goalCal) * 100).toInt()
         binding.progressCalories.max = goalCal
         binding.progressCalories.setProgressCompat(dailyIntake.totalCalories.toInt().coerceAtMost(goalCal), true)
-        binding.tvCaloriesText.text = resources.getQuantityString(R.plurals.kt_kcal_of_goal, goalCal, dailyIntake.totalCalories.toInt(), goalCal)
+        calorieCounter?.cancel()
+        calorieCounter = NRfitMotion.animateCounter(
+            binding.tvCaloriesText,
+            counterShownCalories,
+            dailyIntake.totalCalories
+        ) { shown ->
+            resources.getQuantityString(R.plurals.kt_kcal_of_goal, goalCal, shown.toInt(), goalCal)
+        }
+        counterShownCalories = dailyIntake.totalCalories
         binding.tvCaloriesUnit.text = getString(R.string.kt_percent_of_goal, calPct)
         applyCalorieStatus(binding.tvCaloriesUnit, calPct)
 
@@ -345,7 +373,11 @@ class CaloriesFragment : Fragment() {
     }
 
     private fun setupActionButtons() {
+        NRfitMotion.springPress(binding.btnAddFood)
+        NRfitMotion.springPress(binding.btnQuickWater250)
+        NRfitMotion.springPress(binding.btnQuickWater500)
         binding.btnAddFood.setOnClickListener {
+            NRfitMotion.haptic(binding.btnAddFood)
             findNavController().navigate(R.id.action_open_add_food_manual)
         }
         binding.btnCameraScan.setOnClickListener {
@@ -406,6 +438,8 @@ class CaloriesFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        calorieCounter?.cancel()
+        calorieCounter = null
         super.onDestroyView()
         _binding = null
     }

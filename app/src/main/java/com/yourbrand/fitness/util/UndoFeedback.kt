@@ -34,6 +34,7 @@ object UndoFeedback {
         WidgetRefresh.refreshAll(context.applicationContext)
         val snackbar = Snackbar.make(view, message, duration)
         snackbar.setAction("UNDO") {
+            NRfitMotion.haptic(view)
             onUndo()
             WidgetRefresh.refreshAll(context.applicationContext)
         }

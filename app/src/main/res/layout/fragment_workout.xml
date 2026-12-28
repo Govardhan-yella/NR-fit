@@ -21,6 +21,7 @@
     <!-- Active Session Header: program name, elapsed timer, sets logged -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardSessionHeader"
+        android:transitionName="nrfit_workout_container"
         style="@style/Widget.NRfit.Card.Flat"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

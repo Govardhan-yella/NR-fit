@@ -21,6 +21,8 @@ import com.yourbrand.fitness.di.ViewModelFactory
 import com.yourbrand.fitness.ui.bodymeasurement.BodyMeasurementFragment
 import com.yourbrand.fitness.ui.prdashboard.PRDashboardFragment
 import com.yourbrand.fitness.ui.progressphoto.ProgressPhotoFragment
+import com.yourbrand.fitness.util.NRfitMotion
+import com.google.android.material.transition.MaterialSharedAxis
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -33,6 +35,8 @@ class ProgressFragment : Fragment() {
     private val viewModel: ProgressViewModel by viewModels {
         ViewModelFactory { ProgressViewModel(FitnessApplication.repository(requireContext())) }
     }
+
+    private var lastHubTab = 0
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -81,6 +85,10 @@ class ProgressFragment : Fragment() {
     private fun setupHubTabs() {
         binding.chipGroupProgressTabs.setOnCheckedStateChangeListener { _, checkedIds ->
             val selectedId = checkedIds.firstOrNull() ?: R.id.chipOverview
+            val forward = selectedId >= lastHubTab
+            lastHubTab = selectedId
+            NRfitMotion.haptic(binding.chipGroupProgressTabs)
+            NRfitMotion.sharedAxis(binding.root, MaterialSharedAxis.X, forward)
             when (selectedId) {
                 R.id.chipOverview -> showOverview()
                 R.id.chipPRs -> showChildTab(PRDashboardFragment())

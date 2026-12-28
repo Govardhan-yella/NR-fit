@@ -176,7 +176,7 @@
                         android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
                         android:padding="3dp"
-                        android:src="@drawable/ic_check_circle_24"
+                        android:src="@drawable/ic_check_badge_24"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -242,7 +242,7 @@
                         android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
                         android:padding="3dp"
-                        android:src="@drawable/ic_check_circle_24"
+                        android:src="@drawable/ic_check_badge_24"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -308,7 +308,7 @@
                         android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
                         android:padding="3dp"
-                        android:src="@drawable/ic_check_circle_24"
+                        android:src="@drawable/ic_check_badge_24"
                         android:visibility="gone" />
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>

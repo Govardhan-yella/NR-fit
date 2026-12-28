@@ -122,6 +122,7 @@ class MacroRingView @JvmOverloads constructor(
             // Slightly longer duration for decreasing (feels more deliberate)
             val duration = if (isIncreasing) 750L else 600L
 
+            var cancelled = false
             animator = ValueAnimator.ofFloat(currentProgress, clamped).apply {
                 this.duration = duration
                 interpolator = easing
@@ -130,8 +131,11 @@ class MacroRingView @JvmOverloads constructor(
                     invalidate()
                 }
                 addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationCancel(animation: Animator) {
+                        cancelled = true
+                    }
                     override fun onAnimationEnd(animation: Animator) {
-                        onComplete()
+                        if (!cancelled) onComplete()
                     }
                 })
                 start()
@@ -157,7 +161,8 @@ class MacroRingView @JvmOverloads constructor(
 
         if (crossesHundred) {
             // Celebration pop: scale 1.0 -> 1.1 -> 1.0 over 400ms
-            val celebration = ObjectAnimator.ofFloat(1f, 1.1f, 1f).apply {
+            var cancelled = false
+            animator = ObjectAnimator.ofFloat(1f, 1.1f, 1f).apply {
                 duration = 400
                 interpolator = emphasizedEasing
                 addUpdateListener { anim ->
@@ -166,10 +171,15 @@ class MacroRingView @JvmOverloads constructor(
                     scaleY = scale
                 }
                 addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationCancel(animation: Animator) {
+                        cancelled = true
+                    }
                     override fun onAnimationEnd(animation: Animator) {
                         scaleX = 1f
                         scaleY = 1f
-                        setProgress(clamped, withAnimation = true, onComplete = onComplete)
+                        if (!cancelled) {
+                            setProgress(clamped, withAnimation = true, onComplete = onComplete)
+                        }
                     }
                 })
                 start()

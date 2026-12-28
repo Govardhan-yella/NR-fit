@@ -33,6 +33,7 @@
 
     <!-- Semantic & Tonal Containers -->
     <color name="nr_success">#FF22C55E</color>
+    <color name="nr_on_success">#FF062815</color>
     <color name="nr_success_container">#FFE6F7ED</color>
     <color name="warning">#FFF59E0B</color>
     <color name="nr_warning_container">#FFFEF3DC</color>

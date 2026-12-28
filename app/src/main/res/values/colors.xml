@@ -11,11 +11,16 @@
     <color name="nr_secondary_variant">#FF57534E</color>
     <color name="nr_on_secondary">#FFFFFFFF</color>
 
-    <!-- Surfaces — warm off-white / clean white -->
+    <!-- Surfaces — warm off-white / clean white + M3 tonal container roles -->
     <color name="nr_background">#FFFAFAF8</color>
     <color name="nr_on_background">#FF0A0A0A</color>
     <color name="nr_surface">#FFFFFFFF</color>
     <color name="nr_surface_variant">#FFF5F3F0</color>
+    <color name="nr_surface_container_lowest">#FFFFFFFF</color>
+    <color name="nr_surface_container_low">#FFF7F6F3</color>
+    <color name="nr_surface_container">#FFF2F0EC</color>
+    <color name="nr_surface_container_high">#FFECEAE5</color>
+    <color name="nr_surface_container_highest">#FFE5E2DC</color>
     <color name="nr_on_surface">#FF0A0A0A</color>
     <color name="nr_on_surface_variant">#FF525252</color>
     <color name="nr_stroke">#FFE7E5E4</color>
@@ -26,9 +31,13 @@
     <color name="nr_on_error">#FFFFFFFF</color>
     <color name="nr_error_container">#FFFEE7E6</color>
 
-    <!-- Semantic -->
+    <!-- Semantic & Tonal Containers -->
     <color name="nr_success">#FF22C55E</color>
+    <color name="nr_success_container">#FFE6F7ED</color>
     <color name="warning">#FFF59E0B</color>
+    <color name="nr_warning_container">#FFFEF3DC</color>
+    <color name="nr_water_container">#FFE6F0F4</color>
+    <color name="nr_on_primary_pill">#33FFFFFF</color>
 
     <!-- Macro & Hydration indicators — muted, earthy -->
     <color name="proteincolor">#FFB45309</color>

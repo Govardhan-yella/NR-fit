@@ -83,14 +83,14 @@
                 android:id="@+id/btnCommunityShortcut"
                 android:layout_width="@dimen/button_height"
                 android:layout_height="@dimen/btn_height_lg"
-                app:cardBackgroundColor="@color/nr_surface"
+                app:cardBackgroundColor="@color/nr_surface_container"
                 app:cardCornerRadius="@dimen/card_radius_xl"
                 app:cardElevation="@dimen/elevation_level0"
+                app:rippleColor="@color/nr_primary_10"
                 app:strokeColor="@color/nr_stroke"
                 app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackgroundBorderless">
+                android:focusable="true">
 
                 <ImageView
                     android:layout_width="@dimen/icon_size_md"
@@ -108,14 +108,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/spacing_md"
-            app:cardBackgroundColor="@color/nr_surface"
+            app:cardBackgroundColor="@color/nr_surface_container"
             app:cardCornerRadius="@dimen/card_radius_lg"
             app:cardElevation="@dimen/elevation_level0"
+            app:rippleColor="@color/nr_primary_10"
             app:strokeColor="@color/nr_stroke"
             app:strokeWidth="@dimen/stroke_thin"
             android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackgroundBorderless">
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -207,14 +207,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/spacing_md"
-            app:cardBackgroundColor="@color/nr_surface"
+            app:cardBackgroundColor="@color/nr_surface_container"
             app:cardCornerRadius="@dimen/card_radius_lg"
             app:cardElevation="@dimen/elevation_level0"
+            app:rippleColor="@color/nr_primary_10"
             app:strokeColor="@color/nr_stroke"
             app:strokeWidth="@dimen/stroke_thin"
             android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackgroundBorderless">
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -363,14 +363,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/spacing_sm"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/nr_surface"
+                app:cardBackgroundColor="@color/nr_surface_container"
                 app:cardCornerRadius="@dimen/card_radius_lg"
                 app:cardElevation="@dimen/elevation_level0"
+                app:rippleColor="#295B8FA3"
                 app:strokeColor="@color/nr_stroke"
                 app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackgroundBorderless">
+                android:focusable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -417,7 +417,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnWater250"
-                            style="@style/Widget.NRfit.Button.Tonal"
+                            style="@style/Widget.NRfit.Button.Tonal.Water"
                             android:layout_width="0dp"
                             android:layout_height="@dimen/btn_height_lg"
                             android:layout_marginEnd="@dimen/spacing_sm"
@@ -429,12 +429,11 @@
                             android:minHeight="@dimen/btn_height_lg"
                             android:paddingHorizontal="@dimen/spacing_xs"
                             android:text="@string/ui_n_250_ml"
-                            android:textColor="@color/watercolor"
                             android:textStyle="bold" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnWater500"
-                            style="@style/Widget.NRfit.Button.Tonal"
+                            style="@style/Widget.NRfit.Button.Tonal.Water"
                             android:layout_width="0dp"
                             android:layout_height="@dimen/btn_height_lg"
                             android:layout_weight="1"
@@ -445,7 +444,6 @@
                             android:minHeight="@dimen/btn_height_lg"
                             android:paddingHorizontal="@dimen/spacing_xs"
                             android:text="@string/ui_n_500_ml"
-                            android:textColor="@color/watercolor"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
@@ -458,14 +456,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/spacing_sm"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/nr_surface"
+                app:cardBackgroundColor="@color/nr_surface_container"
                 app:cardCornerRadius="@dimen/card_radius_lg"
                 app:cardElevation="@dimen/elevation_level0"
+                app:rippleColor="@color/nr_primary_10"
                 app:strokeColor="@color/nr_stroke"
                 app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackgroundBorderless">
+                android:focusable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -529,14 +527,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/spacing_sm"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/nr_surface"
+                app:cardBackgroundColor="@color/nr_surface_container"
                 app:cardCornerRadius="@dimen/card_radius_lg"
                 app:cardElevation="@dimen/elevation_level0"
+                app:rippleColor="@color/nr_primary_10"
                 app:strokeColor="@color/nr_stroke"
                 app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackgroundBorderless">
+                android:focusable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -569,14 +567,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/spacing_sm"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@color/nr_surface"
+                app:cardBackgroundColor="@color/nr_surface_container"
                 app:cardCornerRadius="@dimen/card_radius_lg"
                 app:cardElevation="@dimen/elevation_level0"
+                app:rippleColor="@color/nr_primary_10"
                 app:strokeColor="@color/nr_stroke"
                 app:strokeWidth="@dimen/stroke_thin"
                 android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackgroundBorderless">
+                android:focusable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"

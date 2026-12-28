@@ -15,9 +15,18 @@
 
         <item name="colorSurface">@color/nr_surface</item>
         <item name="colorSurfaceVariant">@color/nr_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/nr_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/nr_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/nr_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/nr_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/nr_surface_container_highest</item>
         <item name="colorOnSurface">@color/nr_on_surface</item>
         <item name="colorOnSurfaceVariant">@color/nr_on_surface_variant</item>
         <item name="colorOutline">@color/nr_stroke</item>
+
+        <!-- Default app typography (Inter variable font) -->
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
 
         <item name="android:colorBackground">@color/nr_background</item>
         <item name="colorOnBackground">@color/nr_on_background</item>
@@ -33,7 +42,7 @@
 
         <item name="android:statusBarColor">@color/nr_background</item>
         <item name="android:windowLightStatusBar">@bool/nr_window_light_status_bar</item>
-        <item name="android:navigationBarColor">@color/nr_surface</item>
+        <item name="android:navigationBarColor">@color/nr_surface_container_low</item>
         <item name="android:windowLightNavigationBar">@bool/nr_window_light_navigation_bar</item>
 
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.NRfit.SmallComponent</item>
@@ -124,12 +133,20 @@
         <item name="android:textSize">15sp</item>
     </style>
 
-    <style name="Widget.NRfit.Card.Flat" parent="Widget.MaterialComponents.CardView">
-        <item name="cardBackgroundColor">@color/nr_surface</item>
+    <style name="Widget.NRfit.Button.Tonal.Water" parent="Widget.NRfit.Button.Tonal">
+        <item name="backgroundTint">@color/nr_water_container</item>
+        <item name="android:textColor">@color/watercolor</item>
+        <item name="iconTint">@color/watercolor</item>
+        <item name="rippleColor">#295B8FA3</item>
+    </style>
+
+    <style name="Widget.NRfit.Card.Flat" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/nr_surface_container</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeColor">@color/nr_stroke</item>
         <item name="strokeWidth">1dp</item>
         <item name="cardCornerRadius">20dp</item>
+        <item name="rippleColor">@color/nr_primary_10</item>
     </style>
 
     <style name="Widget.NRfit.CircularProgressIndicator" parent="Widget.Material3.CircularProgressIndicator">
@@ -141,70 +158,116 @@
         <item name="android:color">@color/nr_primary_10</item>
     </style>
 
-    <style name="TextAppearance.NRfit.Metric" parent="TextAppearance.Material3.HeadlineLarge">
+    <style name="TextAppearance.NRfit.DisplayMetric" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/nrfit_display</item>
+        <item name="fontFamily">@font/nrfit_display</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:letterSpacing">-0.02</item>
         <item name="android:fontFeatureSettings">tnum</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+
+    <style name="TextAppearance.NRfit.Metric" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/nrfit_display</item>
+        <item name="fontFamily">@font/nrfit_display</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textFontWeight">700</item>
     </style>
 
     <style name="TextAppearance.NRfit.MicroLabel" parent="TextAppearance.Material3.LabelSmall">
-        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
+        <item name="android:textFontWeight">600</item>
         <item name="android:textColor">@color/nr_on_surface_variant</item>
     </style>
 
     <style name="TextAppearance.NRfit.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:textSize">24sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/nrfit_display</item>
+        <item name="fontFamily">@font/nrfit_display</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:textFontWeight">700</item>
     </style>
 
     <style name="TextAppearance.NRfit.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textSize">20sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/nrfit_display</item>
+        <item name="fontFamily">@font/nrfit_display</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textFontWeight">700</item>
     </style>
 
     <style name="TextAppearance.NRfit.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
         <item name="android:textSize">16sp</item>
+        <item name="android:textFontWeight">400</item>
     </style>
 
     <style name="TextAppearance.NRfit.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
         <item name="android:textSize">15sp</item>
+        <item name="android:textFontWeight">400</item>
     </style>
 
     <style name="TextAppearance.NRfit.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
-        <item name="android:textSize">13sp</item>
-        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textFontWeight">600</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:letterSpacing">0.1</item>
+        <item name="android:letterSpacing">0.08</item>
     </style>
 
     <style name="TextAppearance.NRfit.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
         <item name="android:textSize">14sp</item>
+        <item name="android:textFontWeight">400</item>
     </style>
 
     <style name="TextAppearance.NRfit.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
-        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textFontWeight">500</item>
         <item name="android:textColor">@color/nr_on_surface_variant</item>
     </style>
 
     <style name="TextAppearance.NRfit.SectionLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textStyle">normal</item>
+        <item name="android:textFontWeight">600</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0.01</item>
     </style>
 
     <style name="TextAppearance.NRfit.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
         <item name="android:textSize">14sp</item>
+        <item name="android:textFontWeight">600</item>
         <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="TextAppearance.NRfit.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
         <item name="android:textSize">15sp</item>
+        <item name="android:textFontWeight">600</item>
     </style>
 
     <style name="TextAppearance.NRfit.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/nrfit_sans</item>
+        <item name="fontFamily">@font/nrfit_sans</item>
         <item name="android:textSize">16sp</item>
+        <item name="android:textFontWeight">600</item>
     </style>
 
     <style name="ShapeAppearanceOverlay.Circle" parent="">

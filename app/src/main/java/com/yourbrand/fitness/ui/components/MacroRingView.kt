@@ -10,6 +10,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.view.animation.*
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.yourbrand.fitness.R
 import kotlin.math.min
 
@@ -44,15 +45,18 @@ class MacroRingView @JvmOverloads constructor(
     private val arcRect = RectF()
     private val valueBounds = Rect()
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.nr_on_surface)
-        textSize = spToPx(13f)
-        isFakeBoldText = true
+        color = ContextCompat.getColor(context, R.color.nr_on_surface_variant)
+        textSize = spToPx(12.5f)
+        typeface = ResourcesCompat.getFont(context, R.font.nrfit_sans)
+            ?.let { Typeface.create(it, 600, false) }
         letterSpacing = 0.01f
     }
     private val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = ContextCompat.getColor(context, R.color.nr_on_surface)
-        textSize = spToPx(15f)
-        isFakeBoldText = true
+        textSize = spToPx(16f)
+        typeface = ResourcesCompat.getFont(context, R.font.nrfit_display)
+            ?.let { Typeface.create(it, 700, false) }
+        fontFeatureSettings = "tnum"
     }
 
     private var ringColorInt: Int = ContextCompat.getColor(context, R.color.nr_surface_variant)

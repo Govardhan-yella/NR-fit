@@ -149,6 +149,20 @@
         <item name="rippleColor">@color/nr_primary_10</item>
     </style>
 
+    <style name="Widget.NRfit.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorColor">?attr/colorPrimary</item>
+        <item name="trackColor">@color/nr_surface_variant</item>
+        <item name="trackThickness">@dimen/progress_thick</item>
+        <item name="trackCornerRadius">@dimen/card_corner_xs</item>
+        <item name="android:indeterminate">false</item>
+    </style>
+
+    <style name="Widget.NRfit.LinearProgress.Water" parent="Widget.NRfit.LinearProgress">
+        <item name="indicatorColor">@color/watercolor</item>
+        <item name="trackColor">@color/nr_water_container</item>
+        <item name="trackThickness">@dimen/progress_md</item>
+    </style>
+
     <style name="Widget.NRfit.CircularProgressIndicator" parent="Widget.Material3.CircularProgressIndicator">
         <item name="color">?attr/colorPrimary</item>
         <item name="tint">?attr/colorPrimary</item>

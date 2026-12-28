@@ -399,15 +399,14 @@
                         android:textColor="@color/nr_on_surface"
                         android:textStyle="bold" />
 
-                    <ProgressBar
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
                         android:id="@+id/progressWidgetWater"
-                        style="?android:attr/progressBarStyleHorizontal"
+                        style="@style/Widget.NRfit.LinearProgress.Water"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/progress_thin"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
                         android:max="4000"
-                        android:progress="0"
-                        android:progressTint="@color/watercolor" />
+                        android:progress="0" />
 
                     <LinearLayout
                         android:layout_width="match_parent"

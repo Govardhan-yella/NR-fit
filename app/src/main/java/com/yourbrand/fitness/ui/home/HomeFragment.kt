@@ -195,7 +195,7 @@ class HomeFragment : Fragment() {
             )
 
             binding.progressWidgetWater.max = 4000
-            binding.progressWidgetWater.progress = data.waterMl.toInt().coerceAtMost(4000)
+            binding.progressWidgetWater.setProgressCompat(data.waterMl.toInt().coerceAtMost(4000), true)
             binding.tvWidgetWaterValue.text = String.format(Locale.ROOT, "%.1f / 4.0 L", data.waterMl / 1000f)
         }
     }

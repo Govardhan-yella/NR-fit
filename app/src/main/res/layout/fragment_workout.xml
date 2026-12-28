@@ -121,11 +121,16 @@
 
             <TextView
                 android:id="@+id/tvRestCountdown"
-                style="@style/TextAppearance.NRfit.Metric"
+                style="@style/TextAppearance.NRfit.DisplayMetric"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:autoSizeMaxTextSize="34sp"
+                android:autoSizeMinTextSize="22sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
                 android:fontFeatureSettings="tnum"
+                android:maxLines="1"
                 android:text="@string/ui_n_01_30"
                 android:textColor="@color/nr_primary" />
 

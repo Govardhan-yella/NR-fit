@@ -5,13 +5,13 @@ import java.util.Locale
 import androidx.navigation.fragment.findNavController
 import com.yourbrand.fitness.FitnessApplication
 
-import android.animation.ValueAnimator
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.PathInterpolator
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -52,7 +52,6 @@ class CaloriesFragment : Fragment() {
     private var waterLogs: List<WaterLog> = emptyList()
     private var selectedMealFilter: String? = null
     private var selectedSection: CalorieSection = CalorieSection.ALL
-    private var waterAnimator: ValueAnimator? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -274,23 +273,24 @@ class CaloriesFragment : Fragment() {
         val goalCal = dailyIntake.goalCalories.toInt().coerceAtLeast(1)
         val calPct = ((dailyIntake.totalCalories / goalCal) * 100).toInt()
         binding.progressCalories.max = goalCal
-        binding.progressCalories.progress = dailyIntake.totalCalories.toInt().coerceAtMost(goalCal)
+        binding.progressCalories.setProgressCompat(dailyIntake.totalCalories.toInt().coerceAtMost(goalCal), true)
         binding.tvCaloriesText.text = resources.getQuantityString(R.plurals.kt_kcal_of_goal, goalCal, dailyIntake.totalCalories.toInt(), goalCal)
         binding.tvCaloriesUnit.text = getString(R.string.kt_percent_of_goal, calPct)
+        applyCalorieStatus(binding.tvCaloriesUnit, calPct)
 
         val goalP = dailyIntake.goalProtein.toInt().coerceAtLeast(1)
-        val proteinPct = (dailyIntake.totalProtein / goalP).coerceIn(0f, 1f)
-        bindMacroRing(binding.ringProtein, binding.ivCheckProtein, proteinPct)
+        val proteinRatio = dailyIntake.totalProtein / goalP
+        bindMacroRing(binding.cardProtein, binding.ringProtein, binding.ivCheckProtein, proteinRatio.coerceIn(0f, 1f), proteinRatio)
         binding.tvProteinValue.text = getString(R.string.kt_amount_of_goal, dailyIntake.totalProtein.toInt(), goalP)
 
         val goalC = dailyIntake.goalCarbs.toInt().coerceAtLeast(1)
-        val carbsPct = (dailyIntake.totalCarbs / goalC).coerceIn(0f, 1f)
-        bindMacroRing(binding.ringCarbs, binding.ivCheckCarbs, carbsPct)
+        val carbsRatio = dailyIntake.totalCarbs / goalC
+        bindMacroRing(binding.cardCarbs, binding.ringCarbs, binding.ivCheckCarbs, carbsRatio.coerceIn(0f, 1f), carbsRatio)
         binding.tvCarbsValue.text = getString(R.string.kt_amount_of_goal, dailyIntake.totalCarbs.toInt(), goalC)
 
         val goalF = dailyIntake.goalFat.toInt().coerceAtLeast(1)
-        val fatPct = (dailyIntake.totalFat / goalF).coerceIn(0f, 1f)
-        bindMacroRing(binding.ringFat, binding.ivCheckFat, fatPct)
+        val fatRatio = dailyIntake.totalFat / goalF
+        bindMacroRing(binding.cardFat, binding.ringFat, binding.ivCheckFat, fatRatio.coerceIn(0f, 1f), fatRatio)
         binding.tvFatValue.text = getString(R.string.kt_amount_of_goal, dailyIntake.totalFat.toInt(), goalF)
 
         val waterGoalMl = 4000
@@ -299,12 +299,38 @@ class CaloriesFragment : Fragment() {
         binding.tvWaterIntake.text = String.format(Locale.ROOT, "%.1f L / 4.0 L", dailyIntake.waterIntakeMl / 1000f)
     }
 
+    /** Tints the goal chip with semantic success/warning containers. */
+    private fun applyCalorieStatus(chip: TextView, percent: Int) {
+        val ctx = requireContext()
+        val (container, onContainer) = when {
+            percent > 100 -> R.color.nr_warning_container to R.color.warning
+            percent >= 95 -> R.color.nr_success_container to R.color.nr_success
+            else -> R.color.nr_chip_background to R.color.nr_primary
+        }
+        chip.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(ctx, container))
+        chip.setTextColor(ContextCompat.getColor(ctx, onContainer))
+    }
+
     /**
-     * Binds a macro ring + its goal-met checkmark overlay.
-     * When progress reaches 100% the checkmark is shown and the ring celebrates
-     * via [MacroRingView.setProgressWithCelebration].
+     * Binds a macro card, ring, and its goal-met checkmark overlay.
+     * Cards use semantic tonal containers: warning when over goal, success when
+     * goal is met, and the default surface container otherwise. When progress
+     * reaches 100% the ring celebrates via [MacroRingView.setProgressWithCelebration].
      */
-    private fun bindMacroRing(ring: MacroRingView, checkView: ImageView, progress: Float) {
+    private fun bindMacroRing(
+        card: MaterialCardView,
+        ring: MacroRingView,
+        checkView: ImageView,
+        progress: Float,
+        ratio: Float
+    ) {
+        val ctx = requireContext()
+        val container = when {
+            ratio > 1.05f -> R.color.nr_warning_container
+            ratio >= 1f -> R.color.nr_success_container
+            else -> R.color.nr_surface_container
+        }
+        card.setCardBackgroundColor(ContextCompat.getColor(ctx, container))
         val met = progress >= 1f
         checkView.visibility = if (met) View.VISIBLE else View.GONE
         ring.setProgressWithCelebration(progress) {
@@ -312,21 +338,10 @@ class CaloriesFragment : Fragment() {
         }
     }
 
-    /**
-     * Smoothly fills the water progress bar to [waterIntakeMl] using an expressive
-     * easing curve, cancelling any in-flight water animation first.
-     */
+    /** Smoothly fills the water progress bar via Material's progress animation. */
     private fun bindWaterProgress(waterIntakeMl: Float) {
         val target = waterIntakeMl.toInt().coerceIn(0, binding.progressWater.max)
-        waterAnimator?.cancel()
-        waterAnimator = ValueAnimator.ofInt(binding.progressWater.progress, target).apply {
-            duration = 700
-            interpolator = PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f)
-            addUpdateListener { anim ->
-                binding.progressWater.progress = anim.animatedValue as Int
-            }
-            start()
-        }
+        binding.progressWater.setProgressCompat(target, true)
     }
 
     private fun setupActionButtons() {
@@ -391,7 +406,6 @@ class CaloriesFragment : Fragment() {
     }
 
     override fun onDestroyView() {
-        waterAnimator?.cancel()
         super.onDestroyView()
         _binding = null
     }

@@ -61,11 +61,16 @@
 
                     <TextView
                         android:id="@+id/tvCaloriesText"
-                        style="@style/TextAppearance.NRfit.Metric"
+                        style="@style/TextAppearance.NRfit.DisplayMetric"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:autoSizeMaxTextSize="34sp"
+                        android:autoSizeMinTextSize="24sp"
+                        android:autoSizeStepGranularity="1sp"
+                        android:autoSizeTextType="uniform"
                         android:gravity="center_vertical"
+                        android:maxLines="1"
                         android:text="@string/ui_n_0_2000_kcal"
                         android:textColor="@color/nr_on_surface" />
 
@@ -90,15 +95,14 @@
                     android:layout_marginTop="@dimen/spacing_md"
                     android:background="@color/nr_stroke" />
 
-                <ProgressBar
+                <com.google.android.material.progressindicator.LinearProgressIndicator
                     android:id="@+id/progressCalories"
-                    style="?android:attr/progressBarStyleHorizontal"
+                    style="@style/Widget.NRfit.LinearProgress"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/progress_thick"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_sm"
                     android:max="2000"
-                    android:progress="0"
-                    android:progressDrawable="@drawable/progress_calories" />
+                    android:progress="0" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -169,7 +173,9 @@
                         android:layout_gravity="top|end"
                         android:layout_marginTop="-4dp"
                         android:layout_marginEnd="-4dp"
+                        android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
+                        android:padding="3dp"
                         android:src="@drawable/ic_check_circle_24"
                         android:visibility="gone" />
                 </FrameLayout>
@@ -233,7 +239,9 @@
                         android:layout_gravity="top|end"
                         android:layout_marginTop="-4dp"
                         android:layout_marginEnd="-4dp"
+                        android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
+                        android:padding="3dp"
                         android:src="@drawable/ic_check_circle_24"
                         android:visibility="gone" />
                 </FrameLayout>
@@ -297,7 +305,9 @@
                         android:layout_gravity="top|end"
                         android:layout_marginTop="-4dp"
                         android:layout_marginEnd="-4dp"
+                        android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
+                        android:padding="3dp"
                         android:src="@drawable/ic_check_circle_24"
                         android:visibility="gone" />
                 </FrameLayout>
@@ -392,15 +402,14 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <ProgressBar
+                <com.google.android.material.progressindicator.LinearProgressIndicator
                     android:id="@+id/progressWater"
-                    style="?android:attr/progressBarStyleHorizontal"
+                    style="@style/Widget.NRfit.LinearProgress.Water"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/progress_md"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_md"
                     android:max="4000"
-                    android:progress="0"
-                    android:progressTint="@color/watercolor" />
+                    android:progress="0" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -12,7 +12,9 @@ import android.view.animation.*
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.yourbrand.fitness.R
+import kotlin.math.cos
 import kotlin.math.min
+import kotlin.math.sin
 
 /**
  * Circular progress ring for macronutrients with Material3-inspired smooth easing.
@@ -187,6 +189,17 @@ class MacroRingView @JvmOverloads constructor(
         } else {
             setProgress(clamped, withAnimation = true, onComplete = onComplete)
         }
+    }
+
+    /** Center of a goal-met badge anchored on the upper-right rim of the drawn arc, in view coordinates. */
+    fun goalBadgeCenter(): Pair<Float, Float> {
+        val size = min(width, height).toFloat()
+        val stroke = dpToPx(6f)
+        val radius = (size / 2f) - stroke - dpToPx(2f) - (dpToPx(28f) / 2f)
+        val angle = Math.toRadians(-45.0)
+        val cx = width / 2f + radius * cos(angle).toFloat()
+        val cy = height / 2f - dpToPx(4f) + radius * sin(angle).toFloat()
+        return cx to cy
     }
 
     fun setLabel(label: String) {

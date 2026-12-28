@@ -15,6 +15,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -103,6 +104,9 @@ class CaloriesFragment : Fragment() {
         setupFilterChips()
         setupSectionFilters()
         setupActionButtons()
+        alignGoalBadge(binding.ringProtein, binding.ivCheckProtein)
+        alignGoalBadge(binding.ringCarbs, binding.ivCheckCarbs)
+        alignGoalBadge(binding.ringFat, binding.ivCheckFat)
 
         viewModel.dailyIntake.observe(viewLifecycleOwner) { intake ->
             setupCaloriesUI(intake)
@@ -325,6 +329,32 @@ class CaloriesFragment : Fragment() {
         binding.progressWater.max = waterGoalMl
         bindWaterProgress(dailyIntake.waterIntakeMl)
         binding.tvWaterIntake.text = String.format(Locale.ROOT, "%.1f L / 4.0 L", dailyIntake.waterIntakeMl / 1000f)
+    }
+
+    /** Anchors the goal-met check badge onto the ring's upper-right arc instead of the card corner. */
+    private fun alignGoalBadge(ring: MacroRingView, badge: ImageView) {
+        // INVISIBLE keeps the badge out of sight until bound, but still laid out
+        // (GONE views report 0 size/position and cannot be aligned).
+        badge.visibility = View.INVISIBLE
+        badge.doOnLayout {
+            val parent = badge.parent as? View ?: return@doOnLayout
+            val (rx, ry) = offsetWithin(ring, parent)
+            val (cx, cy) = ring.goalBadgeCenter()
+            badge.translationX = (rx + cx) - (badge.left + badge.width / 2f)
+            badge.translationY = (ry + cy) - (badge.top + badge.height / 2f)
+        }
+    }
+
+    private fun offsetWithin(view: View, ancestor: View): Pair<Float, Float> {
+        var x = 0f
+        var y = 0f
+        var current: View = view
+        while (current !== ancestor && current.parent is View) {
+            x += current.x
+            y += current.y
+            current = current.parent as View
+        }
+        return x to y
     }
 
     /** Tints the goal chip with semantic success/warning containers. */

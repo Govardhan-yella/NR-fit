@@ -175,7 +175,7 @@
                         android:layout_marginEnd="-4dp"
                         android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
-                        android:padding="3dp"
+                        android:padding="2dp"
                         android:src="@drawable/ic_check_badge_24"
                         android:visibility="gone" />
                 </FrameLayout>
@@ -241,7 +241,7 @@
                         android:layout_marginEnd="-4dp"
                         android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
-                        android:padding="3dp"
+                        android:padding="2dp"
                         android:src="@drawable/ic_check_badge_24"
                         android:visibility="gone" />
                 </FrameLayout>
@@ -307,7 +307,7 @@
                         android:layout_marginEnd="-4dp"
                         android:background="@drawable/badge_goal_met"
                         android:contentDescription="@string/content_desc_goal_met"
-                        android:padding="3dp"
+                        android:padding="2dp"
                         android:src="@drawable/ic_check_badge_24"
                         android:visibility="gone" />
                 </FrameLayout>

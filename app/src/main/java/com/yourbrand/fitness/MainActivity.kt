@@ -3,15 +3,22 @@ package com.yourbrand.fitness
 import java.util.Locale
 
 import android.animation.ObjectAnimator
+import android.graphics.Color
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.transition.MaterialSharedAxis
 import androidx.core.os.bundleOf
@@ -82,10 +89,16 @@ class MainActivity : AppCompatActivity() {
         if (isDynamicColorEnabled(this)) {
             DynamicColors.applyToActivityIfAvailable(this)
         }
+        val darkBars = isDarkModeEnabled(this)
+        val statusStyle = if (darkBars) SystemBarStyle.dark(Color.TRANSPARENT)
+        else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        val navStyle = statusStyle
+        enableEdgeToEdge(statusStyle, navStyle)
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applySystemBarsInsets()
 
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.frame_container) as NavHostFragment
         navController = navHostFragment.navController
@@ -149,6 +162,20 @@ class MainActivity : AppCompatActivity() {
         val item = binding.bottomNav.menu.findItem(menuItemId) ?: return
         NavigationUI.onNavDestinationSelected(item, navController, false)
         binding.bottomNav.selectedItemId = menuItemId
+    }
+
+    private fun applySystemBarsInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.frameContainer.updatePadding(top = bars.top)
+            binding.bottomNav.updatePadding(bottom = bars.bottom)
+            val pillLp = binding.liveWorkoutPill.layoutParams as? CoordinatorLayout.LayoutParams
+            if (pillLp != null) {
+                pillLp.bottomMargin = resources.getDimensionPixelSize(R.dimen.spacing_sm) + bars.bottom
+                binding.liveWorkoutPill.layoutParams = pillLp
+            }
+            ViewCompat.onApplyWindowInsets(view, insets)
+        }
     }
 
     private fun updateLiveWorkoutPill() {

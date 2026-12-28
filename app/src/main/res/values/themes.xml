@@ -29,6 +29,7 @@
         <item name="fontFamily">@font/nrfit_sans</item>
 
         <item name="android:colorBackground">@color/nr_background</item>
+        <item name="android:windowBackground">@color/nr_background</item>
         <item name="colorOnBackground">@color/nr_on_background</item>
 
         <item name="colorError">@color/nr_error</item>
